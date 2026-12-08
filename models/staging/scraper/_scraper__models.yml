@@ -3,26 +3,76 @@ version: 2
 models:
   - name: stg_scraper__offers
     description: >
-      Bronze tipado y limpio, 1:1 con t_scrap_offers_b. Sin deduplicar entre días.
+      Bronze tipado y limpio, 1:1 con t_scrap_offers_b. Sin deduplicar entre días:
+      una fila por oferta y fichero diario (clave job_url + source_file).
     columns:
-      - name: job_url
-        data_tests:
-          - not_null
+      # identificadores
+      - name: offer_source_id
+        description: Id de la oferta en el portal de origen (columna id de python-jobspy).
       - name: site
+        description: Portal de origen, en minúsculas.
         data_tests:
           - accepted_values:
               arguments:
                 values: ["linkedin", "indeed", "glassdoor"]
-      - name: extraction_date
+      - name: job_url
+        description: URL de la oferta en el portal. Identifica la oferta entre días.
         data_tests:
           - not_null
+      - name: job_url_direct
+        description: URL directa a la web de la empresa, si el portal la da.
+
+      # oferta
+      - name: title
+        description: Título del puesto.
+      - name: company
+        description: Nombre de la empresa.
+      - name: location
+        description: Ubicación tal como la da el portal (texto libre).
+      - name: date_posted
+        description: Fecha de publicación según el portal.
+      - name: job_type
+        description: Tipo de contrato o jornada (fulltime, parttime, contract…), en minúsculas.
+      - name: job_level
+        description: Nivel de seniority según el portal (sobre todo LinkedIn), en minúsculas.
+      - name: company_industry
+        description: Sector de la empresa según el portal.
+      - name: is_remote
+        description: Si el portal marca la oferta como remota.
+      - name: description
+        description: Texto completo de la oferta. Pesado, no lo traigas entero en consultas.
+
+      # salario
       - name: salary_interval
+        description: Periodo del salario (yearly, monthly, weekly, daily, hourly). Sin normalizar.
         data_tests:
           - accepted_values:
               arguments:
                 values: ["yearly", "monthly", "weekly", "daily", "hourly"]
               config:
                 severity: warn
+      - name: salary_min_amount
+        description: Salario mínimo en la moneda y el periodo indicados. Casi siempre nulo.
+      - name: salary_max_amount
+        description: Salario máximo en la moneda y el periodo indicados. Casi siempre nulo.
+      - name: salary_currency
+        description: Código de moneda, en mayúsculas.
+
+      # búsqueda
+      - name: search_query
+        description: Término de la búsqueda que encontró la oferta. Describe la búsqueda, no la oferta.
+      - name: search_location
+        description: Ubicación de la búsqueda que encontró la oferta. Describe la búsqueda, no la oferta.
+
+      # trazabilidad
+      - name: extraction_date
+        description: Fecha del fichero diario del que viene la fila.
+        data_tests:
+          - not_null
+      - name: source_file
+        description: URI s3:// del CSV de origen.
+      - name: ingested_at
+        description: Momento de la carga en MotherDuck.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

@@ -48,7 +48,11 @@ exportarlo. El hook SessionStart (`load_env.sh`) carga `.env` y el venv en los c
 - Nombres: `stg_<fuente>__<entidad>`, `int_<entidad>__<verbo>`, `fct_<proceso>`, `dim_<entidad>`. Cada carpeta tiene su `_<carpeta>__models.yml`.
 - Todo modelo nuevo: descripción + `unique`/`not_null` en su clave. Si cambias el grano, cambia los tests.
 - SQL en minúsculas; formato con sqlfluff (lo aplica un hook al guardar).
-- Ramas: `feat/*` → PR a `dev` → PR a `main`. Nunca commit ni push a `main`.
+- Ramas: **gitflow**, con `dev` como rama de desarrollo (el `develop` de gitflow) y `main` como producción.
+  - `feat/<tema>` sale de `dev` y vuelve a `dev` por PR.
+  - `release/<versión>` sale de `dev` y va a `main` y a `dev`.
+  - `hotfix/<tema>` sale de `main` y va a `main` y a `dev`.
+  - Nunca commit ni push a `main`.
 
 ## MCP de MotherDuck
 - `motherduck`: **solo lectura**, ve `db_dev` y `db_prod`. Úsalo para explorar. Arranca con `--read-write` porque

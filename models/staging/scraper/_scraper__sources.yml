@@ -22,18 +22,9 @@ sources:
             warn_after: {count: 30, period: hour}
             error_after: {count: 54, period: hour}
         columns:
-          - name: job_url
-            data_tests:
-              - not_null
-          - name: site
-            data_tests:
-              - accepted_values:
-                  arguments:
-                    values: ["linkedin", "indeed", "glassdoor"]
+          # job_url, site y extraction_date se testean en stg_scraper__offers, tras clean_varchar
           - name: extraction_date
             description: Fecha extraída del nombre del fichero (DATE).
-            data_tests:
-              - not_null
           - name: source_file
             description: URI s3:// del CSV de origen. Clave de idempotencia de la carga.
             data_tests:
