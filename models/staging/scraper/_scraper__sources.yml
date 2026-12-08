@@ -4,8 +4,10 @@ sources:
   - name: scraper
     description: >
       Capa bronze cargada por scripts/sync_bronze.py (repo estudio_mercado_its).
-      Todo es VARCHAR (all_varchar + union_by_name) salvo las columnas de
-      trazabilidad. En db_dev solo hay datos si se lanzó la sincronización manual.
+      Mayoritariamente VARCHAR, pero la carga ya tipa date_posted (DATE),
+      min_amount/max_amount (DOUBLE), is_remote (BOOLEAN), year (BIGINT) y las
+      columnas de trazabilidad. En db_dev solo hay datos si se lanzó la
+      sincronización manual.
     schema: bronze
     # database: por defecto target.database -> db_dev o db_prod según el target
     tables:

@@ -26,4 +26,5 @@ dbt debug && dbt build --target dev
 ## Claude Code
 El repo trae configuración para Claude Code: `CLAUDE.md`, subagentes en `.claude/agents/`
 (`explorer`, `data-quality-reviewer`, `pr-reviewer`), hooks en `.claude/hooks/` y el MCP de MotherDuck en `.mcp.json`.
-Requiere `uv` (para `uvx mcp-server-motherduck`) y `MOTHERDUCK_TOKEN` exportado antes de lanzar `claude`.
+Requiere `uv` (para `uvx mcp-server-motherduck`) y un `.env` con `MOTHERDUCK_TOKEN` en la raíz del repo: el hook
+SessionStart lo carga en los comandos Bash y `.mcp.json` lo lee al arrancar los MCP. Lanza `claude` desde la raíz.

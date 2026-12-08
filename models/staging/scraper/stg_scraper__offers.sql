@@ -1,7 +1,7 @@
 -- Silver / staging: tipado y limpieza 1:1 sobre bronze (una fila por fila de bronze).
 -- Columnas tomadas del esquema de salida de python-jobspy. Bronze no es todo VARCHAR:
--- date_posted, min_amount, max_amount e is_remote ya vienen tipadas desde la carga
--- (autodetección del CSV), así que no pasan por clean_varchar. Si alguna no existe en
+-- date_posted, min_amount, max_amount e is_remote ya vienen tipadas desde la carga,
+-- así que no pasan por clean_varchar (el cast solo protege frente a cambios de tipo). Si alguna no existe en
 -- bronze, compruébalo con el subagente explorer (list_columns) antes de tocar nada.
 
 with source as (
@@ -22,7 +22,7 @@ renamed as (
         -- oferta
         {{ clean_varchar('title') }} as title,
         {{ clean_varchar('company') }} as company,
-        {{ clean_varchar('location') }} as location,
+        {{ clean_varchar('location') }} as location,  -- noqa: RF04
         cast(date_posted as date) as date_posted,
         lower({{ clean_varchar('job_type') }}) as job_type,
         lower({{ clean_varchar('job_level') }}) as job_level,

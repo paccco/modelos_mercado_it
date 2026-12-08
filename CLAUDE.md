@@ -13,8 +13,10 @@ Modelado de datos (dbt-duckdb sobre MotherDuck) de las ofertas de empleo IT que 
 
 - Entornos separados por **base de datos**: `db_dev` (target `dev`, por defecto) y `db_prod` (target `prod`).
   La macro `generate_schema_name` usa el esquema tal cual (`silver`, `gold`) en ambos.
-- Bronze es **todo VARCHAR** (`all_varchar`, `union_by_name`) salvo `extraction_date` (DATE), `source_file`
-  y `ingested_at`. Las columnas nuevas de los CSV no se añaden a bronze.
+- Bronze es **mayoritariamente VARCHAR**, pero la carga ya tipa algunas columnas (igual en `db_dev` y `db_prod`):
+  `date_posted` DATE, `min_amount`/`max_amount` DOUBLE, `is_remote` BOOLEAN, `year` BIGINT, además de las de
+  trazabilidad `extraction_date` (DATE), `source_file` e `ingested_at` (TIMESTAMPTZ). Las columnas nuevas de los CSV
+  no se añaden a bronze. Comprueba los tipos con `list_columns` antes de castear.
 - En `db_dev` bronze solo tiene datos si se lanzó a mano la sincronización de dev.
 
 ## Datos: lo que hay que saber
@@ -34,7 +36,9 @@ dbt test --select <modelo> --target prod      # leer/validar prod está permitid
 dbt source freshness --target prod
 sqlfluff lint models/   |   ruff check .
 ```
-El token va en `MOTHERDUCK_TOKEN`, exportado en la shell **antes** de lanzar `claude` (ver `.env.example`).
+El token va en `MOTHERDUCK_TOKEN` dentro de `.env` en la raíz del repo (plantilla: `.env.example`); no hace falta
+exportarlo. El hook SessionStart (`load_env.sh`) carga `.env` y el venv en los comandos Bash, y `.mcp.json` lee
+`./.env` (ruta relativa) al arrancar cada MCP, así que lanza `claude` desde la raíz del repo.
 
 ## Reglas
 - **Nunca escribas en `db_prod`.** Ni por MCP, ni con `dbt run/build --target prod`. Lo bloquea un hook; no intentes rodearlo.

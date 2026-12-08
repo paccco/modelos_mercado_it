@@ -8,6 +8,8 @@ exclude_rules = LT05
 
 [sqlfluff:templater:jinja]
 apply_dbt_builtins = True
+# Para que el templater resuelva macros del proyecto como clean_varchar().
+load_macros_from_path = macros
 
 [sqlfluff:indentation]
 tab_space_size = 4
