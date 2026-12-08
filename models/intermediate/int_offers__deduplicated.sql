@@ -32,7 +32,8 @@ latest as (
 )
 
 select
-    latest.* exclude (extraction_date, source_file, ingested_at),
+    -- las columnas del exclude solo pueden ser de latest: el RF02 de sqlfluff es un falso positivo
+    latest.* exclude (extraction_date, source_file, ingested_at),  -- noqa: RF02
     seen.first_seen_date,
     seen.last_seen_date,
     seen.days_seen,
