@@ -13,7 +13,7 @@ bronze.t_scrap_offers_b  ──►  silver.stg_scraper__offers  ──►  silve
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 dbt deps
-cp .env.example .env            # rellena MOTHERDUCK_TOKEN
+# crea .env en la raíz con una línea: MOTHERDUCK_TOKEN=<tu token>
 set -a; source .env; set +a
 dbt debug && dbt build --target dev
 ```

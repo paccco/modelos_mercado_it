@@ -10,7 +10,7 @@ project_dir="${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}"
 project_dir="$(cd "$project_dir" 2>/dev/null && pwd -P)" || exit 0
 
 if [ ! -f "$project_dir/.env" ]; then
-    echo "AVISO: no existe $project_dir/.env; MOTHERDUCK_TOKEN no se cargará (ver .env.example)." >&2
+    echo "AVISO: no existe $project_dir/.env; MOTHERDUCK_TOKEN no se cargará (crea .env con MOTHERDUCK_TOKEN=...)." >&2
     exit 0
 fi
 

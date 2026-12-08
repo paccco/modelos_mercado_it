@@ -36,7 +36,7 @@ dbt test --select <modelo> --target prod      # leer/validar prod está permitid
 dbt source freshness --target prod
 sqlfluff lint models/   |   ruff check .
 ```
-El token va en `MOTHERDUCK_TOKEN` dentro de `.env` en la raíz del repo (plantilla: `.env.example`); no hace falta
+El token va en `MOTHERDUCK_TOKEN` dentro de `.env` en la raíz del repo (sin plantilla: no hay `.env.example`); no hace falta
 exportarlo. El hook SessionStart (`load_env.sh`) carga `.env` y el venv en los comandos Bash, y `.mcp.json` lee
 `./.env` (ruta relativa) al arrancar cada MCP, así que lanza `claude` desde la raíz del repo.
 

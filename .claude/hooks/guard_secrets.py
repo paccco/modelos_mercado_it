@@ -48,7 +48,7 @@ def main() -> None:
     if tool in ("Read", "Edit", "Write", "MultiEdit", "NotebookEdit"):
         path = ti.get("file_path") or ti.get("notebook_path") or ""
         if is_secret_path(path):
-            block(f"'{path}' contiene secretos. Si necesitas saber qué variables hay, mira .env.example.")
+            block(f"'{path}' contiene secretos. La variable que se espera es MOTHERDUCK_TOKEN.")
     elif tool in ("Grep", "Glob"):
         path = ti.get("path", "") or ""
         if is_secret_path(path):
