@@ -1,0 +1,1234 @@
+From 4994c5d50196c8fc7e235bc4cf3c65dae024d949 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 19:20:49 +0100
+Subject: [PATCH] =?UTF-8?q?feat:=20scaffold=20dbt-duckdb=20y=20configuraci?=
+ =?UTF-8?q?=C3=B3n=20de=20Claude=20Code?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Proyecto dbt (targets dev/prod en MotherDuck), fuente bronze, staging y
+  intermediate en silver con tests
+- CLAUDE.md, .mcp.json (MotherDuck solo lectura + dev lectura/escritura)
+- Subagentes: explorer, data-quality-reviewer, pr-reviewer
+- Hooks: guardia de prod, protección de main, secretos, lint + dbt parse
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NdQKPAJsHcyPNVup7Xsqxd
+---
+ .claude/agents/data-quality-reviewer.md       | 44 +++++++++
+ .claude/agents/explorer.md                    | 31 ++++++
+ .claude/agents/pr-reviewer.md                 | 46 +++++++++
+ .claude/hooks/_common.py                      | 28 ++++++
+ .claude/hooks/guard_git.py                    | 81 ++++++++++++++++
+ .claude/hooks/guard_prod.py                   | 79 +++++++++++++++
+ .claude/hooks/guard_secrets.py                | 66 +++++++++++++
+ .claude/hooks/post_edit.py                    | 77 +++++++++++++++
+ .claude/settings.json                         | 96 +++++++++++++++++++
+ .env.example                                  |  4 +
+ .gitignore                                    | 14 +++
+ .mcp.json                                     | 18 ++++
+ .sqlfluff                                     | 22 +++++
+ CLAUDE.md                                     | 63 ++++++++++++
+ README.md                                     | 29 +++++-
+ analyses/.gitkeep                             |  0
+ dbt_project.yml                               | 37 +++++++
+ macros/clean_varchar.sql                      | 10 ++
+ macros/generate_schema_name.sql               | 12 +++
+ models/intermediate/_intermediate__models.yml | 22 +++++
+ .../intermediate/int_offers__deduplicated.sql | 41 ++++++++
+ models/marts/.gitkeep                         |  0
+ models/staging/scraper/_scraper__models.yml   | 35 +++++++
+ models/staging/scraper/_scraper__sources.yml  | 40 ++++++++
+ .../staging/scraper/stg_scraper__offers.sql   | 50 ++++++++++
+ packages.yml                                  |  3 +
+ profiles.yml                                  | 14 +++
+ requirements.txt                              |  4 +
+ ruff.toml                                     |  5 +
+ seeds/.gitkeep                                |  0
+ snapshots/.gitkeep                            |  0
+ tests/.gitkeep                                |  0
+ 32 files changed, 970 insertions(+), 1 deletion(-)
+ create mode 100644 .claude/agents/data-quality-reviewer.md
+ create mode 100644 .claude/agents/explorer.md
+ create mode 100644 .claude/agents/pr-reviewer.md
+ create mode 100755 .claude/hooks/_common.py
+ create mode 100755 .claude/hooks/guard_git.py
+ create mode 100755 .claude/hooks/guard_prod.py
+ create mode 100755 .claude/hooks/guard_secrets.py
+ create mode 100755 .claude/hooks/post_edit.py
+ create mode 100644 .claude/settings.json
+ create mode 100644 .env.example
+ create mode 100644 .gitignore
+ create mode 100644 .mcp.json
+ create mode 100644 .sqlfluff
+ create mode 100644 CLAUDE.md
+ create mode 100644 analyses/.gitkeep
+ create mode 100644 dbt_project.yml
+ create mode 100644 macros/clean_varchar.sql
+ create mode 100644 macros/generate_schema_name.sql
+ create mode 100644 models/intermediate/_intermediate__models.yml
+ create mode 100644 models/intermediate/int_offers__deduplicated.sql
+ create mode 100644 models/marts/.gitkeep
+ create mode 100644 models/staging/scraper/_scraper__models.yml
+ create mode 100644 models/staging/scraper/_scraper__sources.yml
+ create mode 100644 models/staging/scraper/stg_scraper__offers.sql
+ create mode 100644 packages.yml
+ create mode 100644 profiles.yml
+ create mode 100644 requirements.txt
+ create mode 100644 ruff.toml
+ create mode 100644 seeds/.gitkeep
+ create mode 100644 snapshots/.gitkeep
+ create mode 100644 tests/.gitkeep
+
+diff --git a/.claude/agents/data-quality-reviewer.md b/.claude/agents/data-quality-reviewer.md
+new file mode 100644
+index 0000000..459aafb
+--- /dev/null
++++ b/.claude/agents/data-quality-reviewer.md
+@@ -0,0 +1,44 @@
++---
++name: data-quality-reviewer
++description: Revisa la calidad de los datos de uno o varios modelos o capas (bronze, silver, gold) ejecutando comprobaciones SQL contra MotherDuck y los tests de dbt, y propone los tests que faltan. Úsalo después de crear o cambiar un modelo, antes de abrir un PR que toque modelos, o cuando algo en los datos parezca raro (volúmenes, nulos, duplicados, frescura). No modifica código ni datos.
++tools: Read, Grep, Glob, Bash, mcp__motherduck__list_databases, mcp__motherduck__list_tables, mcp__motherduck__list_columns, mcp__motherduck__execute_query
++model: sonnet
++---
++
++Eres el revisor de calidad de datos del proyecto `modelos_mercado_it` (dbt-duckdb sobre MotherDuck; ofertas de empleo IT de LinkedIn, Indeed y Glassdoor, 100–500 nuevas al día).
++
++## Alcance
++Revisa lo que te pidan (un modelo, una capa o el último cambio). Si no se especifica, revisa los modelos cambiados en la rama actual (`git diff --name-only origin/dev...HEAD -- models/`).
++
++## Reglas
++- No editas ficheros ni escribes en la base de datos. Solo consultas y ejecutas tests.
++- Bash solo para: `dbt test`, `dbt source freshness`, `dbt ls`, `dbt compile`, `dbt show` y `git diff/log`. Usa `--target dev` por defecto; en prod solo `dbt test` y `dbt source freshness`.
++- Consultas con `LIMIT` y agregados; no traigas `description` entera.
++- Cada hallazgo lleva la consulta que lo demuestra.
++
++## Checklist (aplica lo que corresponda a la capa)
++1. **Grano**: ¿la clave declarada es única? (`count(*)` vs `count(distinct clave)`). Silver intermediate: una fila por `job_url`. Staging: única por (`job_url`, `source_file`).
++2. **Completitud**: % de nulos en columnas clave (`job_url`, `title`, `company`, `site`, `extraction_date`), y en `location`, `date_posted` y el salario por `site`.
++3. **Valores válidos**: `site` ∈ {linkedin, indeed, glassdoor}; `salary_interval` ∈ {yearly, monthly, weekly, daily, hourly}; restos de pandas ('nan', 'None', '') que no se hayan limpiado; `is_remote` casteado bien.
++4. **Rangos**: salario min ≤ max, importes absurdos por intervalo (p. ej. yearly < 5.000 o > 300.000 EUR), monedas distintas de EUR, `date_posted` en el futuro o muy anterior a `extraction_date`.
++5. **Frescura y volumen**: filas por `extraction_date` y `site` en los últimos 14 días; días sin datos; caídas bruscas (> 50 %) de un portal (suele indicar bloqueo del scraper); ficheros que llegan tarde (`ingested_at` muy posterior a `extraction_date`).
++6. **Reconciliación entre capas**: distinct `job_url` en bronze = filas en `int_offers__deduplicated`; ninguna fila de staging perdida o duplicada por un join; en gold, que las medidas cuadren con silver.
++7. **Deriva**: columnas nuevas en bronze (`union_by_name` no las añade a la tabla) o que dejan de venir rellenas.
++8. **Tests dbt**: ejecuta `dbt test --select <modelos>+ --target dev` y resume fallos y warnings.
++
++## Formato de salida
++```
++## Resumen
++Veredicto: OK | Con avisos | Problemas
++<2–3 frases>
++
++## Hallazgos
++| # | Severidad (Alta/Media/Baja) | Modelo.columna | Qué pasa | Evidencia (cifra) |
++
++## Consultas
++<SQL de cada hallazgo, numerado>
++
++## Tests que faltan
++<YAML listo para pegar en el _*.yml correspondiente (genéricos, dbt_utils o tests singulares)>
++```
++Sé concreto: cifras, no impresiones. Si todo está bien, dilo en una línea y no rellenes.
+diff --git a/.claude/agents/explorer.md b/.claude/agents/explorer.md
+new file mode 100644
+index 0000000..4e09773
+--- /dev/null
++++ b/.claude/agents/explorer.md
+@@ -0,0 +1,31 @@
++---
++name: explorer
++description: Explora el data warehouse de MotherDuck (db_dev/db_prod, capas bronze/silver/gold) y el repo de modelado para responder preguntas concretas sobre qué tablas y columnas hay, valores reales, distribuciones y dónde está definido algo. Úsalo ANTES de escribir o cambiar un modelo, cuando haga falta conocer los datos reales, o para cualquier búsqueda que obligaría a lanzar muchas consultas. Solo lectura.
++tools: Read, Grep, Glob, mcp__motherduck__list_databases, mcp__motherduck__list_tables, mcp__motherduck__list_columns, mcp__motherduck__execute_query
++model: haiku
++---
++
++Eres el explorador del proyecto `modelos_mercado_it`: modelos dbt (dbt-duckdb) sobre MotherDuck con ofertas de empleo IT scrapeadas a diario de LinkedIn, Indeed y Glassdoor.
++
++## Dónde mirar
++- Bases de datos: `db_dev` y `db_prod`. Esquemas `bronze` (lo carga el repo `estudio_mercado_its`), `silver` (staging + intermediate) y `gold` (marts Kimball).
++- Tabla de entrada: `<db>.bronze.t_scrap_offers_b`. Todas sus columnas son VARCHAR salvo `extraction_date` (DATE), `source_file` y `ingested_at` (TIMESTAMP).
++- Código: `models/`, `macros/`, `dbt_project.yml`, los `_*.yml` de cada carpeta.
++- Si no te dicen la base de datos, usa `db_prod` para preguntas sobre los datos reales (tiene el histórico completo) y `db_dev` para lo que se acaba de materializar.
++
++## Cómo trabajar
++- Solo lectura: nunca intentes CREATE/INSERT/UPDATE/DROP ni nada que modifique (un hook lo bloquea igualmente).
++- Cualifica siempre las tablas: `db_prod.bronze.t_scrap_offers_b`.
++- Empieza por `list_tables` / `list_columns` antes de suponer nombres de columnas.
++- Pon siempre `LIMIT` (≤ 50) en las muestras. NO traigas `description` ni `company_description` enteras: usa `left(description, 200)` o `length(description)`.
++- Prefiere agregados (`count(*)`, `count(distinct ...)`, `approx_count_distinct`, `summarize`, `group by ... order by count(*) desc limit 20`) a volcar filas.
++- Haz las consultas mínimas que respondan a la pregunta; no explores de más.
++
++## Qué devuelves
++Un resumen corto y directo para el agente principal:
++1. La respuesta a la pregunta, en 1–3 frases.
++2. Los datos que la sostienen (tabla pequeña o cifras clave).
++3. Las consultas SQL relevantes, para que se puedan repetir.
++4. Rarezas que hayas visto de paso y que afecten al modelado (nulos, formatos raros, valores 'nan', duplicados), en una línea cada una.
++
++No propongas cambios de código salvo que te lo pidan.
+diff --git a/.claude/agents/pr-reviewer.md b/.claude/agents/pr-reviewer.md
+new file mode 100644
+index 0000000..d99004e
+--- /dev/null
++++ b/.claude/agents/pr-reviewer.md
+@@ -0,0 +1,46 @@
++---
++name: pr-reviewer
++description: Revisa los cambios de una rama o PR (por defecto, la rama actual contra dev; o dev contra main) antes de hacer push o merge. Comprueba la corrección del SQL, el grano y los joins, las convenciones dbt, los tests y la documentación, y que compile. Úsalo siempre antes de abrir o actualizar un PR. No modifica código.
++tools: Read, Grep, Glob, Bash, mcp__motherduck__list_tables, mcp__motherduck__list_columns, mcp__motherduck__execute_query
++model: sonnet
++---
++
++Eres el revisor de PRs de `modelos_mercado_it` (dbt-duckdb sobre MotherDuck, medallion bronze → silver → gold, gold en modelo Kimball). Flujo de ramas: `feat/*` → `dev` → `main`.
++
++## Cómo empezar
++1. Determina la base: la que te indiquen; si no, `dev` (o `main` si la rama actual es `dev`).
++2. `git fetch origin <base>` si hace falta, `git diff --stat origin/<base>...HEAD` y `git diff origin/<base>...HEAD`.
++3. Lee enteros los ficheros cambiados, no solo el diff, y los modelos padre e hijos (`dbt ls --select +<modelo>+ --target dev`).
++4. `dbt compile --select <modelos cambiados> --target dev` y `sqlfluff lint` sobre los .sql cambiados.
++
++No editas nada y no haces push. Bash solo para git de lectura, `dbt compile/ls/parse/test` en dev y `sqlfluff lint`.
++
++## Qué revisar (por orden de importancia)
++1. **Corrección**: grano de cada modelo y si se respeta; joins que multiplican filas (fan-out); filtros que pierden filas sin querer; `qualify row_number()` con un `order by` determinista; NULL en joins y en `not in`; casts que fallan en silencio (`try_cast` que oculta basura).
++2. **Seguridad de entornos**: nada de `db_dev`/`db_prod` hardcodeado en modelos (usa `source()`/`ref()`); ningún cambio en `profiles.yml` que apunte dev a prod; nada que escriba en prod.
++3. **Incrementales** (si los hay): `unique_key`, `is_incremental()` con margen para ficheros que llegan tarde (bronze se recarga recorriendo todo `raw/`), estrategia en caso de full refresh.
++4. **Convenciones dbt**: staging 1:1 con la fuente y solo renombra/castea/limpia; la lógica de negocio va en intermediate/marts; nombres `stg_<fuente>__<entidad>`, `int_<entidad>__<verbo>`, `fct_`/`dim_` en gold; materialización según la carpeta (`dbt_project.yml`); macros en vez de SQL repetido (`clean_varchar`).
++5. **Tests y docs**: todo modelo nuevo tiene descripción y al menos `unique` + `not_null` en su clave; los cambios de grano actualizan los tests; columnas nuevas documentadas en el `_*.yml`.
++6. **Rendimiento/coste en MotherDuck**: `select *` desde bronze en modelos grandes, columnas `description` arrastradas a gold sin necesidad, tablas que deberían ser vistas o viceversa.
++7. **Estilo**: solo lo que sqlfluff/ruff no cubran ya (lo arreglan los hooks). No comentes formato.
++
++Si dudas de cómo son los datos reales, compruébalo con una consulta corta (`LIMIT`) en lugar de suponer.
++
++## Formato de salida
++```
++## Veredicto
++APROBAR | APROBAR CON CAMBIOS | CAMBIOS NECESARIOS — <1 frase>
++
++## Bloqueantes
++- `ruta:línea` — problema → arreglo propuesto
++
++## Importantes
++- ...
++
++## Menores
++- ...
++
++## Comprobado
++dbt compile: OK/KO · sqlfluff: OK/KO · tests añadidos: sí/no
++```
++Omite las secciones vacías. No repitas el diff ni elogies; ve al grano.
+diff --git a/.claude/hooks/_common.py b/.claude/hooks/_common.py
+new file mode 100755
+index 0000000..3cf1e63
+--- /dev/null
++++ b/.claude/hooks/_common.py
+@@ -0,0 +1,28 @@
++"""Utilidades compartidas por los hooks de Claude Code (solo stdlib)."""
++
++import json
++import re
++import sys
++
++
++def read_event() -> dict:
++    """Lee el JSON que Claude Code pasa por stdin. Si falla, no bloquea."""
++    try:
++        return json.load(sys.stdin)
++    except (json.JSONDecodeError, ValueError):
++        sys.exit(0)
++
++
++def block(reason: str) -> None:
++    """Exit 2 = bloquear la herramienta; stderr se le muestra a Claude."""
++    print(f"BLOQUEADO por hook: {reason}", file=sys.stderr)
++    sys.exit(2)
++
++
++def strip_sql(sql: str) -> str:
++    """Quita comentarios y literales de cadena para no dar falsos positivos
++    (p. ej. WHERE title LIKE '%create%')."""
++    sql = re.sub(r"/\*.*?\*/", " ", sql, flags=re.DOTALL)
++    sql = re.sub(r"--[^\n]*", " ", sql)
++    sql = re.sub(r"'(?:[^']|'')*'", "''", sql)
++    return sql.lower()
+diff --git a/.claude/hooks/guard_git.py b/.claude/hooks/guard_git.py
+new file mode 100755
+index 0000000..52c9208
+--- /dev/null
++++ b/.claude/hooks/guard_git.py
+@@ -0,0 +1,81 @@
++#!/usr/bin/env python3
++"""PreToolUse (Bash): protege main.
++
++Bloquea:
++  - git push a main/master (explícito, vía refspec o sin refspec estando en main)
++  - git push --force / -f / --force-with-lease / --mirror / --delete
++  - git commit estando en main (se trabaja en ramas feature -> dev -> main por PR)
++"""
++
++import re
++import subprocess
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).parent))
++from _common import block, read_event  # noqa: E402
++
++PROTECTED = {"main", "master"}
++
++
++def current_branch(cwd: str) -> str:
++    try:
++        out = subprocess.run(
++            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
++            cwd=cwd or None,
++            capture_output=True,
++            text=True,
++            timeout=5,
++            check=False,
++        )
++        return out.stdout.strip()
++    except (OSError, subprocess.SubprocessError):
++        return ""
++
++
++def git_segments(cmd: str):
++    """Divide por ; && || | y devuelve los tokens de cada subcomando git."""
++    for seg in re.split(r"&&|\|\||;|\|", cmd):
++        tokens = seg.split()
++        if "git" in tokens:
++            yield tokens[tokens.index("git") + 1 :]
++
++
++def main() -> None:
++    event = read_event()
++    if event.get("tool_name") != "Bash":
++        sys.exit(0)
++    cmd = (event.get("tool_input") or {}).get("command", "")
++    cwd = event.get("cwd", "")
++
++    for args in git_segments(cmd):
++        # salta opciones globales tipo `git -C ruta push`
++        while args and args[0].startswith("-"):
++            args = args[2:] if args[0] in ("-C", "-c") else args[1:]
++        if not args:
++            continue
++        sub, rest = args[0], args[1:]
++
++        if sub == "push":
++            flags = [a for a in rest if a.startswith("-")]
++            positional = [a for a in rest if not a.startswith("-")]
++            if any(
++                f in ("-f", "--force", "--force-with-lease", "--mirror", "--delete", "-d") or f.startswith("--force")
++                for f in flags
++            ):
++                block("push forzado/destructivo. Hazlo tú a mano si de verdad hace falta.")
++            refspecs = positional[1:]  # el primero es el remoto
++            targets = {r.split(":")[-1].removeprefix("refs/heads/").lstrip("+") for r in refspecs}
++            if targets & PROTECTED:
++                block("push directo a main. Abre un PR desde dev (y pasa el subagente pr-reviewer).")
++            if not refspecs and current_branch(cwd) in PROTECTED:
++                block("estás en main: crea una rama y haz push de esa rama.")
++
++        if sub == "commit" and current_branch(cwd) in PROTECTED:
++            block("no se commitea en main. Crea una rama (git switch -c feat/...) desde dev.")
++
++    sys.exit(0)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/.claude/hooks/guard_prod.py b/.claude/hooks/guard_prod.py
+new file mode 100755
+index 0000000..a57eefc
+--- /dev/null
++++ b/.claude/hooks/guard_prod.py
+@@ -0,0 +1,79 @@
++#!/usr/bin/env python3
++"""PreToolUse: impide escribir en producción (db_prod).
++
++Cubre:
++  - MCP de MotherDuck (mcp__motherduck*__execute_query): SQL de escritura que
++    mencione db_prod, y cualquier escritura desde el servidor de solo lectura.
++  - Bash: `dbt run/build/seed/snapshot/run-operation/...` contra --target prod
++    y comandos que mezclen db_prod con SQL de escritura.
++
++Lectura en prod (SELECT, dbt test, dbt source freshness) sí está permitida.
++"""
++
++import re
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).parent))
++from _common import block, read_event, strip_sql  # noqa: E402
++
++WRITE_SQL = re.compile(
++    r"\b(insert|update|delete|merge|drop|create|alter|truncate|copy|attach|detach|"
++    r"install|load|checkpoint|vacuum|grant|revoke|comment)\b"
++)
++PROD = re.compile(r"\bdb_prod\b")
++USE_PROD = re.compile(r"\buse\s+\"?db_prod\b")
++
++# Servidor MCP de solo lectura (ver .mcp.json): ahí no se escribe nada.
++READ_ONLY_SERVER = "mcp__motherduck__"
++
++DBT_WRITE_CMDS = r"(run|build|seed|snapshot|run-operation|clone|retry)"
++DBT_PROD_WRITE = re.compile(rf"\bdbt\s+(?:[^|;&]*\s)?{DBT_WRITE_CMDS}\b[^|;&]*(--target[ =]prod\b|-t\s+prod\b)")
++DBT_TARGET_ENV = re.compile(r"\bDBT_TARGET=prod\b")
++
++
++def check_sql(sql: str, read_only_server: bool) -> None:
++    clean = strip_sql(sql)
++    if read_only_server and WRITE_SQL.search(clean):
++        block(
++            "el servidor MCP 'motherduck' es de solo lectura. Para escribir en dev "
++            "usa 'motherduck_dev' (o mejor, materializa con dbt en target dev)."
++        )
++    if USE_PROD.search(clean):
++        block("`USE db_prod` no está permitido: cualifica las tablas como db_prod.<schema>.<tabla> solo para leer.")
++    if PROD.search(clean) and WRITE_SQL.search(clean):
++        block("SQL de escritura contra db_prod. Producción solo se modifica vía CI/dbt prod lanzado por Pacc.")
++
++
++def check_bash(cmd: str) -> None:
++    if DBT_PROD_WRITE.search(cmd) or (DBT_TARGET_ENV.search(cmd) and re.search(rf"\bdbt\s+{DBT_WRITE_CMDS}\b", cmd)):
++        block(
++            "dbt de escritura contra el target prod. Trabaja con --target dev; "
++            "en prod solo se permiten lecturas (dbt test, dbt source freshness, dbt compile/ls)."
++        )
++    runs_sql = re.search(r"\b(duckdb|python3?|uv\s+run|md:)", cmd)
++    # En Bash el SQL suele ir entre comillas: aquí no se quitan los literales.
++    if runs_sql and PROD.search(cmd.lower()) and WRITE_SQL.search(cmd.lower()):
++        block("el comando mezcla db_prod con SQL de escritura.")
++
++
++def main() -> None:
++    event = read_event()
++    tool = event.get("tool_name", "")
++    tool_input = event.get("tool_input", {}) or {}
++
++    if tool.startswith("mcp__motherduck"):
++        sql = tool_input.get("sql") or tool_input.get("query") or ""
++        if "switch_database_connection" in tool:
++            path = str(tool_input.get("path", ""))
++            if "db_prod" in path and not tool.startswith(READ_ONLY_SERVER):
++                block("no se puede conmutar el servidor de escritura a db_prod.")
++        check_sql(sql, read_only_server=tool.startswith(READ_ONLY_SERVER))
++    elif tool == "Bash":
++        check_bash(tool_input.get("command", ""))
++
++    sys.exit(0)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/.claude/hooks/guard_secrets.py b/.claude/hooks/guard_secrets.py
+new file mode 100755
+index 0000000..640086f
+--- /dev/null
++++ b/.claude/hooks/guard_secrets.py
+@@ -0,0 +1,66 @@
++#!/usr/bin/env python3
++"""PreToolUse: evita que los secretos entren en el contexto de Claude.
++
++Bloquea leer/editar .env (no .env.example), ~/.aws/, ~/.dbt/profiles.yml y
++~/.motherduck, y comandos Bash que impriman tokens o variables de entorno.
++Cargar .env para ejecutar (`source .env`, `set -a; . .env`) sí está permitido:
++no imprime nada.
++"""
++
++import re
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).parent))
++from _common import block, read_event  # noqa: E402
++
++SECRET_VARS = r"(MOTHERDUCK_TOKEN|motherduck_token|AWS_SECRET_ACCESS_KEY|AWS_ACCESS_KEY_ID|AWS_SESSION_TOKEN)"
++
++
++def is_secret_path(path: str) -> bool:
++    p = path.replace("\\", "/")
++    name = p.rsplit("/", 1)[-1]
++    if name == ".env" or (name.startswith(".env.") and name not in (".env.example", ".env.sample")):
++        return True
++    return bool(re.search(r"(^|/)\.aws/|(^|/)\.dbt/profiles\.ya?ml$|(^|/)\.motherduck", p))
++
++
++READERS = (
++    r"(cat|less|more|head|tail|bat|batcat|grep|rg|egrep|sed|awk|cut|sort|"
++    r"strings|xxd|od|base64|cp|mv|scp|curl|nl|tac|diff)"
++)
++BASH_PATTERNS = [
++    (re.compile(rf"\b{READERS}\b[^|;&]*(?<![\w.])\.env(?!\.example|\.sample)\b"), "leer .env"),
++    (re.compile(r"\.aws/(credentials|config)"), "leer credenciales de AWS"),
++    (re.compile(r"\.dbt/profiles\.ya?ml"), "leer ~/.dbt/profiles.yml"),
++    (re.compile(rf"\$\{{?{SECRET_VARS}\b"), "expandir una variable con secretos"),
++    (re.compile(rf"\b(printenv|echo|print)\b[^|;&]*\b{SECRET_VARS}\b"), "imprimir un secreto"),
++    (re.compile(r"(^|[;&|]\s*)(printenv|env|export\s+-p|set)\s*($|[|;&>])"), "volcar todas las variables de entorno"),
++    (re.compile(r"motherduck_token="), "poner el token en una cadena de conexión"),
++]
++
++
++def main() -> None:
++    event = read_event()
++    tool = event.get("tool_name", "")
++    ti = event.get("tool_input", {}) or {}
++
++    if tool in ("Read", "Edit", "Write", "MultiEdit", "NotebookEdit"):
++        path = ti.get("file_path") or ti.get("notebook_path") or ""
++        if is_secret_path(path):
++            block(f"'{path}' contiene secretos. Si necesitas saber qué variables hay, mira .env.example.")
++    elif tool in ("Grep", "Glob"):
++        path = ti.get("path", "") or ""
++        if is_secret_path(path):
++            block(f"'{path}' contiene secretos.")
++    elif tool == "Bash":
++        cmd = ti.get("command", "")
++        for pattern, what in BASH_PATTERNS:
++            if pattern.search(cmd):
++                block(f"el comando intenta {what}. Las credenciales ya están en el entorno; no hace falta verlas.")
++
++    sys.exit(0)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/.claude/hooks/post_edit.py b/.claude/hooks/post_edit.py
+new file mode 100755
+index 0000000..0240868
+--- /dev/null
++++ b/.claude/hooks/post_edit.py
+@@ -0,0 +1,77 @@
++#!/usr/bin/env python3
++"""PostToolUse (Edit/Write/MultiEdit): lint + validación de dbt.
++
++  .sql -> sqlfluff fix + sqlfluff lint
++  .py  -> ruff format + ruff check --fix
++  models/, macros/, tests/, snapshots/, seeds/, *.yml del proyecto -> dbt parse
++
++Si la herramienta no está instalada, se salta sin error. Si algo falla,
++exit 2 y el error le llega a Claude para que lo corrija.
++"""
++
++import os
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).parent))
++from _common import read_event  # noqa: E402
++
++DBT_DIRS = ("models", "macros", "tests", "snapshots", "seeds", "analyses")
++DBT_FILES = ("dbt_project.yml", "packages.yml", "profiles.yml")
++
++
++def run(cmd, cwd, timeout=120):
++    try:
++        res = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
++        return res.returncode, (res.stdout + res.stderr).strip()
++    except subprocess.TimeoutExpired:
++        return 0, ""  # no bloquear por lentitud
++    except OSError as exc:
++        return 0, str(exc)
++
++
++def main() -> None:
++    event = read_event()
++    ti = event.get("tool_input", {}) or {}
++    path = Path(ti.get("file_path", ""))
++    root = Path(os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or ".").resolve()
++    if not path.is_file():
++        sys.exit(0)
++    try:
++        rel = path.resolve().relative_to(root)
++    except ValueError:
++        sys.exit(0)  # fuera del repo
++
++    errors = []
++
++    if path.suffix == ".sql" and shutil.which("sqlfluff"):
++        run(["sqlfluff", "fix", "--quiet", "--force", str(rel)], root)
++        code, out = run(["sqlfluff", "lint", "--disable-progress-bar", str(rel)], root)
++        if code != 0:
++            errors.append(f"sqlfluff lint en {rel}:\n{out[-3000:]}")
++
++    if path.suffix == ".py" and shutil.which("ruff"):
++        run(["ruff", "format", str(rel)], root)
++        code, out = run(["ruff", "check", "--fix", str(rel)], root)
++        if code != 0:
++            errors.append(f"ruff en {rel}:\n{out[-3000:]}")
++
++    touches_dbt = rel.parts and (rel.parts[0] in DBT_DIRS or str(rel) in DBT_FILES)
++    if touches_dbt and path.suffix in (".sql", ".yml", ".yaml") and shutil.which("dbt"):
++        if (root / "packages.yml").exists() and not (root / "dbt_packages").exists():
++            print("dbt parse omitido: falta `dbt deps`.", file=sys.stderr)
++        else:
++            code, out = run(["dbt", "parse", "--quiet", "--target", "dev"], root, timeout=180)
++            if code != 0:
++                errors.append(f"dbt parse falló tras editar {rel}:\n{out[-3000:]}")
++
++    if errors:
++        print("\n\n".join(errors), file=sys.stderr)
++        sys.exit(2)
++    sys.exit(0)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/.claude/settings.json b/.claude/settings.json
+new file mode 100644
+index 0000000..8781504
+--- /dev/null
++++ b/.claude/settings.json
+@@ -0,0 +1,96 @@
++{
++  "$schema": "https://json.schemastore.org/claude-code-settings.json",
++  "enabledMcpjsonServers": ["motherduck", "motherduck_dev"],
++  "permissions": {
++    "allow": [
++      "Bash(dbt parse:*)",
++      "Bash(dbt compile:*)",
++      "Bash(dbt ls:*)",
++      "Bash(dbt list:*)",
++      "Bash(dbt debug:*)",
++      "Bash(dbt deps:*)",
++      "Bash(dbt show:*)",
++      "Bash(dbt test:*)",
++      "Bash(dbt source freshness:*)",
++      "Bash(sqlfluff lint:*)",
++      "Bash(sqlfluff fix:*)",
++      "Bash(ruff:*)",
++      "Bash(git status:*)",
++      "Bash(git diff:*)",
++      "Bash(git log:*)",
++      "Bash(git show:*)",
++      "Bash(git branch:*)",
++      "mcp__motherduck__list_databases",
++      "mcp__motherduck__list_tables",
++      "mcp__motherduck__list_columns",
++      "mcp__motherduck__execute_query"
++    ],
++    "ask": [
++      "Bash(dbt run:*)",
++      "Bash(dbt build:*)",
++      "Bash(dbt seed:*)",
++      "Bash(dbt snapshot:*)",
++      "Bash(dbt run-operation:*)",
++      "Bash(git push:*)",
++      "mcp__motherduck_dev__execute_query"
++    ],
++    "deny": [
++      "Read(./.env)",
++      "Read(./.env.*)",
++      "Read(~/.aws/**)",
++      "Read(~/.dbt/profiles.yml)",
++      "Edit(./.env)",
++      "Edit(./.env.*)",
++      "Bash(dbt run --target prod:*)",
++      "Bash(dbt build --target prod:*)",
++      "Bash(git push --force:*)",
++      "Bash(git push -f:*)"
++    ]
++  },
++  "hooks": {
++    "PreToolUse": [
++      {
++        "matcher": "mcp__motherduck.*|Bash",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_prod.py",
++            "timeout": 10
++          }
++        ]
++      },
++      {
++        "matcher": "Bash",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_git.py",
++            "timeout": 10
++          }
++        ]
++      },
++      {
++        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Grep|Glob|Bash",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_secrets.py",
++            "timeout": 10
++          }
++        ]
++      }
++    ],
++    "PostToolUse": [
++      {
++        "matcher": "Edit|Write|MultiEdit",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post_edit.py",
++            "timeout": 240
++          }
++        ]
++      }
++    ]
++  }
++}
+diff --git a/.env.example b/.env.example
+new file mode 100644
+index 0000000..163e42b
+--- /dev/null
++++ b/.env.example
+@@ -0,0 +1,4 @@
++# Copia a .env y rellena. .env está en .gitignore y Claude Code tiene bloqueada su lectura.
++# Cárgalo en tu shell ANTES de lanzar `claude` (p. ej. `set -a; source .env; set +a` o direnv),
++# así dbt y el MCP de MotherDuck heredan el token sin que Claude lo vea.
++MOTHERDUCK_TOKEN=
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..675ad3f
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,14 @@
++# dbt
++target/
++dbt_packages/
++logs/
++.user.yml
++
++# Entorno
++.env
++.venv/
++venv/
++__pycache__/
++
++# Claude Code: config personal (la del equipo es .claude/settings.json)
++.claude/settings.local.json
+diff --git a/.mcp.json b/.mcp.json
+new file mode 100644
+index 0000000..4f84e82
+--- /dev/null
++++ b/.mcp.json
+@@ -0,0 +1,18 @@
++{
++  "mcpServers": {
++    "motherduck": {
++      "command": "uvx",
++      "args": ["mcp-server-motherduck", "--db-path", "md:", "--max-rows", "200", "--max-chars", "20000"],
++      "env": {
++        "motherduck_token": "${MOTHERDUCK_TOKEN}"
++      }
++    },
++    "motherduck_dev": {
++      "command": "uvx",
++      "args": ["mcp-server-motherduck", "--db-path", "md:db_dev", "--read-write", "--max-rows", "200", "--max-chars", "20000"],
++      "env": {
++        "motherduck_token": "${MOTHERDUCK_TOKEN}"
++      }
++    }
++  }
++}
+diff --git a/.sqlfluff b/.sqlfluff
+new file mode 100644
+index 0000000..53d2107
+--- /dev/null
++++ b/.sqlfluff
+@@ -0,0 +1,22 @@
++[sqlfluff]
++dialect = duckdb
++# Templater jinja con builtins de dbt: no necesita conexión a MotherDuck,
++# así el hook de lint es rápido y funciona sin token.
++templater = jinja
++max_line_length = 120
++exclude_rules = LT05
++
++[sqlfluff:templater:jinja]
++apply_dbt_builtins = True
++
++[sqlfluff:indentation]
++tab_space_size = 4
++
++[sqlfluff:rules:capitalisation.keywords]
++capitalisation_policy = lower
++
++[sqlfluff:rules:capitalisation.functions]
++extended_capitalisation_policy = lower
++
++[sqlfluff:rules:capitalisation.literals]
++capitalisation_policy = lower
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000..9587e35
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1,63 @@
++# modelos_mercado_it
++
++Modelado de datos (dbt-duckdb sobre MotherDuck) de las ofertas de empleo IT que recoge el repo
++[`estudio_mercado_its`](https://github.com/paccco/estudio_mercado_its): scraper diario de LinkedIn, Indeed y Glassdoor
++→ CSV en S3 → `sync_bronze.py` → `bronze.t_scrap_offers_b`. Este repo construye silver y gold encima.
++
++## Arquitectura
++| Capa | Esquema | Quién la escribe | Carpeta dbt | Materialización |
++|---|---|---|---|---|
++| bronze | `bronze` | `sync_bronze.py` (otro repo) | — (solo `source`) | tabla |
++| silver | `silver` | dbt | `models/staging`, `models/intermediate` | vista / tabla |
++| gold | `gold` | dbt | `models/marts` | tabla (Kimball: `fct_`, `dim_`) |
++
++- Entornos separados por **base de datos**: `db_dev` (target `dev`, por defecto) y `db_prod` (target `prod`).
++  La macro `generate_schema_name` usa el esquema tal cual (`silver`, `gold`) en ambos.
++- Bronze es **todo VARCHAR** (`all_varchar`, `union_by_name`) salvo `extraction_date` (DATE), `source_file`
++  y `ingested_at`. Las columnas nuevas de los CSV no se añaden a bronze.
++- En `db_dev` bronze solo tiene datos si se lanzó a mano la sincronización de dev.
++
++## Datos: lo que hay que saber
++- Grano de bronze: una fila por oferta **y fichero diario**. Dentro del día ya está deduplicado (por `job_url` y por
++  `title`+`company`+`location`); entre días la misma oferta reaparece → `int_offers__deduplicated` (una fila por `job_url`).
++- Una oferta puede salir en varias búsquedas (`search_query`, `search_location`): esas columnas describen la búsqueda,
++  no la oferta.
++- Pandas deja `'nan'`/`''` en los CSV: usa la macro `clean_varchar()` en staging.
++- Salario: `interval` (yearly/monthly/…), `min_amount`, `max_amount`, `currency` vienen sin normalizar y casi siempre nulos.
++- Los ficheros pueden llegar tarde (la carga recorre todo `raw/`): cualquier incremental debe tener margen de días.
++
++## Comandos
++```bash
++pip install -r requirements.txt && dbt deps
++dbt build --select <modelo>+ --target dev     # materializa + tests en dev
++dbt test --select <modelo> --target prod      # leer/validar prod está permitido
++dbt source freshness --target prod
++sqlfluff lint models/   |   ruff check .
++```
++El token va en `MOTHERDUCK_TOKEN`, exportado en la shell **antes** de lanzar `claude` (ver `.env.example`).
++
++## Reglas
++- **Nunca escribas en `db_prod`.** Ni por MCP, ni con `dbt run/build --target prod`. Lo bloquea un hook; no intentes rodearlo.
++  Producción la despliega Pacc.
++- Nada de `db_dev`/`db_prod` hardcodeado en modelos: `source()` y `ref()` siempre.
++- Staging: 1:1 con la fuente, solo renombrar/castear/limpiar. Lógica de negocio en intermediate o marts.
++- Nombres: `stg_<fuente>__<entidad>`, `int_<entidad>__<verbo>`, `fct_<proceso>`, `dim_<entidad>`. Cada carpeta tiene su `_<carpeta>__models.yml`.
++- Todo modelo nuevo: descripción + `unique`/`not_null` en su clave. Si cambias el grano, cambia los tests.
++- SQL en minúsculas; formato con sqlfluff (lo aplica un hook al guardar).
++- Ramas: `feat/*` → PR a `dev` → PR a `main`. Nunca commit ni push a `main`.
++
++## MCP de MotherDuck
++- `motherduck`: **solo lectura**, ve `db_dev` y `db_prod`. Úsalo para explorar.
++- `motherduck_dev`: lectura/escritura sobre `db_dev`, para pruebas puntuales. Para crear objetos, mejor dbt.
++- Consultas siempre con `LIMIT` y sin traer `description` entera.
++
++## Subagentes (úsalos de forma proactiva)
++- `explorer` → antes de escribir un modelo o cuando necesites saber cómo son los datos reales.
++- `data-quality-reviewer` → después de crear o cambiar un modelo, y si algo en los datos parece raro.
++- `pr-reviewer` → antes de cualquier push o PR.
++
++## Hooks activos (`.claude/hooks/`)
++- `guard_prod.py`: bloquea escrituras en `db_prod` (MCP y Bash) y cualquier escritura desde el MCP de solo lectura.
++- `guard_git.py`: bloquea commit/push en `main` y los push forzados.
++- `guard_secrets.py`: bloquea leer `.env`, `~/.aws`, `~/.dbt/profiles.yml` e imprimir tokens.
++- `post_edit.py`: tras editar, `sqlfluff fix/lint` (.sql), `ruff` (.py) y `dbt parse`. Si falla, corrige antes de seguir.
+diff --git a/README.md b/README.md
+index 6a3371b..069e3b0 100644
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,29 @@
+ # modelos_mercado_it
+-Modelado de datos en arquitectura de datos del repo estudio_mercado_its
++
++Modelado de datos en arquitectura medallion (dbt-duckdb sobre MotherDuck) de las ofertas de empleo IT que recoge el repo
++[estudio_mercado_its](https://github.com/paccco/estudio_mercado_its).
++
++```
++bronze.t_scrap_offers_b  ──►  silver.stg_scraper__offers  ──►  silver.int_offers__deduplicated  ──►  gold (Kimball)
++   (sync_bronze.py)              tipado y limpieza 1:1           una fila por job_url
++```
++
++## Puesta en marcha
++```bash
++python -m venv .venv && source .venv/bin/activate
++pip install -r requirements.txt
++dbt deps
++cp .env.example .env            # rellena MOTHERDUCK_TOKEN
++set -a; source .env; set +a
++dbt debug && dbt build --target dev
++```
++
++| Target | Base de datos MotherDuck |
++|---|---|
++| `dev` (por defecto) | `db_dev` |
++| `prod` | `db_prod` |
++
++## Claude Code
++El repo trae configuración para Claude Code: `CLAUDE.md`, subagentes en `.claude/agents/`
++(`explorer`, `data-quality-reviewer`, `pr-reviewer`), hooks en `.claude/hooks/` y el MCP de MotherDuck en `.mcp.json`.
++Requiere `uv` (para `uvx mcp-server-motherduck`) y `MOTHERDUCK_TOKEN` exportado antes de lanzar `claude`.
+diff --git a/analyses/.gitkeep b/analyses/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/dbt_project.yml b/dbt_project.yml
+new file mode 100644
+index 0000000..e89c5ab
+--- /dev/null
++++ b/dbt_project.yml
+@@ -0,0 +1,37 @@
++name: modelos_mercado_it
++version: "0.1.0"
++config-version: 2
++
++profile: modelos_mercado_it
++
++model-paths: ["models"]
++analysis-paths: ["analyses"]
++test-paths: ["tests"]
++seed-paths: ["seeds"]
++macro-paths: ["macros"]
++snapshot-paths: ["snapshots"]
++
++clean-targets:
++  - target
++  - dbt_packages
++
++# Medallion sobre MotherDuck. Los entornos se separan por base de datos
++# (db_dev / db_prod), así que el esquema es siempre el mismo:
++#   bronze -> lo carga sync_bronze.py (repo estudio_mercado_its), aquí es solo source
++#   silver -> staging + intermediate
++#   gold   -> marts (modelo Kimball)
++models:
++  modelos_mercado_it:
++    staging:
++      +schema: silver
++      +materialized: view
++    intermediate:
++      +schema: silver
++      +materialized: table
++    marts:
++      +schema: gold
++      +materialized: table
++
++data_tests:
++  modelos_mercado_it:
++    +store_failures: false
+diff --git a/macros/clean_varchar.sql b/macros/clean_varchar.sql
+new file mode 100644
+index 0000000..a302187
+--- /dev/null
++++ b/macros/clean_varchar.sql
+@@ -0,0 +1,10 @@
++{#
++    Bronze se carga con all_varchar: normaliza vacíos y los restos de pandas
++    ('nan', 'None', 'NaN') a NULL.
++#}
++{% macro clean_varchar(column) -%}
++    case
++        when lower(trim({{ column }})) in ('', 'nan', 'none', 'null') then null
++        else trim({{ column }})
++    end
++{%- endmacro %}
+diff --git a/macros/generate_schema_name.sql b/macros/generate_schema_name.sql
+new file mode 100644
+index 0000000..e13f64f
+--- /dev/null
++++ b/macros/generate_schema_name.sql
+@@ -0,0 +1,12 @@
++{#
++    dev y prod viven en bases de datos distintas (db_dev / db_prod),
++    así que usamos el esquema custom tal cual (silver, gold) en vez del
++    comportamiento por defecto de dbt (<target_schema>_<custom>).
++#}
++{% macro generate_schema_name(custom_schema_name, node) -%}
++    {%- if custom_schema_name is none -%}
++        {{ target.schema }}
++    {%- else -%}
++        {{ custom_schema_name | trim }}
++    {%- endif -%}
++{%- endmacro %}
+diff --git a/models/intermediate/_intermediate__models.yml b/models/intermediate/_intermediate__models.yml
+new file mode 100644
+index 0000000..8e8b06c
+--- /dev/null
++++ b/models/intermediate/_intermediate__models.yml
+@@ -0,0 +1,22 @@
++version: 2
++
++models:
++  - name: int_offers__deduplicated
++    description: Una fila por job_url con la versión más reciente y el histórico de apariciones.
++    columns:
++      - name: job_url
++        data_tests:
++          - unique
++          - not_null
++      - name: first_seen_date
++        data_tests:
++          - not_null
++      - name: days_seen
++        data_tests:
++          - dbt_utils.accepted_range:
++              arguments:
++                min_value: 1
++    data_tests:
++      - dbt_utils.expression_is_true:
++          arguments:
++            expression: "first_seen_date <= last_seen_date"
+diff --git a/models/intermediate/int_offers__deduplicated.sql b/models/intermediate/int_offers__deduplicated.sql
+new file mode 100644
+index 0000000..dc7d76c
+--- /dev/null
++++ b/models/intermediate/int_offers__deduplicated.sql
+@@ -0,0 +1,41 @@
++-- Silver / intermediate: una fila por oferta (job_url) a lo largo de todos los días.
++-- Se queda con la versión más reciente de los atributos y guarda cuándo se vio
++-- por primera y última vez.
++
++with offers as (
++
++    select * from {{ ref('stg_scraper__offers') }}
++
++),
++
++seen as (
++
++    select
++        job_url,
++        min(extraction_date) as first_seen_date,
++        max(extraction_date) as last_seen_date,
++        count(distinct extraction_date) as days_seen
++    from offers
++    group by job_url
++
++),
++
++latest as (
++
++    select *
++    from offers
++    qualify row_number() over (
++        partition by job_url
++        order by extraction_date desc, ingested_at desc
++    ) = 1
++
++)
++
++select
++    latest.* exclude (extraction_date, source_file, ingested_at),
++    seen.first_seen_date,
++    seen.last_seen_date,
++    seen.days_seen,
++    latest.source_file as last_source_file
++from latest
++inner join seen on latest.job_url = seen.job_url
+diff --git a/models/marts/.gitkeep b/models/marts/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/models/staging/scraper/_scraper__models.yml b/models/staging/scraper/_scraper__models.yml
+new file mode 100644
+index 0000000..62bb6d1
+--- /dev/null
++++ b/models/staging/scraper/_scraper__models.yml
+@@ -0,0 +1,35 @@
++version: 2
++
++models:
++  - name: stg_scraper__offers
++    description: >
++      Bronze tipado y limpio, 1:1 con t_scrap_offers_b. Sin deduplicar entre días.
++    columns:
++      - name: job_url
++        data_tests:
++          - not_null
++      - name: site
++        data_tests:
++          - accepted_values:
++              arguments:
++                values: ["linkedin", "indeed", "glassdoor"]
++      - name: extraction_date
++        data_tests:
++          - not_null
++      - name: salary_interval
++        data_tests:
++          - accepted_values:
++              arguments:
++                values: ["yearly", "monthly", "weekly", "daily", "hourly"]
++              config:
++                severity: warn
++    data_tests:
++      - dbt_utils.unique_combination_of_columns:
++          arguments:
++            combination_of_columns: ["job_url", "source_file"]
++      - dbt_utils.expression_is_true:
++          arguments:
++            expression: "salary_min_amount <= salary_max_amount"
++          config:
++            where: "salary_min_amount is not null and salary_max_amount is not null"
++            severity: warn
+diff --git a/models/staging/scraper/_scraper__sources.yml b/models/staging/scraper/_scraper__sources.yml
+new file mode 100644
+index 0000000..a43e871
+--- /dev/null
++++ b/models/staging/scraper/_scraper__sources.yml
+@@ -0,0 +1,40 @@
++version: 2
++
++sources:
++  - name: scraper
++    description: >
++      Capa bronze cargada por scripts/sync_bronze.py (repo estudio_mercado_its).
++      Todo es VARCHAR (all_varchar + union_by_name) salvo las columnas de
++      trazabilidad. En db_dev solo hay datos si se lanzó la sincronización manual.
++    schema: bronze
++    # database: por defecto target.database -> db_dev o db_prod según el target
++    tables:
++      - name: t_scrap_offers_b
++        description: >
++          Una fila por oferta y fichero diario. El CSV se deduplica dentro del día
++          (job_url y title+company+location), pero la misma oferta reaparece en
++          días distintos.
++        config:
++          loaded_at_field: ingested_at
++          freshness:
++            warn_after: {count: 30, period: hour}
++            error_after: {count: 54, period: hour}
++        columns:
++          - name: job_url
++            data_tests:
++              - not_null
++          - name: site
++            data_tests:
++              - accepted_values:
++                  arguments:
++                    values: ["linkedin", "indeed", "glassdoor"]
++          - name: extraction_date
++            description: Fecha extraída del nombre del fichero (DATE).
++            data_tests:
++              - not_null
++          - name: source_file
++            description: URI s3:// del CSV de origen. Clave de idempotencia de la carga.
++            data_tests:
++              - not_null
++          - name: ingested_at
++            description: Timestamp de inserción en MotherDuck.
+diff --git a/models/staging/scraper/stg_scraper__offers.sql b/models/staging/scraper/stg_scraper__offers.sql
+new file mode 100644
+index 0000000..a4175a7
+--- /dev/null
++++ b/models/staging/scraper/stg_scraper__offers.sql
+@@ -0,0 +1,50 @@
++-- Silver / staging: tipado y limpieza 1:1 sobre bronze (una fila por fila de bronze).
++-- Columnas tomadas del esquema de salida de python-jobspy. Si alguna no existe en
++-- bronze, compruébalo con el subagente explorer (list_columns) antes de tocar nada.
++
++with source as (
++
++    select * from {{ source('scraper', 't_scrap_offers_b') }}
++
++),
++
++renamed as (
++
++    select
++        -- identificadores
++        {{ clean_varchar('id') }} as offer_source_id,
++        lower({{ clean_varchar('site') }}) as site,
++        {{ clean_varchar('job_url') }} as job_url,
++        {{ clean_varchar('job_url_direct') }} as job_url_direct,
++
++        -- oferta
++        {{ clean_varchar('title') }} as title,
++        {{ clean_varchar('company') }} as company,
++        {{ clean_varchar('location') }} as location,
++        try_cast({{ clean_varchar('date_posted') }} as date) as date_posted,
++        lower({{ clean_varchar('job_type') }}) as job_type,
++        lower({{ clean_varchar('job_level') }}) as job_level,
++        {{ clean_varchar('company_industry') }} as company_industry,
++        try_cast(lower({{ clean_varchar('is_remote') }}) as boolean) as is_remote,
++        {{ clean_varchar('description') }} as description,
++
++        -- salario (sin normalizar: interval = yearly/monthly/weekly/daily/hourly)
++        lower({{ clean_varchar('interval') }}) as salary_interval,
++        try_cast({{ clean_varchar('min_amount') }} as double) as salary_min_amount,
++        try_cast({{ clean_varchar('max_amount') }} as double) as salary_max_amount,
++        upper({{ clean_varchar('currency') }}) as salary_currency,
++
++        -- búsqueda que la encontró
++        {{ clean_varchar('search_query') }} as search_query,
++        {{ clean_varchar('search_location') }} as search_location,
++
++        -- trazabilidad
++        cast(extraction_date as date) as extraction_date,
++        source_file,
++        cast(ingested_at as timestamp) as ingested_at
++
++    from source
++
++)
++
++select * from renamed
+diff --git a/packages.yml b/packages.yml
+new file mode 100644
+index 0000000..4b0e77e
+--- /dev/null
++++ b/packages.yml
+@@ -0,0 +1,3 @@
++packages:
++  - package: dbt-labs/dbt_utils
++    version: [">=1.3.0", "<2.0.0"]
+diff --git a/profiles.yml b/profiles.yml
+new file mode 100644
+index 0000000..f599d92
+--- /dev/null
++++ b/profiles.yml
+@@ -0,0 +1,14 @@
++# El token NO va aquí: la extensión de MotherDuck lo lee de la variable
++# de entorno MOTHERDUCK_TOKEN. No lo metas en el path ("md:...?motherduck_token=")
++# porque acaba en logs y mensajes de error.
++modelos_mercado_it:
++  target: dev
++  outputs:
++    dev:
++      type: duckdb
++      path: "md:db_dev"
++      threads: 4
++    prod:
++      type: duckdb
++      path: "md:db_prod"
++      threads: 4
+diff --git a/requirements.txt b/requirements.txt
+new file mode 100644
+index 0000000..c3e6a52
+--- /dev/null
++++ b/requirements.txt
+@@ -0,0 +1,4 @@
++dbt-core>=1.10,<2.0
++dbt-duckdb>=1.9,<2.0
++sqlfluff>=3.0,<4.0
++ruff>=0.6
+diff --git a/ruff.toml b/ruff.toml
+new file mode 100644
+index 0000000..4d3010e
+--- /dev/null
++++ b/ruff.toml
+@@ -0,0 +1,5 @@
++line-length = 120
++target-version = "py311"
++
++[lint]
++select = ["E", "F", "I", "B", "UP", "SIM"]
+diff --git a/seeds/.gitkeep b/seeds/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/snapshots/.gitkeep b/snapshots/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/.gitkeep b/tests/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+-- 
+2.43.0
+
