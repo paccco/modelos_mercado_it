@@ -1,0 +1,37 @@
+name: modelos_mercado_it
+version: "0.1.0"
+config-version: 2
+
+profile: modelos_mercado_it
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+# Medallion sobre MotherDuck. Los entornos se separan por base de datos
+# (db_dev / db_prod), así que el esquema es siempre el mismo:
+#   bronze -> lo carga sync_bronze.py (repo estudio_mercado_its), aquí es solo source
+#   silver -> staging + intermediate
+#   gold   -> marts (modelo Kimball)
+models:
+  modelos_mercado_it:
+    staging:
+      +schema: silver
+      +materialized: view
+    intermediate:
+      +schema: silver
+      +materialized: table
+    marts:
+      +schema: gold
+      +materialized: table
+
+data_tests:
+  modelos_mercado_it:
+    +store_failures: false

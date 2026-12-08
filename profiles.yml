@@ -1,0 +1,14 @@
+# El token NO va aquí: la extensión de MotherDuck lo lee de la variable
+# de entorno MOTHERDUCK_TOKEN. No lo metas en el path ("md:...?motherduck_token=")
+# porque acaba en logs y mensajes de error.
+modelos_mercado_it:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:db_dev"
+      threads: 4
+    prod:
+      type: duckdb
+      path: "md:db_prod"
+      threads: 4

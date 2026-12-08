@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "motherduck": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -a; . ./.env; set +a; export motherduck_token=\"$MOTHERDUCK_TOKEN\"; exec uvx mcp-server-motherduck --db-path md: --read-write --max-rows 200 --max-chars 20000"
+      ]
+    },
+    "motherduck_dev": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "set -a; . ./.env; set +a; export motherduck_token=\"$MOTHERDUCK_TOKEN\"; exec uvx mcp-server-motherduck --db-path md:db_dev --read-write --max-rows 200 --max-chars 20000"
+      ]
+    }
+  }
+}
