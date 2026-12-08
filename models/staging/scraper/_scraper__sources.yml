@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: scraper
+    description: >
+      Capa bronze cargada por scripts/sync_bronze.py (repo estudio_mercado_its).
+      Todo es VARCHAR (all_varchar + union_by_name) salvo las columnas de
+      trazabilidad. En db_dev solo hay datos si se lanzó la sincronización manual.
+    schema: bronze
+    # database: por defecto target.database -> db_dev o db_prod según el target
+    tables:
+      - name: t_scrap_offers_b
+        description: >
+          Una fila por oferta y fichero diario. El CSV se deduplica dentro del día
+          (job_url y title+company+location), pero la misma oferta reaparece en
+          días distintos.
+        config:
+          loaded_at_field: ingested_at
+          freshness:
+            warn_after: {count: 30, period: hour}
+            error_after: {count: 54, period: hour}
+        columns:
+          - name: job_url
+            data_tests:
+              - not_null
+          - name: site
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["linkedin", "indeed", "glassdoor"]
+          - name: extraction_date
+            description: Fecha extraída del nombre del fichero (DATE).
+            data_tests:
+              - not_null
+          - name: source_file
+            description: URI s3:// del CSV de origen. Clave de idempotencia de la carga.
+            data_tests:
+              - not_null
+          - name: ingested_at
+            description: Timestamp de inserción en MotherDuck.

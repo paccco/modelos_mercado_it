@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_scraper__offers
+    description: >
+      Bronze tipado y limpio, 1:1 con t_scrap_offers_b. Sin deduplicar entre días.
+    columns:
+      - name: job_url
+        data_tests:
+          - not_null
+      - name: site
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
+      - name: extraction_date
+        data_tests:
+          - not_null
+      - name: salary_interval
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["yearly", "monthly", "weekly", "daily", "hourly"]
+              config:
+                severity: warn
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ["job_url", "source_file"]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "salary_min_amount <= salary_max_amount"
+          config:
+            where: "salary_min_amount is not null and salary_max_amount is not null"
+            severity: warn

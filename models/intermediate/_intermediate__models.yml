@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_offers__deduplicated
+    description: Una fila por job_url con la versión más reciente y el histórico de apariciones.
+    columns:
+      - name: job_url
+        data_tests:
+          - unique
+          - not_null
+      - name: first_seen_date
+        data_tests:
+          - not_null
+      - name: days_seen
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "first_seen_date <= last_seen_date"
