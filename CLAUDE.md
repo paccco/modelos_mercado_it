@@ -47,7 +47,10 @@ El token va en `MOTHERDUCK_TOKEN`, exportado en la shell **antes** de lanzar `cl
 - Ramas: `feat/*` → PR a `dev` → PR a `main`. Nunca commit ni push a `main`.
 
 ## MCP de MotherDuck
-- `motherduck`: **solo lectura**, ve `db_dev` y `db_prod`. Úsalo para explorar.
+- `motherduck`: **solo lectura**, ve `db_dev` y `db_prod`. Úsalo para explorar. Arranca con `--read-write` porque
+  `--read-only` exige un token *read-scaling* (no disponible en el plan gratuito): la solo-lectura la impone el hook
+  `guard_prod.py`, que bloquea cualquier SQL de escritura de `mcp__motherduck__`, no el token. Además `db_prod` es un
+  share de solo lectura para `sa_dev`.
 - `motherduck_dev`: lectura/escritura sobre `db_dev`, para pruebas puntuales. Para crear objetos, mejor dbt.
 - Consultas siempre con `LIMIT` y sin traer `description` entera.
 

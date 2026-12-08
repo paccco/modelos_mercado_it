@@ -19,6 +19,12 @@ from _common import block, read_event, strip_sql  # noqa: E402
 
 WRITE_SQL = re.compile(
     r"\b(insert|update|delete|merge|drop|create|alter|truncate|copy|attach|detach|"
+    r"install|load|checkpoint|vacuum|grant|revoke|comment|export)\b"
+)
+# En Bash, `export` es casi siempre el builtin de la shell (export VAR=...), no
+# EXPORT DATABASE: se excluye para no bloquear lecturas legítimas de db_prod.
+WRITE_SQL_BASH = re.compile(
+    r"\b(insert|update|delete|merge|drop|create|alter|truncate|copy|attach|detach|"
     r"install|load|checkpoint|vacuum|grant|revoke|comment)\b"
 )
 PROD = re.compile(r"\bdb_prod\b")
@@ -53,7 +59,7 @@ def check_bash(cmd: str) -> None:
         )
     runs_sql = re.search(r"\b(duckdb|python3?|uv\s+run|md:)", cmd)
     # En Bash el SQL suele ir entre comillas: aquí no se quitan los literales.
-    if runs_sql and PROD.search(cmd.lower()) and WRITE_SQL.search(cmd.lower()):
+    if runs_sql and PROD.search(cmd.lower()) and WRITE_SQL_BASH.search(cmd.lower()):
         block("el comando mezcla db_prod con SQL de escritura.")
 
 
