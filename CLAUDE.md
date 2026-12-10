@@ -9,7 +9,7 @@ Modelado de datos (dbt-duckdb sobre MotherDuck) de las ofertas de empleo IT que 
 |---|---|---|---|---|
 | bronze | `bronze` | `sync_bronze.py` (otro repo) | — (solo `source`) | tabla |
 | silver | `silver` | dbt | `models/staging`, `models/intermediate` | vista / tabla |
-| gold | `gold` | dbt | `models/marts` | tabla (Kimball: `fct_`, `dim_`) |
+| gold | `gold` | dbt | `models/marts` | tabla (Kimball: `fct_`, `dim_`, `bridge_`) |
 
 - Entornos separados por **base de datos**: `db_dev` (target `dev`, por defecto) y `db_prod` (target `prod`).
   La macro `generate_schema_name` usa el esquema tal cual (`silver`, `gold`) en ambos.
@@ -45,7 +45,7 @@ exportarlo. El hook SessionStart (`load_env.sh`) carga `.env` y el venv en los c
   Producción la despliega Pacc.
 - Nada de `db_dev`/`db_prod` hardcodeado en modelos: `source()` y `ref()` siempre.
 - Staging: 1:1 con la fuente, solo renombrar/castear/limpiar. Lógica de negocio en intermediate o marts.
-- Nombres: `stg_<fuente>__<entidad>`, `int_<entidad>__<verbo>`, `fct_<proceso>`, `dim_<entidad>`. Cada carpeta tiene su `_<carpeta>__models.yml`.
+- Nombres: `stg_<fuente>__<entidad>`, `int_<entidad>__<verbo>`, `fct_<proceso>`, `dim_<entidad>`, `bridge_<entidad>_<entidad>` (relación N:M entre un hecho y una dimensión). Cada carpeta tiene su `_<carpeta>__models.yml`.
 - Todo modelo nuevo: descripción + `unique`/`not_null` en su clave. Si cambias el grano, cambia los tests.
 - SQL en minúsculas; formato con sqlfluff (lo aplica un hook al guardar).
 - Ramas: **gitflow**, con `dev` como rama de desarrollo (el `develop` de gitflow) y `main` como producción.

@@ -77,6 +77,10 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: ["job_url", "source_file"]
+      # grano real: una aparición por oferta y día (fct_offer_appearances depende de ello)
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ["job_url", "extraction_date"]
       - dbt_utils.expression_is_true:
           arguments:
             expression: "salary_min_amount <= salary_max_amount"

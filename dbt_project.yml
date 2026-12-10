@@ -32,6 +32,13 @@ models:
       +schema: gold
       +materialized: table
 
+vars:
+  # Antes de esta fecha solo hay un fichero al mes con extraction_date sintético (carga histórica):
+  # first_seen_date y days_seen no son fiables para medir la vida de una oferta.
+  daily_scrape_start_date: "2026-10-01"
+  # Margen máximo entre date_posted y first_seen_date para dar por buena la fecha del portal.
+  max_date_posted_lag_days: 30
+
 data_tests:
   modelos_mercado_it:
     +store_failures: false

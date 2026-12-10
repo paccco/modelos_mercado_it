@@ -2,13 +2,144 @@ version: 2
 
 models:
   - name: int_offers__deduplicated
-    description: Una fila por job_url con la versión más reciente y el histórico de apariciones.
+    description: >
+      Una fila por job_url con la versión más reciente de los atributos y el histórico de
+      apariciones. Antes de var('daily_scrape_start_date') solo hay un fichero al mes con fecha
+      sintética: ahí first_seen_date y days_seen no miden la vida real de la oferta.
     columns:
+      - name: offer_key
+        description: >
+          Hash de site + title + company + location normalizados con normalize_text (minúsculas,
+          sin acentos, espacios colapsados). Agrupa los reposts: la misma oferta publicada con
+          distinta URL. No es único. Limitaciones: si location es nula la clave puede juntar
+          ofertas de ciudades distintas, y una misma oferta con y sin location queda en dos claves;
+          además puede juntar vacantes simultáneas iguales (no son reposts).
+        data_tests:
+          - not_null
       - name: job_url
         data_tests:
           - unique
           - not_null
+      - name: site
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
+      - name: date_posted
+        description: date_posted de la última aparición (LinkedIn lo refresca entre días).
+      - name: first_date_posted
+        description: date_posted de la primera aparición de la URL. Base de offer_date.
       - name: first_seen_date
+        description: Primer extraction_date en que aparece la oferta.
+        data_tests:
+          - not_null
+      - name: last_seen_date
+        description: Último extraction_date en que aparece la oferta.
+        data_tests:
+          - not_null
+      - name: days_seen
+        description: Número de días distintos en que aparece la oferta.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+      - name: last_source_file
+        description: Fichero de la última aparición, de donde salen los atributos.
+      - name: is_date_reliable
+        description: >
+          True si first_date_posted es fiable: LinkedIn, primera aparición desde
+          var('daily_scrape_start_date') y first_date_posted entre first_seen_date menos
+          var('max_date_posted_lag_days') días y first_seen_date.
+        data_tests:
+          - not_null
+      - name: offer_date
+        description: >
+          Fecha de publicación estimada: first_date_posted si is_date_reliable, si no first_seen_date.
+        data_tests:
+          - not_null
+      - name: times_reposted
+        description: >
+          Número de otras URLs con la misma offer_key, es decir, cuántas veces se ha vuelto a
+          publicar la oferta. 0 si no tiene reposts. Igual en todas las URLs de una misma offer_key.
+          Null si location es nula (la clave no es fiable). Puede contar vacantes simultáneas.
+        data_tests:
+          - not_null:
+              config:
+                where: "location is not null"
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+          - dbt_utils.accepted_range:
+              name: int_offers__deduplicated_times_reposted_max
+              arguments:
+                max_value: 50
+              config:
+                severity: warn
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "first_seen_date <= last_seen_date"
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_days_seen_le_span
+          arguments:
+            expression: "days_seen <= last_seen_date - first_seen_date + 1"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "offer_date <= first_seen_date"
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_offer_date_source
+          arguments:
+            expression: "offer_date = case when is_date_reliable then first_date_posted else first_seen_date end"
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_reliable_implies_linkedin
+          arguments:
+            expression: "not is_date_reliable or site = 'linkedin'"
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_reliable_date_in_window
+          arguments:
+            expression: >
+              not is_date_reliable
+              or first_date_posted between first_seen_date - {{ var('max_date_posted_lag_days') }}
+              and first_seen_date
+      # calidad de la fuente: avisa, no bloquea
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_date_posted_not_after_first_seen
+          arguments:
+            expression: "first_date_posted <= first_seen_date"
+          config:
+            where: "site = 'linkedin' and first_seen_date >= date '{{ var(\"daily_scrape_start_date\") }}'"
+            severity: warn
+
+  - name: int_offer_searches__deduplicated
+    description: >
+      Una fila por oferta (job_url) y búsqueda (search_query + search_location) que la encontró,
+      con cuándo se vio. Conserva las búsquedas que int_offers__deduplicated pierde al quedarse
+      con la última aparición.
+    columns:
+      - name: offer_search_id
+        description: Hash de job_url + search_query + search_location.
+        data_tests:
+          - unique
+          - not_null
+      - name: job_url
+        data_tests:
+          - not_null  # relationships ignora los nulos
+          - relationships:
+              arguments:
+                to: ref('int_offers__deduplicated')
+                field: job_url
+      - name: search_query
+        description: Término de la búsqueda.
+        data_tests:
+          - not_null
+      - name: search_location
+        description: Ubicación de la búsqueda.
+        data_tests:
+          - not_null
+      - name: first_seen_date
+        data_tests:
+          - not_null
+      - name: last_seen_date
         data_tests:
           - not_null
       - name: days_seen
@@ -19,4 +150,4 @@ models:
     data_tests:
       - dbt_utils.expression_is_true:
           arguments:
-            expression: "first_seen_date <= last_seen_date"
+            expression: "first_seen_date <= last_seen_date and days_seen <= last_seen_date - first_seen_date + 1"
