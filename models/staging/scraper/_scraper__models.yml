@@ -36,7 +36,13 @@ models:
       - name: job_level
         description: Nivel de seniority según el portal (sobre todo LinkedIn), en minúsculas.
       - name: company_industry
-        description: Sector de la empresa según el portal.
+        description: Sector de la empresa según el portal (LinkedIn e Indeed usan taxonomías distintas).
+      - name: company_url
+        description: >
+          URL de la empresa en el portal (LinkedIn /company/<slug>, Glassdoor /Overview/…, Indeed /cmp/…).
+          No sirve como clave entre portales.
+      - name: company_logo
+        description: URL del logo de la empresa en el CDN del portal.
       - name: is_remote
         description: Si el portal marca la oferta como remota.
       - name: description

@@ -27,6 +27,13 @@ models:
           - accepted_values:
               arguments:
                 values: ["linkedin", "indeed", "glassdoor"]
+      - name: company_id
+        description: Empresa de la oferta (dim_company). Nulo si la oferta no trae empresa.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_id
       - name: title
         description: Título del puesto (última aparición).
       - name: company
@@ -65,6 +72,10 @@ models:
               arguments:
                 min_value: 0
     data_tests:
+      # company_id nulo si y solo si la oferta no trae empresa
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "(company_id is null) = (company is null)"
       - dbt_utils.expression_is_true:
           arguments:
             expression: "first_seen_date <= last_seen_date"
@@ -305,3 +316,57 @@ models:
             expression: "salary_mid_eur_yearly is not null"
           config:
             where: "eur_per_unit is not null and salary_interval is not null"
+
+  - name: dim_company
+    description: >
+      Una fila por empresa, identificada por el nombre normalizado (macro normalize_company_name:
+      sin sufijos legales ni de país, así "Accenture" y "Accenture España" son la misma). No junta
+      filiales ni unidades ("Capgemini" y "Capgemini Engineering" van aparte). La URL del portal no
+      sirve como clave: cada portal usa un formato y LinkedIn tiene varias por empresa.
+    columns:
+      - name: company_id
+        description: Hash de company_name_normalized. Clave de la empresa en gold.
+        data_tests:
+          - unique
+          - not_null
+      - name: company_name_normalized
+        description: >
+          Nombre normalizado y sin espacios (macro normalize_company_name). Clave natural.
+          Limitación: dos empresas distintas con el mismo nombre se juntan (p. ej. Kraken).
+        data_tests:
+          - unique
+          - not_null
+      - name: company_name
+        description: >
+          Variante del nombre más corta entre sus ofertas (suele ser la que no lleva sufijo legal o
+          de país); a igual longitud, la más frecuente y luego la alfabética.
+        data_tests:
+          - not_null
+      - name: company_type
+        description: >
+          employer (por defecto), staffing (ETT, selección, headhunter), job_board (portal,
+          agregador o plataforma) o confidential (empresa oculta). Sale del seed company_types,
+          que se mantiene a mano: una agencia nueva sale como employer hasta que se añada.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["employer", "staffing", "job_board", "confidential"]
+      - name: company_industry
+        description: >
+          Sector más frecuente entre sus ofertas, prefiriendo el de LinkedIn (Indeed usa otra
+          taxonomía; Glassdoor no lo da). Nulo si ninguna oferta lo trae. Poco fiable en
+          consultoras y agencias: en LinkedIn varía por oferta (~20 % de las empresas tienen
+          varios) y a veces es el del cliente (Adecco sale como fabricante de electrodomésticos).
+      - name: company_logo
+        description: URL del logo en la oferta vista más recientemente.
+      - name: linkedin_url
+        description: URL de la empresa en LinkedIn más frecuente. Nula si no tiene ofertas de LinkedIn.
+    data_tests:
+      # clave solo con letras, números y &; se toleran las claves sin letras latinas
+      # (nombres en japonés o chino, que la macro deja tal cual)
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "regexp_matches(company_name_normalized, '^[a-z0-9&]+$') or not regexp_matches(company_name_normalized, '[a-z]')"
+          config:
+            severity: warn

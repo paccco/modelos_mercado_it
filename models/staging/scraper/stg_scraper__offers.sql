@@ -27,6 +27,8 @@ renamed as (
         lower({{ clean_varchar('job_type') }}) as job_type,
         lower({{ clean_varchar('job_level') }}) as job_level,
         {{ clean_varchar('company_industry') }} as company_industry,
+        {{ clean_varchar('company_url') }} as company_url,
+        {{ clean_varchar('company_logo') }} as company_logo,
         cast(is_remote as boolean) as is_remote,
         {{ clean_varchar('description') }} as description,
 

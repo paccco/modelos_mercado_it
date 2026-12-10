@@ -55,3 +55,31 @@ seeds:
       - dbt_utils.expression_is_true:
           arguments:
             expression: "0 < min_amount and min_amount < max_amount"
+
+  - name: company_types
+    description: >
+      Empresas que no son el empleador final. Lista manual sacada de prod (2026-12): solo nombres
+      inequívocos y con volumen. Guarda el nombre legible: dim_company lo normaliza con
+      normalize_company_name al unir, así que basta con una variante por empresa y el seed no
+      depende de cómo quede la clave. El resto de empresas son 'employer'. Mantener a mano.
+      El test singular assert_company_types_match_dim_company avisa de nombres que no casan.
+    config:
+      column_types:
+        company_name: varchar
+        company_type: varchar
+    columns:
+      - name: company_name
+        description: Nombre de la empresa tal como aparece en alguna oferta.
+        data_tests:
+          - unique
+          - not_null
+      - name: company_type
+        description: >
+          staffing (ETT, consultora de selección, headhunter o employer of record), job_board
+          (portal, agregador, marketplace de talento o plataforma de entrenamiento de IA) o
+          confidential (empresa oculta: "Empresa Confidencial", "Stealth Startup").
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["staffing", "job_board", "confidential"]
