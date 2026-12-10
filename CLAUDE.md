@@ -14,6 +14,7 @@ Modelado de datos (dbt-duckdb sobre MotherDuck) de las ofertas de empleo IT que 
 - Entornos separados por **base de datos**: `db_dev` (target `dev`, por defecto) y `db_prod` (target `prod`).
   La macro `generate_schema_name` usa el esquema tal cual (`silver`, `gold`) en ambos.
 - Cada cuenta de MotherDuck tiene **sus propias** bases de datos, así que `db_prod` depende del token:
+
   | Cuenta | Qué es para ella `db_prod` | Uso |
   |---|---|---|
   | `sa_prod` | el prod real; lo carga el `sync_bronze` programado | desplegar prod (lo hace Pacc) |
