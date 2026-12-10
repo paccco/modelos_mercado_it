@@ -4,7 +4,7 @@ models:
   - name: fct_offers
     description: >
       Una fila por oferta (job_url) con sus atributos más recientes, la fecha de publicación
-      estimada y la información de reposts. Sin description ni salario. Antes de
+      estimada y la información de reposts. Sin description; el salario va en fct_offer_salaries. Antes de
       var('daily_scrape_start_date') (is_daily_scrape = false) las fechas son mensuales y sintéticas.
     columns:
       - name: offer_id
@@ -209,3 +209,98 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: ["offer_id", "search_id"]
+
+  - name: fct_offer_salaries
+    description: >
+      Una fila por oferta con salario: subconjunto de fct_offers (unir por offer_id). Trae el
+      salario original y el normalizado a anual en EUR (ver int_offer_salaries__normalized).
+      Para medianas de mercado filtra is_salary_plausible = true y, para España, is_spain = true:
+      la mayoría de las ofertas con salario son de EE.UU. aunque salgan en búsquedas españolas.
+    columns:
+      - name: offer_id
+        description: Hash de job_url. Clave de la oferta en gold.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_offers')
+                field: offer_id
+      - name: site
+        description: Portal de origen.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
+      - name: is_spain
+        description: >
+          Heurística sobre location (macro is_spain_location). Nulo si la oferta no tiene location
+          (unas 2.250 de Glassdoor, casi todas en USD). Falla en casos sueltos.
+      - name: salary_seen_date
+        description: Día de la aparición de la que sale el salario.
+        data_tests:
+          - not_null
+      - name: salary_source
+        description: direct_data (campo del portal) o description (extraído del texto).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["direct_data", "description"]
+      - name: is_salary_from_description
+        description: True si el salario se extrajo del texto de la oferta (menos fiable).
+        data_tests:
+          - not_null
+      - name: salary_interval
+        description: Periodo original (yearly, monthly, hourly…). Nulo en casos sueltos.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["yearly", "monthly", "weekly", "daily", "hourly"]
+      - name: salary_currency
+        description: Moneda original.
+        data_tests:
+          # avisa de monedas nuevas sin tipo en el seed (COP y AED, una oferta cada una, se dejan sin convertir)
+          - relationships:
+              arguments:
+                to: ref('currency_rates')
+                field: currency
+              config:
+                severity: warn
+                where: "salary_currency not in ('COP', 'AED')"
+      - name: salary_min_amount
+        description: Mínimo en moneda y periodo originales.
+        data_tests:
+          - not_null
+      - name: salary_max_amount
+        description: Máximo en moneda y periodo originales.
+        data_tests:
+          - not_null
+      - name: annualization_factor
+        description: >
+          Multiplicador a anual. Hourly usa var('hours_per_year') = 2080 (40 h x 52 semanas, estándar
+          de EE.UU., sin vacaciones ni festivos): con una jornada española (~1.800 h) saldría ~13 % menos.
+      - name: eur_per_unit
+        description: Tipo de cambio fijo aplicado (seed currency_rates).
+      - name: salary_min_eur_yearly
+        description: Mínimo anual en EUR.
+      - name: salary_max_eur_yearly
+        description: Máximo anual en EUR.
+      - name: salary_mid_eur_yearly
+        description: Punto medio anual en EUR. Valor de referencia para medianas.
+      - name: is_salary_plausible
+        description: False si el importe no encaja con su intervalo (ver int_offer_salaries__normalized).
+        data_tests:
+          - not_null
+    data_tests:
+      # el inner join con int_offers__deduplicated no debe perder ofertas
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('int_offer_salaries__normalized')
+      # con intervalo y tipo de cambio siempre hay importe en EUR
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "salary_mid_eur_yearly is not null"
+          config:
+            where: "eur_per_unit is not null and salary_interval is not null"

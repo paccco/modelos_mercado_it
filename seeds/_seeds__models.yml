@@ -1,0 +1,57 @@
+version: 2
+
+seeds:
+  - name: currency_rates
+    description: >
+      Tipo de cambio fijo a EUR por moneda (aproximación de la media de 2026), para comparar
+      salarios. Es deliberadamente simple: el error del tipo es pequeño frente al ruido del dato.
+      Solo están las monedas con volumen (EUR, USD, GBP); el resto (COP, AED…) queda sin convertir.
+      Si se añade una moneda o se actualiza un tipo, revisa fct_offer_salaries.
+    config:
+      column_types:
+        currency: varchar
+        eur_per_unit: double
+    columns:
+      - name: currency
+        description: Código ISO 4217, en mayúsculas.
+        data_tests:
+          - unique
+          - not_null
+      - name: eur_per_unit
+        description: Euros por una unidad de la moneda.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+
+  - name: salary_plausible_ranges
+    description: >
+      Rango plausible de salario por intervalo, en la moneda original. Fuera de él el salario se
+      marca con is_salary_plausible = false: suele ser un intervalo mal etiquetado ("monthly" de
+      50.000, "yearly" de 30) o un extremo (> 400.000/año, > 200/h). Topes pensados para medir
+      mercado. weekly y daily (sin casos hoy) son el rango anual entre 52 y entre 260.
+    config:
+      column_types:
+        salary_interval: varchar
+        min_amount: double
+        max_amount: double
+    columns:
+      - name: salary_interval
+        description: Periodo del salario (yearly, monthly, weekly, daily, hourly).
+        data_tests:
+          - unique
+          - not_null
+      - name: min_amount
+        description: Importe mínimo plausible, incluido.
+        data_tests:
+          - not_null
+      - name: max_amount
+        description: Importe máximo plausible, incluido.
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "0 < min_amount and min_amount < max_amount"

@@ -1,4 +1,4 @@
--- Gold / hecho: una fila por oferta (job_url). Sin description ni salario (de momento).
+-- Gold / hecho: una fila por oferta (job_url). Sin description; el salario está en fct_offer_salaries.
 -- Para ofertas activas por día usa fct_offer_appearances + dim_date.
 
 with offers as (

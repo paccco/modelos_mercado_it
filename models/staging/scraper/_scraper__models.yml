@@ -57,6 +57,16 @@ models:
         description: Salario máximo en la moneda y el periodo indicados. Casi siempre nulo.
       - name: salary_currency
         description: Código de moneda, en mayúsculas.
+      - name: salary_source
+        description: >
+          Origen del salario: direct_data (campo estructurado del portal) o description
+          (extraído por python-jobspy del texto de la oferta, menos fiable). Nulo sin salario.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["direct_data", "description"]
+              config:
+                severity: warn
 
       # búsqueda
       - name: search_query

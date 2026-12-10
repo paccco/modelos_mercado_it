@@ -35,6 +35,8 @@ renamed as (
         cast(min_amount as double) as salary_min_amount,
         cast(max_amount as double) as salary_max_amount,
         upper({{ clean_varchar('currency') }}) as salary_currency,
+        -- direct_data = lo da el portal; description = extraído del texto de la oferta
+        lower({{ clean_varchar('salary_source') }}) as salary_source,
 
         -- búsqueda que la encontró
         {{ clean_varchar('search_query') }} as search_query,
