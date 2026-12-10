@@ -52,6 +52,10 @@ models:
           var('max_date_posted_lag_days') días y first_seen_date.
         data_tests:
           - not_null
+      - name: company_name_normalized
+        description: >
+          Nombre de empresa normalizado con normalize_company_name (sin sufijos legales ni de país).
+          Clave de dim_company. Nulo si company es nulo.
       - name: offer_date
         description: >
           Fecha de publicación estimada: first_date_posted si is_date_reliable, si no first_seen_date.
