@@ -10,6 +10,8 @@ exclude_rules = LT05
 apply_dbt_builtins = True
 # Para que el templater resuelva macros del proyecto como clean_varchar().
 load_macros_from_path = macros
+# Stubs en Python de macros de paquetes (dbt_utils.generate_surrogate_key…).
+library_path = .sqlfluff_libs
 
 [sqlfluff:indentation]
 tab_space_size = 4
