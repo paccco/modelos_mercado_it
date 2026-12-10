@@ -43,7 +43,7 @@ with_salary as (
         or nullif(salary_max_amount, 0) is not null
     qualify row_number() over (
         partition by job_url
-        order by extraction_date desc, ingested_at desc
+        order by extraction_date desc, ingested_at desc, source_file desc
     ) = 1
 
 ),

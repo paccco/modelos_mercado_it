@@ -236,7 +236,8 @@ models:
       - name: is_spain
         description: >
           Heurística sobre location (macro is_spain_location). Nulo si la oferta no tiene location
-          (unas 2.250 de Glassdoor, casi todas en USD). Falla en casos sueltos.
+          (unas 2.250 de Glassdoor, casi todas en USD). Falla en casos sueltos: municipios sin país
+          que no son españoles ("Manhattan") y homónimos con otro país tras la coma ("Valencia, Venezuela").
       - name: salary_seen_date
         description: Día de la aparición de la que sale el salario.
         data_tests:

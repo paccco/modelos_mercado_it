@@ -6,6 +6,7 @@
       1. Formato de EE.UU. ("Ciudad, ST", "Ciudad, ST, US", "United States") -> false.
          Va primero: hay ciudades de EE.UU. con nombre español ("Valencia, CA", "Granada Hills, CA").
       2. Menciona España, una ciudad grande o una comunidad -> true.
+         Falla con homónimos de otro país ("Valencia, Venezuela"); hoy no hay ninguno con salario.
       3. Lleva coma (", País" u otra región) -> false (p. ej. "Pereira, Risaralda, Colombia").
       4. Sin coma -> true: Glassdoor da municipios españoles sin país ("Terrassa", "Alcobendas")
          y LinkedIn áreas metropolitanas ("Greater Valladolid Metropolitan Area"). Las búsquedas
