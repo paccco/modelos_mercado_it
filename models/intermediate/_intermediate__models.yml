@@ -217,3 +217,28 @@ models:
       - dbt_utils.expression_is_true:
           arguments:
             expression: "salary_min_amount <= salary_max_amount"
+
+  - name: int_offer_technologies__detected
+    description: >
+      Una fila por job_url y tecnología del seed technologies detectada en su description (la más
+      reciente, sin barras invertidas). Las ofertas sin description no aparecen, y las que no
+      mencionan ninguna tecnología del diccionario tampoco (~13 % de las que tienen description).
+    columns:
+      - name: job_url
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_offers__deduplicated')
+                field: job_url
+      - name: technology
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('technologies')
+                field: technology
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ["job_url", "technology"]
