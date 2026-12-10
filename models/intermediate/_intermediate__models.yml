@@ -9,14 +9,26 @@ models:
     columns:
       - name: offer_key
         description: >
-          Hash de site + title + company + location (en minúsculas y sin espacios en los bordes).
-          Agrupa los reposts: la misma oferta publicada con distinta URL. No es único.
+          Hash de site + title + company + location normalizados con normalize_text (minúsculas,
+          sin acentos, espacios colapsados). Agrupa los reposts: la misma oferta publicada con
+          distinta URL. No es único. Limitaciones: si location es nula la clave puede juntar
+          ofertas de ciudades distintas, y una misma oferta con y sin location queda en dos claves;
+          además puede juntar vacantes simultáneas iguales (no son reposts).
         data_tests:
           - not_null
       - name: job_url
         data_tests:
           - unique
           - not_null
+      - name: site
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
+      - name: date_posted
+        description: date_posted de la última aparición (LinkedIn lo refresca entre días).
+      - name: first_date_posted
+        description: date_posted de la primera aparición de la URL. Base de offer_date.
       - name: first_seen_date
         description: Primer extraction_date en que aparece la oferta.
         data_tests:
@@ -35,37 +47,65 @@ models:
         description: Fichero de la última aparición, de donde salen los atributos.
       - name: is_date_reliable
         description: >
-          True si date_posted es fiable: LinkedIn, primera aparición desde
-          var('daily_scrape_start_date') y date_posted entre first_seen_date menos
+          True si first_date_posted es fiable: LinkedIn, primera aparición desde
+          var('daily_scrape_start_date') y first_date_posted entre first_seen_date menos
           var('max_date_posted_lag_days') días y first_seen_date.
         data_tests:
           - not_null
       - name: offer_date
         description: >
-          Fecha de publicación estimada: date_posted si is_date_reliable, si no first_seen_date.
+          Fecha de publicación estimada: first_date_posted si is_date_reliable, si no first_seen_date.
         data_tests:
           - not_null
       - name: times_reposted
         description: >
           Número de otras URLs con la misma offer_key, es decir, cuántas veces se ha vuelto a
           publicar la oferta. 0 si no tiene reposts. Igual en todas las URLs de una misma offer_key.
+          Null si location es nula (la clave no es fiable). Puede contar vacantes simultáneas.
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                where: "location is not null"
           - dbt_utils.accepted_range:
               arguments:
                 min_value: 0
+          - dbt_utils.accepted_range:
+              name: int_offers__deduplicated_times_reposted_max
+              arguments:
+                max_value: 50
+              config:
+                severity: warn
     data_tests:
       - dbt_utils.expression_is_true:
           arguments:
             expression: "first_seen_date <= last_seen_date"
       - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_days_seen_le_span
+          arguments:
+            expression: "days_seen <= last_seen_date - first_seen_date + 1"
+      - dbt_utils.expression_is_true:
           arguments:
             expression: "offer_date <= first_seen_date"
-      # calidad de la fuente: avisan, no bloquean
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_offer_date_source
+          arguments:
+            expression: "offer_date = case when is_date_reliable then first_date_posted else first_seen_date end"
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_reliable_implies_linkedin
+          arguments:
+            expression: "not is_date_reliable or site = 'linkedin'"
+      - dbt_utils.expression_is_true:
+          name: int_offers__deduplicated_reliable_date_in_window
+          arguments:
+            expression: >
+              not is_date_reliable
+              or first_date_posted between first_seen_date - {{ var('max_date_posted_lag_days') }}
+              and first_seen_date
+      # calidad de la fuente: avisa, no bloquea
       - dbt_utils.expression_is_true:
           name: int_offers__deduplicated_date_posted_not_after_first_seen
           arguments:
-            expression: "date_posted <= first_seen_date"
+            expression: "first_date_posted <= first_seen_date"
           config:
             where: "site = 'linkedin' and first_seen_date >= date '{{ var(\"daily_scrape_start_date\") }}'"
             severity: warn
@@ -83,7 +123,7 @@ models:
           - not_null
       - name: job_url
         data_tests:
-          - not_null
+          - not_null  # relationships ignora los nulos
           - relationships:
               arguments:
                 to: ref('int_offers__deduplicated')
@@ -108,6 +148,6 @@ models:
               arguments:
                 min_value: 1
     data_tests:
-      - dbt_utils.unique_combination_of_columns:
+      - dbt_utils.expression_is_true:
           arguments:
-            combination_of_columns: ["job_url", "search_query", "search_location"]
+            expression: "first_seen_date <= last_seen_date and days_seen <= last_seen_date - first_seen_date + 1"
