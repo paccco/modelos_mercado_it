@@ -13,6 +13,12 @@ Modelado de datos (dbt-duckdb sobre MotherDuck) de las ofertas de empleo IT que 
 
 - Entornos separados por **base de datos**: `db_dev` (target `dev`, por defecto) y `db_prod` (target `prod`).
   La macro `generate_schema_name` usa el esquema tal cual (`silver`, `gold`) en ambos.
+- Cada cuenta de MotherDuck tiene **sus propias** bases de datos, así que `db_prod` depende del token:
+  | Cuenta | Qué es para ella `db_prod` | Uso |
+  |---|---|---|
+  | `sa_prod` | el prod real; lo carga el `sync_bronze` programado | desplegar prod (lo hace Pacc) |
+  | `sa_dev` (token de `.env`) | el share `prod_read` de `sa_prod` (AUTOMATIC), en solo lectura | desarrollo y lectura de prod |
+  | admin | copia de traspaso (`handover_prod`), **no** recibe cargas | no desplegar aquí |
 - Bronze es **mayoritariamente VARCHAR**, pero la carga ya tipa algunas columnas (igual en `db_dev` y `db_prod`):
   `date_posted` DATE, `min_amount`/`max_amount` DOUBLE, `is_remote` BOOLEAN, `year` BIGINT, además de las de
   trazabilidad `extraction_date` (DATE), `source_file` e `ingested_at` (TIMESTAMPTZ). Las columnas nuevas de los CSV
@@ -32,17 +38,20 @@ Modelado de datos (dbt-duckdb sobre MotherDuck) de las ofertas de empleo IT que 
 ```bash
 pip install -r requirements.txt && dbt deps
 dbt build --select <modelo>+ --target dev     # materializa + tests en dev
-dbt test --select <modelo> --target prod      # leer/validar prod está permitido
-dbt source freshness --target prod
 sqlfluff lint models/   |   ruff check .
 ```
+Con el token de `sa_dev`, **ningún comando dbt funciona contra el target `prod`** (ni `test` ni `source freshness`):
+dbt-duckdb crea un esquema temporal al conectar y `prod_read` es de solo lectura. Para validar prod usa consultas de
+solo lectura por el MCP `motherduck` (recuentos, claves, huérfanas, frescura de bronze, comparación con dev).
 El token va en `MOTHERDUCK_TOKEN` dentro de `.env` en la raíz del repo (sin plantilla: no hay `.env.example`); no hace falta
 exportarlo. El hook SessionStart (`load_env.sh`) carga `.env` y el venv en los comandos Bash, y `.mcp.json` lee
 `./.env` (ruta relativa) al arrancar cada MCP, así que lanza `claude` desde la raíz del repo.
 
 ## Reglas
 - **Nunca escribas en `db_prod`.** Ni por MCP, ni con `dbt run/build --target prod`. Lo bloquea un hook; no intentes rodearlo.
-  Producción la despliega Pacc.
+  Producción la despliega Pacc desde `main` con el token de `sa_prod` (`dbt build`, que carga los seeds antes que
+  los modelos). Después, comprueba por MCP que `db_prod` es `prod_read` (`md_all_databases()`) y que bronze llega al
+  día anterior: si no, el despliegue ha ido a otra cuenta.
 - Nada de `db_dev`/`db_prod` hardcodeado en modelos: `source()` y `ref()` siempre.
 - Staging: 1:1 con la fuente, solo renombrar/castear/limpiar. Lógica de negocio en intermediate o marts.
 - Nombres: `stg_<fuente>__<entidad>`, `int_<entidad>__<verbo>`, `fct_<proceso>`, `dim_<entidad>`, `bridge_<entidad>_<entidad>` (relación N:M entre un hecho y una dimensión). Cada carpeta tiene su `_<carpeta>__models.yml`.
@@ -57,8 +66,9 @@ exportarlo. El hook SessionStart (`load_env.sh`) carga `.env` y el venv en los c
 ## MCP de MotherDuck
 - `motherduck`: **solo lectura**, ve `db_dev` y `db_prod`. Úsalo para explorar. Arranca con `--read-write` porque
   `--read-only` exige un token *read-scaling* (no disponible en el plan gratuito): la solo-lectura la impone el hook
-  `guard_prod.py`, que bloquea cualquier SQL de escritura de `mcp__motherduck__`, no el token. Además `db_prod` es un
-  share de solo lectura para `sa_dev`.
+  `guard_prod.py`, que bloquea cualquier SQL de escritura de `mcp__motherduck__`, no el token. Además `db_prod` es el
+  share `prod_read`, de solo lectura para `sa_dev`. La sesión del MCP no ve un cambio de share montado (ni a veces
+  bases recién copiadas) hasta reconectar con `/mcp`.
 - `motherduck_dev`: lectura/escritura sobre `db_dev`, para pruebas puntuales. Para crear objetos, mejor dbt.
 - Consultas siempre con `LIMIT` y sin traer `description` entera.
 
