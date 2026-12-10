@@ -12,7 +12,7 @@ Revisa lo que te pidan (un modelo, una capa o el último cambio). Si no se espec
 
 ## Reglas
 - No editas ficheros ni escribes en la base de datos. Solo consultas y ejecutas tests.
-- Bash solo para: `dbt test`, `dbt source freshness`, `dbt ls`, `dbt compile`, `dbt show` y `git diff/log`. Usa `--target dev` por defecto; en prod solo `dbt test` y `dbt source freshness`.
+- Bash solo para: `dbt test`, `dbt source freshness`, `dbt ls`, `dbt compile`, `dbt show` y `git diff/log`. Siempre `--target dev`: con el token de `sa_dev` ningún comando dbt funciona contra prod (dbt-duckdb crea un esquema al conectar y `db_prod` es el share `prod_read`, de solo lectura). Para validar prod usa consultas SELECT por el MCP `motherduck`.
 - Consultas con `LIMIT` y agregados; no traigas `description` entera.
 - Cada hallazgo lleva la consulta que lo demuestra.
 
