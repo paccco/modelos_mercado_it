@@ -1,0 +1,26 @@
+[sqlfluff]
+dialect = duckdb
+# Templater jinja con builtins de dbt: no necesita conexión a MotherDuck,
+# así el hook de lint es rápido y funciona sin token.
+templater = jinja
+max_line_length = 120
+exclude_rules = LT05
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+# Para que el templater resuelva macros del proyecto como clean_varchar().
+load_macros_from_path = macros
+# Stubs en Python de macros de paquetes (dbt_utils.generate_surrogate_key…).
+library_path = .sqlfluff_libs
+
+[sqlfluff:indentation]
+tab_space_size = 4
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledMcpjsonServers": ["motherduck", "motherduck_dev"],
+  "permissions": {
+    "allow": [
+      "Bash(dbt parse:*)",
+      "Bash(dbt compile:*)",
+      "Bash(dbt ls:*)",
+      "Bash(dbt list:*)",
+      "Bash(dbt debug:*)",
+      "Bash(dbt deps:*)",
+      "Bash(dbt show:*)",
+      "Bash(dbt test:*)",
+      "Bash(dbt source freshness:*)",
+      "Bash(sqlfluff lint:*)",
+      "Bash(sqlfluff fix:*)",
+      "Bash(ruff:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "mcp__motherduck__list_databases",
+      "mcp__motherduck__list_tables",
+      "mcp__motherduck__list_columns",
+      "mcp__motherduck__execute_query"
+    ],
+    "ask": [
+      "Bash(dbt run:*)",
+      "Bash(dbt build:*)",
+      "Bash(dbt seed:*)",
+      "Bash(dbt snapshot:*)",
+      "Bash(dbt run-operation:*)",
+      "Bash(git push:*)",
+      "mcp__motherduck_dev__execute_query"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.aws/**)",
+      "Read(~/.dbt/profiles.yml)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Bash(dbt run*--target prod*)",
+      "Bash(dbt run*--target=prod*)",
+      "Bash(dbt run*-t prod*)",
+      "Bash(dbt build*--target prod*)",
+      "Bash(dbt build*--target=prod*)",
+      "Bash(dbt build*-t prod*)",
+      "Bash(dbt seed*--target prod*)",
+      "Bash(dbt seed*--target=prod*)",
+      "Bash(dbt seed*-t prod*)",
+      "Bash(dbt snapshot*--target prod*)",
+      "Bash(dbt snapshot*--target=prod*)",
+      "Bash(dbt snapshot*-t prod*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/load_env.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__motherduck.*|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_prod.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_git.py",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Grep|Glob|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_secrets.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post_edit.py",
+            "timeout": 240
+          }
+        ]
+      }
+    ]
+  }
+}

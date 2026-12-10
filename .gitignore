@@ -1,0 +1,14 @@
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Entorno
+.env
+.venv/
+venv/
+__pycache__/
+
+# Claude Code: config personal (la del equipo es .claude/settings.json)
+.claude/settings.local.json
