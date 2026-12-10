@@ -57,20 +57,26 @@ models:
           - not_null
       - name: times_reposted
         description: >
-          Otras URLs con la misma offer_key. Null si location es nula. Incluye vacantes
-          simultáneas: para separarlas, usa has_concurrent_duplicate.
-      - name: has_concurrent_duplicate
-        description: >
-          True si otra URL con la misma offer_key estuvo activa a la vez (vacantes simultáneas,
-          no un repost). Null si no se puede medir: sin location o antes del scrapeo diario.
+          Otras URLs con la misma offer_key (veces que la oferta se ha vuelto a publicar).
+          Null si location es nula. Puede incluir alguna vacante simultánea idéntica de la misma
+          empresa (no es un repost), pero son muy pocas.
         data_tests:
-          - not_null:
-              config:
-                where: "location is not null and is_daily_scrape"
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "first_seen_date <= last_seen_date"
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "days_seen <= last_seen_date - first_seen_date + 1"
 
   - name: fct_offer_appearances
     description: >
-      Una fila por oferta y día en que aparece en el scraper. Para contar ofertas activas por día.
+      Una fila por oferta y día en que aparece en el scraper. Una oferta está activa un día si el
+      scraper la vio ese día: ofertas activas = count(*) por appearance_date. Cruza con dim_date
+      para que los días sin scrapeo (has_scrape = false) salgan sin dato y no como 0.
       Con is_daily_scrape = false la fecha es el día 1 del mes (carga histórica mensual).
     columns:
       - name: offer_appearance_id
@@ -88,12 +94,59 @@ models:
                 field: offer_id
       - name: site
         description: Portal de origen.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
       - name: appearance_date
         description: Día del fichero en que aparece la oferta (extraction_date).
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
       - name: is_daily_scrape
         description: Si appearance_date es de scrapeo diario (no sintética).
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    description: >
+      Calendario: una fila por día desde la primera fecha con datos hasta hoy. has_scrape indica
+      si ese día hubo fichero del scraper. Entre el 2026-10-01 y el 2026-12-08 faltan 14 días por
+      caídas de la Raspberry que ejecuta el scraper: en esos días el número de ofertas es
+      desconocido, no 0. Ojo al patrón semanal (domingos y lunes bajan mucho Glassdoor e Indeed):
+      para tendencias, agrega por semana (week_start_date) o compara el mismo día de la semana.
+    columns:
+      - name: date_day
+        description: Día.
+        data_tests:
+          - unique
+          - not_null
+      - name: year_number
+        description: Año.
+      - name: month_number
+        description: Mes (1-12).
+      - name: month_start_date
+        description: Primer día del mes.
+      - name: iso_year_week
+        description: Año y semana ISO (YYYYWW).
+      - name: week_start_date
+        description: Lunes de la semana ISO.
+      - name: iso_day_of_week
+        description: Día de la semana ISO (1 = lunes, 7 = domingo).
+      - name: is_weekend
+        description: Sábado o domingo.
+      - name: is_daily_scrape
+        description: Si el día es posterior al inicio del scrapeo diario (var daily_scrape_start_date).
+        data_tests:
+          - not_null
+      - name: has_scrape
+        description: >
+          Si hubo fichero del scraper ese día. Antes del scrapeo diario solo el día 1 de cada mes
+          (fechas sintéticas de la carga histórica).
         data_tests:
           - not_null
 
