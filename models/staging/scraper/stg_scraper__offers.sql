@@ -27,6 +27,8 @@ renamed as (
         lower({{ clean_varchar('job_type') }}) as job_type,
         lower({{ clean_varchar('job_level') }}) as job_level,
         {{ clean_varchar('company_industry') }} as company_industry,
+        {{ clean_varchar('company_url') }} as company_url,
+        {{ clean_varchar('company_logo') }} as company_logo,
         cast(is_remote as boolean) as is_remote,
         {{ clean_varchar('description') }} as description,
 
@@ -35,6 +37,8 @@ renamed as (
         cast(min_amount as double) as salary_min_amount,
         cast(max_amount as double) as salary_max_amount,
         upper({{ clean_varchar('currency') }}) as salary_currency,
+        -- direct_data = lo da el portal; description = extraído del texto de la oferta
+        lower({{ clean_varchar('salary_source') }}) as salary_source,
 
         -- búsqueda que la encontró
         {{ clean_varchar('search_query') }} as search_query,

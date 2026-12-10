@@ -1,5 +1,5 @@
 name: modelos_mercado_it
-version: "0.1.0"
+version: "0.2.0"
 config-version: 2
 
 profile: modelos_mercado_it
@@ -32,12 +32,22 @@ models:
       +schema: gold
       +materialized: table
 
+# Tablas de referencia pequeñas (tipos de cambio): junto a silver.
+seeds:
+  modelos_mercado_it:
+    +schema: silver
+
 vars:
   # Antes de esta fecha solo hay un fichero al mes con extraction_date sintético (carga histórica):
   # first_seen_date y days_seen no son fiables para medir la vida de una oferta.
   daily_scrape_start_date: "2026-10-01"
   # Margen máximo entre date_posted y first_seen_date para dar por buena la fecha del portal.
   max_date_posted_lag_days: 30
+  # Horas al año para anualizar salarios por hora: 40 h/semana x 52 semanas = 2080, el estándar
+  # de EE.UU. (de donde viene casi todo el salario por hora). No descuenta vacaciones ni festivos:
+  # para una jornada española real (~1.800 h) el salario anual quedaría ~13 % más bajo.
+  hours_per_year: 2080
+  # Los rangos de salario plausibles por intervalo están en el seed salary_plausible_ranges.
 
 data_tests:
   modelos_mercado_it:

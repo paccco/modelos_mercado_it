@@ -6,6 +6,7 @@
 --   times_reposted    -> otras URLs con la misma offer_key (null si falta location)
 --   offer_date        -> mejor estimación de la fecha de publicación
 --   is_date_reliable  -> si offer_date viene del portal (true) o es first_seen_date (false)
+--   company_name_normalized -> clave de empresa (macro normalize_company_name), base de dim_company
 
 with offers as (
 
@@ -81,7 +82,8 @@ keyed as (
             normalize_text('location'),
         ]) }} as offer_key,
         *,
-        case when is_date_reliable then first_date_posted else first_seen_date end as offer_date
+        case when is_date_reliable then first_date_posted else first_seen_date end as offer_date,
+        {{ normalize_company_name('company') }} as company_name_normalized
     from dated
 
 ),

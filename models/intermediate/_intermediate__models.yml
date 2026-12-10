@@ -52,6 +52,10 @@ models:
           var('max_date_posted_lag_days') días y first_seen_date.
         data_tests:
           - not_null
+      - name: company_name_normalized
+        description: >
+          Nombre de empresa normalizado con normalize_company_name (sin sufijos legales ni de país).
+          Clave de dim_company. Nulo si company es nulo.
       - name: offer_date
         description: >
           Fecha de publicación estimada: first_date_posted si is_date_reliable, si no first_seen_date.
@@ -151,3 +155,65 @@ models:
       - dbt_utils.expression_is_true:
           arguments:
             expression: "first_seen_date <= last_seen_date and days_seen <= last_seen_date - first_seen_date + 1"
+
+  - name: int_offer_salaries__normalized
+    description: >
+      Una fila por job_url que trae salario en alguna aparición (unas 8.600 en prod, sobre todo
+      Glassdoor e Indeed; LinkedIn apenas lo da). Toma la aparición más reciente con importe,
+      pasa los ceros a null, anualiza según el intervalo (hourly con var('hours_per_year') = 2080,
+      estándar de EE.UU.) y convierte a EUR con el seed currency_rates. No reclasifica intervalos
+      mal etiquetados: los marca con is_salary_plausible = false.
+    columns:
+      - name: job_url
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_offers__deduplicated')
+                field: job_url
+      - name: salary_seen_date
+        description: extraction_date de la aparición de la que sale el salario.
+        data_tests:
+          - not_null
+      - name: salary_source
+        description: direct_data (campo del portal) o description (extraído del texto).
+      - name: is_salary_from_description
+        description: True si el salario se extrajo del texto de la oferta (menos fiable).
+        data_tests:
+          - not_null
+      - name: salary_interval
+        description: Periodo del salario tal como lo da el portal.
+      - name: salary_currency
+        description: Moneda original. La moneda no indica el país (Glassdoor da USD en ofertas españolas).
+      - name: salary_min_amount
+        description: Mínimo en moneda y periodo originales, sin ceros.
+        data_tests:
+          - not_null
+      - name: salary_max_amount
+        description: Máximo en moneda y periodo originales, sin ceros.
+        data_tests:
+          - not_null
+      - name: annualization_factor
+        description: >
+          Multiplicador a anual: 1 yearly, 12 monthly, 52 weekly, 260 daily (5 x 52) y
+          var('hours_per_year') hourly (2080 = 40 h x 52 semanas, sin descontar vacaciones).
+          Nulo si no hay intervalo.
+      - name: eur_per_unit
+        description: Tipo de cambio aplicado (seed currency_rates). Nulo si la moneda no está en el seed.
+      - name: salary_min_eur_yearly
+        description: Mínimo anual en EUR. Nulo sin intervalo o sin tipo de cambio.
+      - name: salary_max_eur_yearly
+        description: Máximo anual en EUR. Nulo sin intervalo o sin tipo de cambio.
+      - name: salary_mid_eur_yearly
+        description: Punto medio del rango, anual en EUR. Valor de referencia para medianas.
+      - name: is_salary_plausible
+        description: >
+          False si el importe cae fuera del rango de su intervalo (seed salary_plausible_ranges, en
+          moneda original) o si no hay intervalo. Suele indicar un intervalo mal etiquetado.
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "salary_min_amount <= salary_max_amount"
