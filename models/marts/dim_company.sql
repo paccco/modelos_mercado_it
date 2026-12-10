@@ -20,6 +20,8 @@ types as (
         {{ normalize_company_name('company_name') }} as company_name_normalized,
         company_type
     from {{ ref('company_types') }}
+    -- dos nombres del seed con la misma clave duplicarían empresas (lo avisa el test singular)
+    qualify row_number() over (partition by company_name_normalized order by company_type) = 1
 
 ),
 
@@ -63,10 +65,13 @@ logos as (
 
     select
         company_name_normalized,
-        arg_max(company_logo, last_seen_date) as company_logo
+        company_logo
     from offers
     where company_logo is not null
-    group by company_name_normalized
+    qualify row_number() over (
+        partition by company_name_normalized
+        order by last_seen_date desc, company_logo asc
+    ) = 1
 
 ),
 
