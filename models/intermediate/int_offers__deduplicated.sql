@@ -20,7 +20,8 @@ seen as (
         min(extraction_date) as first_seen_date,
         max(extraction_date) as last_seen_date,
         count(distinct extraction_date) as days_seen,
-        arg_min(date_posted, extraction_date) as first_date_posted
+        -- arg_min_null: si la primera aparición no trae fecha, null (arg_min saltaría a la siguiente)
+        arg_min_null(date_posted, extraction_date) as first_date_posted
     from offers
     group by job_url
 

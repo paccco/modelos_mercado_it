@@ -114,10 +114,9 @@ models:
 
   - name: dim_date
     description: >
-      Calendario: una fila por día desde la primera fecha con datos hasta hoy. has_scrape indica
-      si ese día hubo fichero del scraper. Entre el 2026-10-01 y el 2026-12-08 faltan 14 días por
-      caídas de la Raspberry que ejecuta el scraper: en esos días el número de ofertas es
-      desconocido, no 0. Ojo al patrón semanal (domingos y lunes bajan mucho Glassdoor e Indeed):
+      Calendario: una fila por día desde la primera fecha con datos hasta hoy (current_date).
+      has_scrape indica si ese día hubo fichero del scraper. Los días sin fichero (caídas de la
+      Raspberry que ejecuta el scraper) tienen un número de ofertas desconocido, no 0. Ojo al patrón semanal (domingos y lunes bajan mucho Glassdoor e Indeed):
       para tendencias, agrega por semana (week_start_date) o compara el mismo día de la semana.
     columns:
       - name: date_day
@@ -177,6 +176,7 @@ models:
       con cuándo la encontró esa búsqueda.
     columns:
       - name: offer_id
+        description: Oferta (fct_offers).
         data_tests:
           - not_null
           - relationships:
@@ -184,6 +184,7 @@ models:
                 to: ref('fct_offers')
                 field: offer_id
       - name: search_id
+        description: Búsqueda (dim_searches).
         data_tests:
           - not_null
           - relationships:
@@ -191,12 +192,15 @@ models:
                 to: ref('dim_searches')
                 field: search_id
       - name: first_seen_date
+        description: Primer día en que esta búsqueda encontró la oferta.
         data_tests:
           - not_null
       - name: last_seen_date
+        description: Último día en que esta búsqueda encontró la oferta.
         data_tests:
           - not_null
       - name: days_seen
+        description: Días distintos en que esta búsqueda encontró la oferta.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
