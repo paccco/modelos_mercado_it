@@ -1,0 +1,154 @@
+version: 2
+
+models:
+  - name: fct_offers
+    description: >
+      Una fila por oferta (job_url) con sus atributos más recientes, la fecha de publicación
+      estimada y la información de reposts. Sin description ni salario. Antes de
+      var('daily_scrape_start_date') (is_daily_scrape = false) las fechas son mensuales y sintéticas.
+    columns:
+      - name: offer_id
+        description: Hash de job_url. Clave de la oferta en gold.
+        data_tests:
+          - unique
+          - not_null
+      - name: offer_key
+        description: Agrupa reposts (ver int_offers__deduplicated). No es único.
+        data_tests:
+          - not_null
+      - name: job_url
+        description: URL de la oferta en el portal.
+        data_tests:
+          - unique
+          - not_null
+      - name: site
+        description: Portal de origen.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
+      - name: title
+        description: Título del puesto (última aparición).
+      - name: company
+        description: Empresa (última aparición).
+      - name: location
+        description: Ubicación en texto libre (última aparición). Nula en ~20 % de las ofertas.
+      - name: offer_date
+        description: Fecha de publicación estimada (first_date_posted si is_date_reliable, si no first_seen_date).
+        data_tests:
+          - not_null
+      - name: is_date_reliable
+        description: Si offer_date viene del portal (solo LinkedIn con scrapeo diario).
+        data_tests:
+          - not_null
+      - name: first_seen_date
+        description: Primer día en que el scraper vio la oferta.
+        data_tests:
+          - not_null
+      - name: last_seen_date
+        description: Último día en que el scraper vio la oferta.
+        data_tests:
+          - not_null
+      - name: days_seen
+        description: Días distintos en que se vio la oferta.
+      - name: is_daily_scrape
+        description: Si la oferta apareció por primera vez con scrapeo diario.
+        data_tests:
+          - not_null
+      - name: times_reposted
+        description: >
+          Otras URLs con la misma offer_key. Null si location es nula. Incluye vacantes
+          simultáneas: para separarlas, usa has_concurrent_duplicate.
+      - name: has_concurrent_duplicate
+        description: >
+          True si otra URL con la misma offer_key estuvo activa a la vez (vacantes simultáneas,
+          no un repost). Null si no se puede medir: sin location o antes del scrapeo diario.
+        data_tests:
+          - not_null:
+              config:
+                where: "location is not null and is_daily_scrape"
+
+  - name: fct_offer_appearances
+    description: >
+      Una fila por oferta y día en que aparece en el scraper. Para contar ofertas activas por día.
+      Con is_daily_scrape = false la fecha es el día 1 del mes (carga histórica mensual).
+    columns:
+      - name: offer_appearance_id
+        description: Hash de job_url + appearance_date.
+        data_tests:
+          - unique
+          - not_null
+      - name: offer_id
+        description: Oferta (fct_offers).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_offers')
+                field: offer_id
+      - name: site
+        description: Portal de origen.
+      - name: appearance_date
+        description: Día del fichero en que aparece la oferta (extraction_date).
+        data_tests:
+          - not_null
+      - name: is_daily_scrape
+        description: Si appearance_date es de scrapeo diario (no sintética).
+        data_tests:
+          - not_null
+
+  - name: dim_searches
+    description: Una fila por búsqueda del scraper (término + ubicación).
+    columns:
+      - name: search_id
+        description: Hash de search_query + search_location.
+        data_tests:
+          - unique
+          - not_null
+      - name: search_query
+        description: Término de la búsqueda.
+        data_tests:
+          - not_null
+      - name: search_location
+        description: Ubicación de la búsqueda.
+        data_tests:
+          - not_null
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ["search_query", "search_location"]
+
+  - name: bridge_offer_search
+    description: >
+      Relación N:M entre fct_offers y dim_searches: una fila por oferta y búsqueda que la encontró,
+      con cuándo la encontró esa búsqueda.
+    columns:
+      - name: offer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_offers')
+                field: offer_id
+      - name: search_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_searches')
+                field: search_id
+      - name: first_seen_date
+        data_tests:
+          - not_null
+      - name: last_seen_date
+        data_tests:
+          - not_null
+      - name: days_seen
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ["offer_id", "search_id"]
