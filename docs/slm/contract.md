@@ -80,6 +80,14 @@ el enum de `technologies[].name` por la `regex_technologies` de cada entrada.
 Reglas que el schema no puede expresar y que el proceso valida (si fallan, `is_valid = false`):
 - `technologies` tiene exactamente una entrada por cada elemento de `regex_technologies`.
 - `new_technologies` no repite ninguna de `regex_technologies`.
+- `alternative_group`, contando `technologies` y `new_technologies` juntos:
+  - los números van seguidos desde 1;
+  - cada grupo tiene al menos dos miembros;
+  - todos los miembros de un grupo tienen el mismo `requirement`;
+  - una entrada `not_a_technology` no tiene grupo.
+
+  Un grupo es una opción "una de ellas, a elegir". En dbt se muestra con los nombres unidos por `/` (`Python/R`).
+- `onsite_days_per_week` solo puede no ser null si `work_modes` incluye `hybrid`.
 - `years_experience_min <= years_experience_max` cuando hay los dos.
 - `education.requirement` es null si `min_level` es `none` o `unknown`, y no null en otro caso.
 - Si `regex_technologies` está vacía, `technologies` es `[]`. Un enum vacío no es válido en JSON Schema:
