@@ -12,7 +12,7 @@
     "technologies",
     "new_technologies",
     "languages",
-    "work_mode",
+    "work_modes",
     "onsite_days_per_week",
     "education"
   ],
@@ -39,15 +39,20 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "requirement"],
+        "required": ["name", "requirement", "alternative_group"],
         "properties": {
           "name": {
             "description": "Nombre exacto de regex_technologies (el proceso lo fija con un enum por oferta).",
             "type": "string"
           },
           "requirement": {
-            "description": "required: se exige. nice_to_have: se valora. mentioned: aparece sin pedirse (stack de la empresa, producto). not_a_technology: la regex se equivocó (Spring como estación, Oracle como empresa).",
+            "description": "required: se exige. nice_to_have: se valora. mentioned: aparece sin pedirse (stack de la empresa, producto). not_a_technology: la regex se equivocó (Spring como estación, Oracle como empresa). En un grupo de alternativas, es el del grupo.",
             "enum": ["required", "nice_to_have", "mentioned", "not_a_technology"]
+          },
+          "alternative_group": {
+            "description": "Opción 'una de ellas, a elegir' (Python o R -> Python/R): las tecnologías de la opción comparten número, contando también new_technologies. null si no es una alternativa.",
+            "type": ["integer", "null"],
+            "minimum": 1
           }
         }
       }
@@ -59,10 +64,15 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "requirement"],
+        "required": ["name", "requirement", "alternative_group"],
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 60},
-          "requirement": {"enum": ["required", "nice_to_have", "mentioned"]}
+          "requirement": {"enum": ["required", "nice_to_have", "mentioned"]},
+          "alternative_group": {
+            "description": "Igual que en technologies: mismo número para las alternativas de una misma opción.",
+            "type": ["integer", "null"],
+            "minimum": 1
+          }
         }
       }
     },
@@ -88,9 +98,12 @@
         }
       }
     },
-    "work_mode": {
-      "description": "Modalidad según el texto.",
-      "enum": ["remote", "hybrid", "onsite", "unknown"]
+    "work_modes": {
+      "description": "Modalidades que ofrece la oferta, no exclusivas: 'remoto o híbrido' -> [remote, hybrid]. [] si no se dice.",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 3,
+      "items": {"enum": ["remote", "hybrid", "onsite"]}
     },
     "onsite_days_per_week": {
       "description": "Días de oficina a la semana si se dicen (híbrido). null si no.",
