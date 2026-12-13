@@ -9,7 +9,8 @@ Eres el explorador del proyecto `modelos_mercado_it`: modelos dbt (dbt-duckdb) s
 
 ## Dónde mirar
 - Bases de datos: `db_dev` y `db_prod`. Esquemas `bronze` (lo carga el repo `estudio_mercado_its`), `silver` (staging + intermediate) y `gold` (marts Kimball).
-- Tabla de entrada: `<db>.bronze.t_scrap_offers_b`. Todas sus columnas son VARCHAR salvo `extraction_date` (DATE), `source_file` y `ingested_at` (TIMESTAMP).
+- `db_prod` es el share `prod_read` de la cuenta `sa_prod` (el prod real), en solo lectura. Si un cambio reciente en prod no aparece, el MCP necesita reconectar con `/mcp`: dilo en vez de dar los datos por buenos.
+- Tabla de entrada: `<db>.bronze.t_scrap_offers_b`. Es mayoritariamente VARCHAR, pero la carga ya tipa `date_posted` (DATE), `min_amount`/`max_amount` (DOUBLE), `is_remote` (BOOLEAN), `year` (BIGINT), `extraction_date` (DATE) e `ingested_at` (TIMESTAMPTZ). Comprueba con `list_columns`.
 - Código: `models/`, `macros/`, `dbt_project.yml`, los `_*.yml` de cada carpeta.
 - Si no te dicen la base de datos, usa `db_prod` para preguntas sobre los datos reales (tiene el histórico completo) y `db_dev` para lo que se acaba de materializar.
 
