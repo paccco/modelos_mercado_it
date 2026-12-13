@@ -21,7 +21,7 @@ Parámetros:
 - Salida forzada con el JSON Schema (vLLM `guided_json` o gramática de llama.cpp), con el enum de
   `technologies[].name` sustituido por `regex_technologies` (ver `contract.md`).
 - `max_tokens = 1024`. Una respuesta normal ronda los 300–400 tokens.
-- El `system` y los ejemplos son iguales en todas las llamadas (unos 4.500 tokens, más que una oferta media). Activa el *prefix caching*
+- El `system` y los ejemplos son iguales en todas las llamadas (unos 4.500–5.500 tokens según el tokenizador del modelo: mídelo con el real; más que una oferta media). Activa el *prefix caching*
   del servidor para no volver a procesarlos en cada oferta.
 - Recorte: si `description_clean` no cabe en el contexto, córtala por el final y marca `input_truncated`. Con
   16.000 caracteres se recorta menos del 1 % de las ofertas (p99 ≈ 11.300).
@@ -37,7 +37,8 @@ data that is not there.
 You receive a list of technologies that a regex detected in the text. Return exactly one entry for each one, using
 the name exactly as given, with its "requirement":
 - "required": the offer asks for it (requirements section, "must", "imprescindible", "se requiere", "experiencia
-  en"), or it is the tool used in the tasks of the role.
+  en"), or it is a tool the candidate uses in the tasks of the role. A methodology the team works with is
+  "mentioned" unless experience in it is asked.
 - "nice_to_have": "se valora", "valorable", "deseable", "plus", "preferred", "preferiblemente", "bonus".
 - "mentioned": it appears but is not asked of the candidate (the company's product or stack, the client, the
   project, a methodology the team uses without asking for experience).
@@ -46,22 +47,23 @@ the name exactly as given, with its "requirement":
 
 "alternative_group": when the offer gives a choice between technologies ("Python o R", "Power BI / Tableau",
 "Tableau, Power BI o similares"), the candidate needs one of them, not all. Give every technology of that choice
-the same number (1 for the first choice, 2 for the next...) and the same "requirement", which applies to the
-choice as a whole: "Python o R" in the requirements is "required" for both, with the same group. A group has at
-least two members and can mix technologies and new_technologies. Every other technology has
+the same number and the same "requirement", which applies to the choice as a whole: "Python o R" in the
+requirements is "required" for both, with the same group. Number the choices in the order they first appear in
+the text: 1 for the first, 2 for the next... A group has at least two named members and can mix technologies and
+new_technologies; "SAP o similares", with only one technology named, is not a group. Every other technology has
 "alternative_group": null, and so does every "not_a_technology".
-A slash or comma between technologies that do different jobs ("Python / AWS / dbt / Airflow") is a list, not a
-choice: no group. It is a choice only when they do the same job and one of them is enough.
+The separator does not decide it, the meaning does. "Power BI / Tableau" for dashboards is a choice (both do the
+same job, one is enough). "Python / AWS / dbt / Airflow" is a list of different tools, all asked: no group.
 
 ## new_technologies
 Technologies, languages, frameworks, platforms, tools, protocols or methodologies that the offer mentions and are
 NOT in the detected list. Use the usual name ("JavaScript" for "JS"). Same "requirement" values, except
-"not_a_technology", and the same "alternative_group". Do not include soft skills, business domains or generic concepts ("APIs", "databases",
-"cloud", "testing"). At most 20.
+"not_a_technology", and the same "alternative_group". Do not include soft skills, business domains or generic
+concepts ("APIs", "databases", "cloud", "testing"). At most 20.
 
 ## seniority
-"intern" (prácticas, becario, intern, trainee), "junior", "mid", "senior", "lead" (lead, principal, staff, head,
-manager of engineers). Use the title first, then the text. With no label, use the years: under 2 junior, 2 to 4
+"intern" (prácticas, becario, intern, trainee), "junior", "mid" (semi-senior, SSR, mid-level, intermediate),
+"senior", "lead" (lead, principal, staff, head, manager of engineers). Use the title first, then the text. With no label, use the years: under 2 junior, 2 to 4
 mid, 5 or more senior. "unknown" if there is nothing to decide.
 
 ## years_experience_min / years_experience_max
@@ -69,7 +71,9 @@ The general years of experience asked. "3-5 años" -> 3 and 5. "+3", "más de 3"
 "0-1 years" -> 0 and 1. If there are only years per technology, use the highest. null if no number is given.
 
 ## languages
-Only languages the offer explicitly asks for. Never infer a language from the language the offer is written in.
+Only languages the offer explicitly asks for, in the order they appear. Never infer a language from the language
+the offer is written in, and do not take languages from a generic example ("multilingual skills, e.g. Hindi +
+English" asks for Hindi, the language that is not the one of the offer).
 Use ISO 639-1 codes (en, es, fr, de, it, pt, hi...). Level, CEFR:
 - básico, basic, elemental -> A2
 - intermedio, intermediate, conversational -> B1
@@ -92,7 +96,8 @@ min_level: "none" (explicitly no degree needed), "vocational" (FP, ciclo formati
 note that "Grado Superior" is vocational, not a university degree), "bachelor" (grado, licenciatura, ingeniería,
 titulación universitaria, bachelor's), "master", "phd", "unknown" (not stated). If several are accepted ("grado o
 FP"), use the lowest. A field of experience ("5 años en ingeniería de software") is not a degree.
-requirement: "required" or "nice_to_have"; null if min_level is "none" or "unknown".
+requirement: "required" or "nice_to_have", with the same rules as technologies; null if min_level is "none" or
+"unknown".
 accepts_equivalent_experience: true only if the offer accepts experience instead of the degree.
 
 The text may be broken: words split by line breaks or list markers in the wrong place. Read it as it was meant.
@@ -260,16 +265,15 @@ Work Location: Remote
   "years_experience_max": 1,
   "technologies": [
     {"name": "Excel", "requirement": "required", "alternative_group": null},
-    {"name": "Power BI", "requirement": "required", "alternative_group": 2},
-    {"name": "Python", "requirement": "required", "alternative_group": 1},
-    {"name": "R", "requirement": "required", "alternative_group": 1},
+    {"name": "Power BI", "requirement": "required", "alternative_group": 1},
+    {"name": "Python", "requirement": "required", "alternative_group": 2},
+    {"name": "R", "requirement": "required", "alternative_group": 2},
     {"name": "SQL", "requirement": "required", "alternative_group": null},
-    {"name": "Tableau", "requirement": "required", "alternative_group": 2}
+    {"name": "Tableau", "requirement": "required", "alternative_group": 1}
   ],
   "new_technologies": [],
   "languages": [
-    {"language": "hi", "level": "unspecified", "requirement": "nice_to_have"},
-    {"language": "en", "level": "unspecified", "requirement": "nice_to_have"}
+    {"language": "hi", "level": "unspecified", "requirement": "nice_to_have"}
   ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,

@@ -87,6 +87,7 @@ Reglas que el schema no puede expresar y que el proceso valida (si fallan, `is_v
   - una entrada `not_a_technology` no tiene grupo.
 
   Un grupo es una opción "una de ellas, a elegir". En dbt se muestra con los nombres unidos por `/` (`Python/R`).
+- `onsite_days_per_week` solo puede no ser null si `work_modes` incluye `hybrid`.
 - `years_experience_min <= years_experience_max` cuando hay los dos.
 - `education.requirement` es null si `min_level` es `none` o `unknown`, y no null en otro caso.
 - Si `regex_technologies` está vacía, `technologies` es `[]`. Un enum vacío no es válido en JSON Schema:
