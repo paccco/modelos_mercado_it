@@ -246,3 +246,59 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: ["job_url", "technology"]
+
+  - name: int_offer_slm_inputs__prepared
+    description: >
+      Entrada del proceso SLM (repo aparte, contrato en docs/slm/contract.md): una fila por job_url
+      con description. Lleva el título, la description limpia (sin escapes de markdown, sin negritas
+      y con espacios y saltos de línea colapsados, sin recortar) y la lista de tecnologías que detecta
+      la regex. input_hash es la clave de la caché del proceso: varias ofertas con la misma entrada
+      comparten hash y extracción.
+    columns:
+      - name: job_url
+        description: URL de la oferta, clave de int_offers__deduplicated.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_offers__deduplicated')
+                field: job_url
+      - name: input_hash
+        description: >
+          md5 de title, description_clean y regex_technologies (separados por chr(30); la lista,
+          unida con '|'). Clave de la tabla de salida del proceso SLM. No es único: las ofertas
+          con la misma entrada lo comparten.
+        data_tests:
+          - not_null
+      - name: site
+        description: Portal de origen.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
+      - name: first_seen_date
+        description: Primer día en que se vio la oferta. Sirve al proceso para priorizar las nuevas.
+        data_tests:
+          - not_null
+      - name: title
+        description: Título del puesto ('' si no hay).
+        data_tests:
+          - not_null
+      - name: description_clean
+        description: Description limpia que se manda al modelo. Pesada, no la traigas entera en consultas.
+        data_tests:
+          - not_null
+      - name: regex_technologies
+        description: >
+          Tecnologías del seed technologies detectadas por la regex (int_offer_technologies__detected),
+          ordenadas alfabéticamente. Lista vacía si no hay ninguna.
+        data_tests:
+          - not_null
+      - name: description_clean_chars
+        description: Longitud de description_clean en caracteres (para estimar tokens y decidir recortes).
+    data_tests:
+      - dbt_utils.expression_is_true:
+          name: int_offer_slm_inputs__prepared_description_not_empty
+          arguments:
+            expression: "description_clean_chars > 0"

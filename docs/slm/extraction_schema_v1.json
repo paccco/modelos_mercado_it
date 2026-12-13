@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "modelos_mercado_it/slm/extraction_schema_v1.json",
+  "title": "Extracción SLM de una oferta, v1",
+  "description": "Respuesta del modelo para una entrada (input_hash). El proceso sustituye el enum de technologies[].name por la regex_technologies de cada oferta antes de llamar al modelo; si la lista está vacía, technologies debe ser [].",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seniority",
+    "years_experience_min",
+    "years_experience_max",
+    "technologies",
+    "new_technologies",
+    "languages",
+    "work_mode",
+    "onsite_days_per_week",
+    "education"
+  ],
+  "properties": {
+    "seniority": {
+      "description": "Seniority que pide la oferta (título y texto).",
+      "enum": ["intern", "junior", "mid", "senior", "lead", "unknown"]
+    },
+    "years_experience_min": {
+      "description": "Años mínimos de experiencia pedidos. null si no se dicen.",
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 40
+    },
+    "years_experience_max": {
+      "description": "Años máximos (rangos tipo 3-5). null si no hay máximo (+3 años) o no se dicen.",
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 40
+    },
+    "technologies": {
+      "description": "Una entrada por cada tecnología de regex_technologies, sin repetir y sin añadir otras.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "requirement"],
+        "properties": {
+          "name": {
+            "description": "Nombre exacto de regex_technologies (el proceso lo fija con un enum por oferta).",
+            "type": "string"
+          },
+          "requirement": {
+            "description": "required: se exige. nice_to_have: se valora. mentioned: aparece sin pedirse (stack de la empresa, producto). not_a_technology: la regex se equivocó (Spring como estación, Oracle como empresa).",
+            "enum": ["required", "nice_to_have", "mentioned", "not_a_technology"]
+          }
+        }
+      }
+    },
+    "new_technologies": {
+      "description": "Tecnologías pedidas que no están en regex_technologies. Candidatas para el seed technologies: no van directas a gold.",
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "requirement"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 60},
+          "requirement": {"enum": ["required", "nice_to_have", "mentioned"]}
+        }
+      }
+    },
+    "languages": {
+      "description": "Solo los idiomas que la oferta pide de forma explícita. No se deducen del idioma en que está escrita.",
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["language", "level", "requirement"],
+        "properties": {
+          "language": {
+            "description": "Código ISO 639-1 en minúsculas (en, es, fr, de…).",
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "level": {
+            "description": "Nivel CEFR. Las expresiones libres se traducen con la tabla fija del prompt.",
+            "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "native", "unspecified"]
+          },
+          "requirement": {"enum": ["required", "nice_to_have"]}
+        }
+      }
+    },
+    "work_mode": {
+      "description": "Modalidad según el texto.",
+      "enum": ["remote", "hybrid", "onsite", "unknown"]
+    },
+    "onsite_days_per_week": {
+      "description": "Días de oficina a la semana si se dicen (híbrido). null si no.",
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 5
+    },
+    "education": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_level", "requirement", "accepts_equivalent_experience"],
+      "properties": {
+        "min_level": {
+          "description": "Titulación mínima. Si admite varias (grado o FP), la más baja. vocational = FP.",
+          "enum": ["none", "vocational", "bachelor", "master", "phd", "unknown"]
+        },
+        "requirement": {
+          "description": "null si min_level es none o unknown.",
+          "enum": ["required", "nice_to_have", null]
+        },
+        "accepts_equivalent_experience": {
+          "description": "Si admite experiencia equivalente en lugar de la titulación.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
