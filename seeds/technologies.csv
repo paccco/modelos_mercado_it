@@ -42,7 +42,7 @@ Snowflake,datos,(?i)\bsnowflake\b,false
 Databricks,datos,(?i)\bdatabricks\b,false
 PostgreSQL,bbdd,(?i)\bpostgres(ql)?\b,false
 MySQL,bbdd,(?i)\bmysql\b,false
-Oracle,bbdd,(?i)\boracle\b,false
+Oracle,bbdd,(?i)\boracle\b,true
 MongoDB,bbdd,(?i)\bmongo(db)?\b,false
 Redis,bbdd,(?i)\bredis\b,false
 Elasticsearch,bbdd,(?i)\belastic ?search\b,false
