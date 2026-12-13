@@ -1,6 +1,6 @@
 # Contrato del proceso SLM
 
-El proceso SLM vive en un repo aparte. Lee una vista de este repo, llama a un modelo de lenguaje
+El proceso SLM vive en un repo aparte. Lee una tabla de silver de este repo, llama a un modelo de lenguaje
 pequeño y escribe una tabla en bronze, que dbt lee como `source`. Este documento es lo único que
 comparten los dos repos: si cambia, cámbialo en los dos.
 
@@ -16,7 +16,8 @@ silver.int_offer_slm_inputs__prepared ─► modelo + validación del JSON ─�
 | `db_dev` | el proceso, con el token de `sa_dev` | pruebas |
 | `db_prod` | el proceso, con el token de `sa_prod` | producción (para `sa_dev` es el share de solo lectura `prod_read`) |
 
-El nombre de la base de datos va por configuración (variable de entorno), nunca fijo en el código.
+La conexión va por variables de entorno, nunca fija en el código: `MOTHERDUCK_TOKEN` (el token de la cuenta)
+y `MOTHERDUCK_DATABASE` (`db_dev` o `db_prod`).
 
 ## Entrada: `silver.int_offer_slm_inputs__prepared`
 
@@ -38,17 +39,19 @@ Varias ofertas pueden compartir `input_hash` (descriptions idénticas). El proce
 ```sql
 select input_hash, any_value(title) as title, any_value(description_clean) as description_clean,
        any_value(regex_technologies) as regex_technologies, max(first_seen_date) as first_seen_date
-from silver.int_offer_slm_inputs__prepared
-where input_hash not in (
-    select input_hash from bronze.t_slm_extractions_b
-    where is_valid and model_name = $model_name and prompt_version = $prompt_version
+from silver.int_offer_slm_inputs__prepared as i
+where not exists (
+    select 1 from bronze.t_slm_extractions_b as e
+    where e.input_hash = i.input_hash
+      and e.is_valid and e.model_name = $model_name and e.prompt_version = $prompt_version
 )
 group by input_hash
-order by first_seen_date desc
+order by first_seen_date desc, input_hash
 ```
 
-Volumen (db_dev, 2026-12-13): 56.741 ofertas, 50.630 hashes distintos y unos 52 M de tokens
-(4 caracteres por token). Del orden de 330 ofertas nuevas al día.
+Volumen (db_dev, 2026-12-13): 56.741 ofertas y 50.613 hashes distintos. Son unos 58,5 M de tokens si se
+cuentan todas las ofertas y unos 52 M si se cuentan solo los hashes distintos, que es lo que procesa el
+modelo (4 caracteres por token). Del orden de 330 ofertas nuevas al día.
 
 ## Salida: `bronze.t_slm_extractions_b`
 
@@ -79,6 +82,10 @@ Reglas que el schema no puede expresar y que el proceso valida (si fallan, `is_v
 - `new_technologies` no repite ninguna de `regex_technologies`.
 - `years_experience_min <= years_experience_max` cuando hay los dos.
 - `education.requirement` es null si `min_level` es `none` o `unknown`, y no null en otro caso.
+- Si `regex_technologies` está vacía, `technologies` es `[]`. Un enum vacío no es válido en JSON Schema:
+  en ese caso el proceso no pone enum y fija `technologies` con `maxItems: 0`.
+
+La tabla de salida declara `input_hash`, `model_name` y `prompt_version` como NOT NULL.
 
 ## Calendario
 

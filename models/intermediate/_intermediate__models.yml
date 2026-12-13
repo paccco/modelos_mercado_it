@@ -273,6 +273,10 @@ models:
           - not_null
       - name: site
         description: Portal de origen.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["linkedin", "indeed", "glassdoor"]
       - name: first_seen_date
         description: Primer día en que se vio la oferta. Sirve al proceso para priorizar las nuevas.
         data_tests:
@@ -293,3 +297,8 @@ models:
           - not_null
       - name: description_clean_chars
         description: Longitud de description_clean en caracteres (para estimar tokens y decidir recortes).
+    data_tests:
+      - dbt_utils.expression_is_true:
+          name: int_offer_slm_inputs__prepared_description_not_empty
+          arguments:
+            expression: "description_clean_chars > 0"

@@ -1,7 +1,7 @@
 -- Silver / intermediate: entrada del proceso SLM (repo aparte), una fila por oferta (job_url) con description.
 -- Contrato en docs/slm/contract.md: el proceso solo lee este modelo y nunca calcula el hash por su cuenta.
 --
---   description_clean   -> description sin escapes de markdown (\), sin negritas (**) y con espacios y
+--   description_clean   -> description sin escapes de markdown (\), sin negritas (**), con NBSP como espacio y con espacios y
 --                          saltos de línea colapsados. Sin recortar: el recorte depende del contexto del modelo.
 --   regex_technologies  -> tecnologías del seed detectadas por la regex (fase 1), ordenadas. El SLM las clasifica.
 --   input_hash          -> md5 de todo lo que se manda al modelo (title, description_clean, regex_technologies).
@@ -32,7 +32,8 @@ cleaned as (
             regexp_replace(
                 regexp_replace(
                     regexp_replace(
-                        replace(replace(description, '\', ''), '**', ''),
+                        -- chr(160): espacio duro (NBSP), que [ \t] no colapsa
+                        replace(replace(replace(description, '\', ''), '**', ''), chr(160), ' '),
                         '[ \t]+', ' ', 'g'
                     ),
                     ' ?\n ?', chr(10), 'g'
