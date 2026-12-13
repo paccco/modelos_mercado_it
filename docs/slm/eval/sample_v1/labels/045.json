@@ -1,0 +1,39 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "Elasticsearch", "requirement": "mentioned", "alternative_group": null},
+    {"name": "GCP", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Git", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "Jenkins", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "NoSQL", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "OAuth", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "React", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Maven", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Redmine", "requirement": "mentioned", "alternative_group": null},
+    {"name": "SonarQube", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Lucene", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Entra ID", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Okta", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "SCIM", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SAML", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Kerberos", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "JavaScript", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "B2", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

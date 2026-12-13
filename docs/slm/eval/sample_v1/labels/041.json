@@ -1,0 +1,43 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
+    {"name": "C#", "requirement": "required", "alternative_group": 1},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub", "requirement": "required", "alternative_group": null},
+    {"name": "Go", "requirement": "required", "alternative_group": 1},
+    {"name": "Grafana", "requirement": "nice_to_have", "alternative_group": 4},
+    {"name": "Java", "requirement": "required", "alternative_group": 1},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "Playwright", "requirement": "required", "alternative_group": null},
+    {"name": "PostgreSQL", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "RabbitMQ", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "mentioned", "alternative_group": null},
+    {"name": "TypeScript", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Vue", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "GORM", "requirement": "required", "alternative_group": 2},
+    {"name": "Atlas", "requirement": "required", "alternative_group": 2},
+    {"name": "Vitest", "requirement": "required", "alternative_group": null},
+    {"name": "Ginkgo", "requirement": "required", "alternative_group": null},
+    {"name": "Lua", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Kong", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "NGINX", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "HashiCorp Vault", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "OpenSearch", "requirement": "nice_to_have", "alternative_group": 4}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"},
+    {"language": "es", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

@@ -1,0 +1,34 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": ".NET", "requirement": "required", "alternative_group": 1},
+    {"name": "Ansible", "requirement": "required", "alternative_group": 2},
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "Azure DevOps", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Datadog", "requirement": "required", "alternative_group": 4},
+    {"name": "DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "GitHub Actions", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Linux", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Terraform", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "PowerShell", "requirement": "required", "alternative_group": 1},
+    {"name": "Puppet", "requirement": "required", "alternative_group": 2},
+    {"name": "Chef", "requirement": "required", "alternative_group": 2},
+    {"name": "Entra ID", "requirement": "required", "alternative_group": null},
+    {"name": "TCP/IP", "requirement": "required", "alternative_group": null},
+    {"name": "Dynatrace", "requirement": "required", "alternative_group": 4},
+    {"name": "New Relic", "requirement": "required", "alternative_group": 4},
+    {"name": "Windows", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "nice_to_have", "accepts_equivalent_experience": false}
+}

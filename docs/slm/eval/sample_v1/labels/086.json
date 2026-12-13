@@ -1,0 +1,38 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "Azure DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "C#", "requirement": "required", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Databricks", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "not_a_technology", "alternative_group": null},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "nice_to_have", "alternative_group": 4},
+    {"name": "NoSQL", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Power BI", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Scala", "requirement": "required", "alternative_group": 1},
+    {"name": "Scrum / Agile", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Spark", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Azure Synapse Analytics", "requirement": "required", "alternative_group": 2},
+    {"name": "Azure SQL Database", "requirement": "required", "alternative_group": 2},
+    {"name": "Delta Lake", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Data Factory", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Data Lake Storage", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Active Directory", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Stream Analytics", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Databricks Structured Streaming", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "MLflow", "requirement": "nice_to_have", "alternative_group": 4},
+    {"name": "Azure Cosmos DB", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

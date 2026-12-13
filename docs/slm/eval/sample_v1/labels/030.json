@@ -1,0 +1,37 @@
+{
+  "seniority": "mid",
+  "years_experience_min": 3,
+  "years_experience_max": 5,
+  "technologies": [
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Datadog", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "FastAPI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "NestJS", "requirement": "required", "alternative_group": 1},
+    {"name": "Next.js", "requirement": "required", "alternative_group": null},
+    {"name": "Node.js", "requirement": "required", "alternative_group": null},
+    {"name": "OpenAPI", "requirement": "required", "alternative_group": null},
+    {"name": "Prometheus", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Python", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "React", "requirement": "required", "alternative_group": null},
+    {"name": "TypeScript", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Apigee", "requirement": "required", "alternative_group": null},
+    {"name": "Postman", "requirement": "required", "alternative_group": null},
+    {"name": "Pact", "requirement": "required", "alternative_group": null},
+    {"name": "JMeter", "requirement": "required", "alternative_group": null},
+    {"name": "k6", "requirement": "required", "alternative_group": null},
+    {"name": "Slack", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Express", "requirement": "required", "alternative_group": 1},
+    {"name": "Camunda", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Apache Camel", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "ELK", "requirement": "nice_to_have", "alternative_group": 3}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["onsite"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

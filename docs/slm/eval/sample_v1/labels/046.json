@@ -1,0 +1,40 @@
+{
+  "seniority": "senior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
+    {"name": "Angular", "requirement": "required", "alternative_group": 1},
+    {"name": "Cypress", "requirement": "required", "alternative_group": null},
+    {"name": "Datadog", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "Go", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Grafana", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "JavaScript", "requirement": "required", "alternative_group": null},
+    {"name": "Jira", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "MySQL", "requirement": "required", "alternative_group": null},
+    {"name": "PHP", "requirement": "required", "alternative_group": null},
+    {"name": "React", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Terraform", "requirement": "required", "alternative_group": null},
+    {"name": "Vue", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "Symfony", "requirement": "required", "alternative_group": null},
+    {"name": "Nuxt", "requirement": "required", "alternative_group": null},
+    {"name": "Behat", "requirement": "required", "alternative_group": null},
+    {"name": "Helm", "requirement": "required", "alternative_group": null},
+    {"name": "DDD", "requirement": "required", "alternative_group": null},
+    {"name": "Kanban", "requirement": "mentioned", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "NoSQL", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

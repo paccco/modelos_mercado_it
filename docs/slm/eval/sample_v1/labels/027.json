@@ -1,0 +1,20 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 3,
+  "years_experience_max": 6,
+  "technologies": [
+    {"name": "Azure", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Databricks", "requirement": "required", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [],
+  "languages": [
+    {"language": "en", "level": "B2", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

@@ -1,0 +1,25 @@
+{
+  "seniority": "senior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "Azure DevOps", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "DevOps", "requirement": "not_a_technology", "alternative_group": null},
+    {"name": "Docker", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "OpenShift", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Power BI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "SQL Server", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Azure Data Factory", "requirement": "required", "alternative_group": null},
+    {"name": "YAML", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "B2", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 1,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

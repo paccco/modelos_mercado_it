@@ -1,0 +1,24 @@
+{
+  "seniority": "mid",
+  "years_experience_min": 2,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Kafka", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "required", "alternative_group": null},
+    {"name": "PyTorch", "requirement": "required", "alternative_group": 1},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "XGBoost", "requirement": "required", "alternative_group": 1},
+    {"name": "MLflow", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "ZenML", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Metaflow", "requirement": "nice_to_have", "alternative_group": 2}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

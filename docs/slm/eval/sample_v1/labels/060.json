@@ -1,0 +1,33 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": 10,
+  "technologies": [
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "FastAPI", "requirement": "required", "alternative_group": null},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "LangChain", "requirement": "required", "alternative_group": 1},
+    {"name": "Machine Learning", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "LangGraph", "requirement": "required", "alternative_group": 1},
+    {"name": "Pydantic AI", "requirement": "required", "alternative_group": 1},
+    {"name": "AG2", "requirement": "required", "alternative_group": 1},
+    {"name": "AutoGen", "requirement": "required", "alternative_group": 1},
+    {"name": "CrewAI", "requirement": "required", "alternative_group": 1},
+    {"name": "Azure OpenAI", "requirement": "required", "alternative_group": 2},
+    {"name": "Azure AI Foundry", "requirement": "required", "alternative_group": 2},
+    {"name": "Azure ML", "requirement": "required", "alternative_group": 2},
+    {"name": "Azure Functions", "requirement": "required", "alternative_group": 2},
+    {"name": "Azure App Service", "requirement": "required", "alternative_group": 2}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

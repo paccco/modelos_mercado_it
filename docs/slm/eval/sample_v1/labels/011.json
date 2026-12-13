@@ -1,0 +1,15 @@
+{
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [],
+  "new_technologies": [
+    {"name": "PLC", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "nice_to_have"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "vocational", "requirement": "required", "accepts_equivalent_experience": false}
+}

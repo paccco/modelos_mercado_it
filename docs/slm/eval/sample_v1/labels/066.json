@@ -1,0 +1,13 @@
+{
+  "seniority": "junior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "SQL", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [],
+  "languages": [],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "master", "requirement": "required", "accepts_equivalent_experience": false}
+}

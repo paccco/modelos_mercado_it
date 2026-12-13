@@ -1,0 +1,34 @@
+{
+  "seniority": "junior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Linux", "requirement": "required", "alternative_group": 1},
+    {"name": "REST", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "SQL", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Windows", "requirement": "required", "alternative_group": 1},
+    {"name": "TCP/IP", "requirement": "required", "alternative_group": null},
+    {"name": "WinCC", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Wonderware", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "ClearSCADA", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Ignition", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "iFIX", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "PcVue", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Citect", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "PLC", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Modbus", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "OPC", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "DNP3", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "EtherNet/IP", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "FTP", "requirement": "nice_to_have", "alternative_group": 3}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"},
+    {"language": "es", "level": "B1", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

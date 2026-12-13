@@ -1,0 +1,25 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 3,
+  "years_experience_max": 4,
+  "technologies": [
+    {"name": "Pandas", "requirement": "required", "alternative_group": 1},
+    {"name": "Python", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "NumPy", "requirement": "required", "alternative_group": 1},
+    {"name": "Scikit-learn", "requirement": "required", "alternative_group": 1},
+    {"name": "SciPy", "requirement": "required", "alternative_group": 1},
+    {"name": "PuLP", "requirement": "required", "alternative_group": 2},
+    {"name": "Pyomo", "requirement": "required", "alternative_group": 2},
+    {"name": "Mealpy", "requirement": "required", "alternative_group": 3},
+    {"name": "DEAP", "requirement": "required", "alternative_group": 3},
+    {"name": "Optuna", "requirement": "required", "alternative_group": 3}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 2,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

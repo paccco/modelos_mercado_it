@@ -1,0 +1,17 @@
+{
+  "seniority": "junior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "ServiceNow", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "Moveworks", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Microsoft Copilot", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Power Platform", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "languages": [],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "vocational", "requirement": "required", "accepts_equivalent_experience": true}
+}

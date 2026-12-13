@@ -1,0 +1,32 @@
+{
+  "seniority": "mid",
+  "years_experience_min": 3,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "CI/CD", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Docker", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "MongoDB", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "NestJS", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Node.js", "requirement": "required", "alternative_group": null},
+    {"name": "PostgreSQL", "requirement": "required", "alternative_group": null},
+    {"name": "React", "requirement": "required", "alternative_group": null},
+    {"name": "Redis", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "TypeScript", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "WhatsApp Business API", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "OpenAI", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Anthropic", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Prisma", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Vercel", "requirement": "nice_to_have", "alternative_group": 2}
+  ],
+  "languages": [
+    {"language": "es", "level": "unspecified", "requirement": "required"},
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

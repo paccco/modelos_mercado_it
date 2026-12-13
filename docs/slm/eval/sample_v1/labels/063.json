@@ -1,0 +1,14 @@
+{
+  "seniority": "junior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [],
+  "languages": [],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

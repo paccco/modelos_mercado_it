@@ -1,0 +1,17 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 4,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Azure", "requirement": "required", "alternative_group": 1},
+    {"name": "Databricks", "requirement": "required", "alternative_group": null},
+    {"name": "GCP", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 2,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

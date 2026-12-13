@@ -1,0 +1,22 @@
+{
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "Go", "requirement": "required", "alternative_group": 2},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": 2},
+    {"name": "Terraform", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "CloudFormation", "requirement": "required", "alternative_group": 1},
+    {"name": "PowerShell", "requirement": "required", "alternative_group": 2}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true}
+}

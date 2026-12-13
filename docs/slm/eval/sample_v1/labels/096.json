@@ -1,0 +1,21 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 7,
+  "years_experience_max": 10,
+  "technologies": [
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "Linux", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "J2EE", "requirement": "required", "alternative_group": null},
+    {"name": "JMS", "requirement": "required", "alternative_group": null},
+    {"name": "WebSphere", "requirement": "required", "alternative_group": null},
+    {"name": "JBoss", "requirement": "required", "alternative_group": null},
+    {"name": "Struts", "requirement": "required", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true}
+}

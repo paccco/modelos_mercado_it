@@ -1,0 +1,22 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "LangChain", "requirement": "required", "alternative_group": 1},
+    {"name": "Python", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "LangGraph", "requirement": "required", "alternative_group": 1},
+    {"name": "Llama", "requirement": "required", "alternative_group": null},
+    {"name": "Ollama", "requirement": "required", "alternative_group": 2},
+    {"name": "vLLM", "requirement": "required", "alternative_group": 2},
+    {"name": "Neo4j", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

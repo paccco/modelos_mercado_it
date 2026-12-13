@@ -1,0 +1,22 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 10,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Azure", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Databricks", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "GCP", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Snowflake", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "PMP", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "PRINCE2", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Informatica", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "languages": [],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

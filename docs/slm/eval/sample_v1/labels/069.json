@@ -1,0 +1,21 @@
+{
+  "seniority": "lead",
+  "years_experience_min": 8,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Go", "requirement": "required", "alternative_group": 1},
+    {"name": "Java", "requirement": "required", "alternative_group": 1},
+    {"name": "NoSQL", "requirement": "required", "alternative_group": 2},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "required", "alternative_group": 2},
+    {"name": "Snowflake", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Spark", "requirement": "required", "alternative_group": 3}
+  ],
+  "new_technologies": [
+    {"name": "Flink", "requirement": "required", "alternative_group": 3}
+  ],
+  "languages": [],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

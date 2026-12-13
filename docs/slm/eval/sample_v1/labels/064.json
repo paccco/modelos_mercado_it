@@ -1,0 +1,26 @@
+{
+  "seniority": "mid",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "GitLab", "requirement": "required", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Linux", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "mentioned", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "GitOps", "requirement": "required", "alternative_group": null},
+    {"name": "IMS", "requirement": "required", "alternative_group": null},
+    {"name": "SIP", "requirement": "required", "alternative_group": null},
+    {"name": "RTP", "requirement": "required", "alternative_group": null},
+    {"name": "ITIL", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "de", "level": "unspecified", "requirement": "nice_to_have"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

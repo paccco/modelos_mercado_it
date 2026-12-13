@@ -1,0 +1,29 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 4,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "SQL Server", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "CICS", "requirement": "required", "alternative_group": null},
+    {"name": "COBOL", "requirement": "required", "alternative_group": null},
+    {"name": "JCL", "requirement": "required", "alternative_group": null},
+    {"name": "DB2", "requirement": "required", "alternative_group": null},
+    {"name": "Assembler", "requirement": "required", "alternative_group": null},
+    {"name": "Xpeditor", "requirement": "required", "alternative_group": null},
+    {"name": "SoapUI", "requirement": "required", "alternative_group": null},
+    {"name": "SPUFI", "requirement": "required", "alternative_group": null},
+    {"name": "Power Platform", "requirement": "required", "alternative_group": null},
+    {"name": "TDD", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": ["hybrid", "remote"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true}
+}

@@ -1,0 +1,33 @@
+{
+  "seniority": "senior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Airflow", "requirement": "required", "alternative_group": null},
+    {"name": "Oracle", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Pandas", "requirement": "required", "alternative_group": null},
+    {"name": "Power BI", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "Redshift", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Salesforce", "requirement": "required", "alternative_group": null},
+    {"name": "Snowflake", "requirement": "not_a_technology", "alternative_group": null},
+    {"name": "Spark", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "TensorFlow", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Power Automate", "requirement": "required", "alternative_group": null},
+    {"name": "Cognos", "requirement": "required", "alternative_group": null},
+    {"name": "NumPy", "requirement": "required", "alternative_group": null},
+    {"name": "SciPy", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Matplotlib", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Seaborn", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Power Query", "requirement": "required", "alternative_group": null},
+    {"name": "DAX", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": ["onsite"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "nice_to_have", "accepts_equivalent_experience": false}
+}

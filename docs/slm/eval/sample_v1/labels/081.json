@@ -1,0 +1,18 @@
+{
+  "seniority": "senior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Airflow", "requirement": "required", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "LookML", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

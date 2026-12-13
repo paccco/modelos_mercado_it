@@ -1,0 +1,13 @@
+{
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [],
+  "languages": [],
+  "work_modes": ["hybrid", "remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "none", "requirement": null, "accepts_equivalent_experience": false}
+}

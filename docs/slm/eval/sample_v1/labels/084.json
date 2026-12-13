@@ -1,0 +1,26 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 4,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Azure", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Microsoft Fabric", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Power BI", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Power Query", "requirement": "required", "alternative_group": null},
+    {"name": "DAX", "requirement": "required", "alternative_group": null},
+    {"name": "Azure SQL", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Analysis Services", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "native", "requirement": "required"},
+    {"language": "es", "level": "native", "requirement": "required"},
+    {"language": "de", "level": "unspecified", "requirement": "nice_to_have"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "nice_to_have", "accepts_equivalent_experience": false}
+}

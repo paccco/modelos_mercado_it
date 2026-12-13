@@ -1,0 +1,43 @@
+{
+  "seniority": "junior",
+  "years_experience_min": 1,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
+    {"name": "Angular", "requirement": "required", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "JUnit", "requirement": "required", "alternative_group": null},
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "JavaScript", "requirement": "required", "alternative_group": null},
+    {"name": "Jenkins", "requirement": "required", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "MongoDB", "requirement": "required", "alternative_group": null},
+    {"name": "MySQL", "requirement": "required", "alternative_group": null},
+    {"name": "NoSQL", "requirement": "required", "alternative_group": null},
+    {"name": "Node.js", "requirement": "required", "alternative_group": null},
+    {"name": "PostgreSQL", "requirement": "required", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "React", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null},
+    {"name": "OpenAPI", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Express", "requirement": "required", "alternative_group": null},
+    {"name": "HTML", "requirement": "required", "alternative_group": null},
+    {"name": "CSS", "requirement": "required", "alternative_group": null},
+    {"name": "Bootstrap", "requirement": "required", "alternative_group": null},
+    {"name": "JPA", "requirement": "required", "alternative_group": null},
+    {"name": "Mongoose", "requirement": "required", "alternative_group": null},
+    {"name": "Mockito", "requirement": "required", "alternative_group": null},
+    {"name": "Jest", "requirement": "required", "alternative_group": null},
+    {"name": "Postman", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

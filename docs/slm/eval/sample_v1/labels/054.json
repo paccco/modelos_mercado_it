@@ -1,0 +1,16 @@
+{
+  "seniority": "junior",
+  "years_experience_min": 2,
+  "years_experience_max": 5,
+  "technologies": [
+    {"name": "Excel", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Salesforce", "requirement": "required", "alternative_group": null},
+    {"name": "Tableau", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [],
+  "languages": [],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

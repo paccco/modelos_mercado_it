@@ -1,0 +1,17 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Java", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Jira", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Monday.com", "requirement": "required", "alternative_group": 1}
+  ],
+  "languages": [],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true}
+}

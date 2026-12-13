@@ -129,7 +129,7 @@ scraper, varias modalidades y una lista con barras que no es una alternativa.
 
 ```text
 Title: Senior Java Full Stack Developer | Sector Financiero
-Detected technologies: ["Angular", "Hibernate", "Java", "Kafka", "Kubernetes", "OpenShift", "SQL", "Scrum / Agile", "Spring"]
+Detected technologies: ["Angular", "Hibernate", "Java", "Kafka", "Kubernetes", "OpenShift", "REST", "SQL", "Scrum / Agile", "Spring"]
 
 Description:
 """
@@ -174,13 +174,13 @@ Una de las empresas con las que colaboramos en Joppy busca un/a Senior Java Full
     {"name": "Kafka", "requirement": "required", "alternative_group": null},
     {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
     {"name": "OpenShift", "requirement": "required", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
     {"name": "SQL", "requirement": "required", "alternative_group": null},
     {"name": "Scrum / Agile", "requirement": "mentioned", "alternative_group": null},
     {"name": "Spring", "requirement": "required", "alternative_group": null}
   ],
   "new_technologies": [
     {"name": "SOAP", "requirement": "required", "alternative_group": null},
-    {"name": "REST", "requirement": "required", "alternative_group": null},
     {"name": "HTML", "requirement": "required", "alternative_group": null},
     {"name": "CSS", "requirement": "required", "alternative_group": null},
     {"name": "JavaScript", "requirement": "required", "alternative_group": null},

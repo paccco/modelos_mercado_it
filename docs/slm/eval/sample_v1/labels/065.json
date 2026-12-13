@@ -1,0 +1,38 @@
+{
+  "seniority": "senior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "mentioned", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "FastAPI", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub Actions", "requirement": "required", "alternative_group": 1},
+    {"name": "Jenkins", "requirement": "required", "alternative_group": 1},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "MLOps", "requirement": "required", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "required", "alternative_group": null},
+    {"name": "PyTorch", "requirement": "required", "alternative_group": 2},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "TensorFlow", "requirement": "required", "alternative_group": 2}
+  ],
+  "new_technologies": [
+    {"name": "AWS CodePipeline", "requirement": "required", "alternative_group": 1},
+    {"name": "Argo CD", "requirement": "required", "alternative_group": 1},
+    {"name": "DDD", "requirement": "required", "alternative_group": null},
+    {"name": "TDD", "requirement": "required", "alternative_group": null},
+    {"name": "Hugging Face Transformers", "requirement": "required", "alternative_group": null},
+    {"name": "spaCy", "requirement": "required", "alternative_group": null},
+    {"name": "NLTK", "requirement": "required", "alternative_group": null},
+    {"name": "BM25", "requirement": "required", "alternative_group": null},
+    {"name": "Keras", "requirement": "required", "alternative_group": 2},
+    {"name": "BERT", "requirement": "required", "alternative_group": 2},
+    {"name": "OpenAI", "requirement": "required", "alternative_group": null},
+    {"name": "Anthropic", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": ["remote", "hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

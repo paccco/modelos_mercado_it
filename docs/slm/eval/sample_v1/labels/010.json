@@ -1,0 +1,21 @@
+{
+  "seniority": "mid",
+  "years_experience_min": 2,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "JUnit", "requirement": "required", "alternative_group": null},
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "MongoDB", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "PostgreSQL", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "JPA", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

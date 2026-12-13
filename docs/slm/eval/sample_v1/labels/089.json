@@ -1,0 +1,17 @@
+{
+  "seniority": "lead",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "MLOps", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "RAG", "requirement": "required", "alternative_group": null},
+    {"name": "LLMOps", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

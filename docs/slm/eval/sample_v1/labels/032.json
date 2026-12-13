@@ -1,0 +1,23 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Power BI", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Python", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Tableau", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "Data Vault", "requirement": "required", "alternative_group": null},
+    {"name": "Temenos T24", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Temenos Triple'A", "requirement": "nice_to_have", "alternative_group": 2}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+}

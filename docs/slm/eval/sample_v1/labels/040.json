@@ -1,0 +1,41 @@
+{
+  "seniority": "senior",
+  "years_experience_min": 7,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
+    {"name": "Airflow", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Django", "requirement": "required", "alternative_group": 3},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "FastAPI", "requirement": "required", "alternative_group": 3},
+    {"name": "Flask", "requirement": "required", "alternative_group": 3},
+    {"name": "GCP", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "GitHub", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "GitHub Actions", "requirement": "nice_to_have", "alternative_group": 4},
+    {"name": "GitLab", "requirement": "nice_to_have", "alternative_group": 4},
+    {"name": "Go", "requirement": "nice_to_have", "alternative_group": 5},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "MLOps", "requirement": "required", "alternative_group": null},
+    {"name": "Node.js", "requirement": "nice_to_have", "alternative_group": 5},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "Rust", "requirement": "nice_to_have", "alternative_group": 5},
+    {"name": "Spark", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Claude Code", "requirement": "required", "alternative_group": 1},
+    {"name": "GitHub Copilot", "requirement": "required", "alternative_group": 1},
+    {"name": "OpenAI", "requirement": "required", "alternative_group": 2},
+    {"name": "Anthropic", "requirement": "required", "alternative_group": 2},
+    {"name": "AWS Bedrock", "requirement": "required", "alternative_group": 2},
+    {"name": "Kafka", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "B2", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}

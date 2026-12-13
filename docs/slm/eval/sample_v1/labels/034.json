@@ -1,0 +1,20 @@
+{
+  "seniority": "junior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": ".NET", "requirement": "required", "alternative_group": null},
+    {"name": "Angular", "requirement": "required", "alternative_group": null},
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "mentioned", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Azure Boards", "requirement": "required", "alternative_group": null},
+    {"name": "Visual Studio", "requirement": "mentioned", "alternative_group": null},
+    {"name": "SAFe", "requirement": "mentioned", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+}
