@@ -222,9 +222,12 @@ models:
     description: >
       Una fila por job_url y tecnología del seed technologies detectada en su description (la más
       reciente, sin barras invertidas). Las ofertas sin description no aparecen, y las que no
-      mencionan ninguna tecnología del diccionario tampoco (~13 % de las que tienen description).
+      mencionan ninguna tecnología del diccionario tampoco (en torno al 13 % de las que tienen
+      description en diciembre de 2026). El SQL se genera desde el seed con run_query al compilar:
+      el seed tiene que estar cargado en el destino antes de compilar (dbt build ya lo carga antes).
     columns:
       - name: job_url
+        description: URL de la oferta, clave de int_offers__deduplicated.
         data_tests:
           - not_null
           - relationships:
@@ -232,6 +235,7 @@ models:
                 to: ref('int_offers__deduplicated')
                 field: job_url
       - name: technology
+        description: Nombre de la tecnología detectada, tal como está en el seed technologies.
         data_tests:
           - not_null
           - relationships:

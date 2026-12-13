@@ -5,7 +5,6 @@
 -- El SQL se genera desde el seed al compilar: un regexp_matches con patrón constante por
 -- tecnología, para que DuckDB compile cada regex una sola vez (con el patrón leído de una
 -- columna la recompila en cada fila y el modelo no terminaba con ~90 patrones).
--- depends_on: {{ ref('technologies') }}
 
 {%- set technologies_query %}
     select technology, pattern from {{ ref('technologies') }} order by technology
@@ -14,6 +13,9 @@
 {#- execute es false en el lint (contexto de .sqlfluff): sqlfluff no tiene run_query. #}
 {%- if execute %}
     {%- set technologies = run_query(technologies_query).rows %}
+    {%- if technologies | length == 0 %}
+        {{- exceptions.raise_compiler_error('El seed technologies está vacío: carga el seed antes de compilar.') }}
+    {%- endif %}
 {%- else %}
     {%- set technologies = [] %}
 {%- endif %}
