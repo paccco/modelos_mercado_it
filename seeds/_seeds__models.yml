@@ -83,3 +83,43 @@ seeds:
           - accepted_values:
               arguments:
                 values: ["staffing", "job_board", "confidential"]
+
+  - name: technologies
+    description: >
+      Diccionario de tecnologías que se buscan en la description de las ofertas (fase 1 del mart
+      de tecnologías: regex; la fase 2 con un modelo de lenguaje queda fuera de dbt). Los patrones
+      son RE2 (la sintaxis de DuckDB): los que no distinguen mayúsculas empiezan por (?i); los
+      ambiguos se escriben con contexto y distinguen mayúsculas ("Go developer", "Swift", "React").
+      Se aplican sobre la description sin barras invertidas (el markdown escapa "c\+\+").
+    config:
+      column_types:
+        technology: varchar
+        category: varchar
+        pattern: varchar
+        is_ambiguous: boolean
+    columns:
+      - name: technology
+        description: Nombre canónico de la tecnología.
+        data_tests:
+          - unique
+          - not_null
+      - name: category
+        description: >
+          lenguaje, framework, cloud, devops, datos, bbdd, bi, ia, erp, testing o metodologia (Scrum/Agile,
+          DevOps y Jira no son tecnologías en sentido estricto: se filtran por categoría).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["lenguaje", "framework", "cloud", "devops", "datos", "bbdd", "bi", "ia", "erp", "testing", "metodologia"]
+      - name: pattern
+        description: Expresión regular que detecta la tecnología.
+        data_tests:
+          - not_null
+      - name: is_ambiguous
+        description: >
+          True si el término es también una palabra corriente (Go, R, Swift, React, Spring, Spark,
+          Excel): se busca con contexto o distinguiendo mayúsculas, pero tiene más falsos positivos.
+          El test assert_technology_pattern_cases fija casos positivos y negativos.
+        data_tests:
+          - not_null

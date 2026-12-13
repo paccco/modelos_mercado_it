@@ -1,5 +1,5 @@
 name: modelos_mercado_it
-version: "0.2.0"
+version: "0.3.0"
 config-version: 2
 
 profile: modelos_mercado_it
@@ -32,7 +32,7 @@ models:
       +schema: gold
       +materialized: table
 
-# Tablas de referencia pequeñas (tipos de cambio): junto a silver.
+# Tablas de referencia pequeñas (tipos de cambio, rangos salariales, tipos de empresa, tecnologías): junto a silver.
 seeds:
   modelos_mercado_it:
     +schema: silver

@@ -24,3 +24,7 @@ extended_capitalisation_policy = lower
 
 [sqlfluff:rules:capitalisation.literals]
 capitalisation_policy = lower
+
+[sqlfluff:templater:jinja:context]
+# Sin conexión no hay run_query: los modelos que generan SQL desde un seed lintean la rama vacía.
+execute = False

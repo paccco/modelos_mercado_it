@@ -1,0 +1,90 @@
+technology,category,pattern,is_ambiguous
+Python,lenguaje,(?i)\bpython\b,false
+SQL,datos,(?i)\bsql\b,false
+Java,lenguaje,(?i)\bjava\b,false
+JavaScript,lenguaje,(?i)\bjavascript\b,false
+TypeScript,lenguaje,(?i)\btypescript\b,false
+C#,lenguaje,(?i)(^|[^a-z0-9])c#,false
+C++,lenguaje,(?i)(^|[^a-z0-9])c\+\+,false
+Go,lenguaje,"(?i:\bgolang\b)|\bGo\b\s*(/|\)|developer|engineer|programming|language|backend|microservices)|\b[Gg]o\s+(developer|engineer|programmer|backend|language)\b|\b(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?),? (and |or |y |o )?Go\b|\bGo,? (and |or |y |o )?(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?)",true
+R,lenguaje,"(^|[\s,/(*""'])R([\s,/)*;:""']|$)",true
+Rust,lenguaje,(?i)\brust\b,false
+PHP,lenguaje,(?i)\bphp\b,false
+Ruby,lenguaje,(?i)\bruby\b,false
+Kotlin,lenguaje,(?i)\bkotlin\b,false
+Swift,lenguaje,\bSwift(UI)?\b,true
+Scala,lenguaje,(?i)\bscala\b,false
+React,framework,\bReact(JS|\.?js)?\b|(?i:\breact\.?js\b),true
+Angular,framework,(?i)\bangular(\.?js)?\b,false
+Vue,framework,(?i)\bvue(\.?js)?\b,false
+Node.js,framework,(?i)\bnode\.?js\b,false
+.NET,framework,(?i)(^|[^a-z0-9.])\.net\b|\b(asp|vb)\.net\b|\bdotnet\b,false
+Spring,framework,"(?i)\bspring\s?boot\b|\bspring (framework|mvc|cloud|security|data)\b|\bjava\b[^.]{0,40}\bspring\b",true
+Django,framework,(?i)\bdjango\b,false
+Flask,framework,(?i)\bflask\b,false
+FastAPI,framework,(?i)\bfastapi\b,false
+AWS,cloud,(?i)\b(aws|amazon web services)\b,false
+Azure,cloud,(?i)\bazure\b,false
+GCP,cloud,(?i)\b(gcp|google cloud)\b,false
+Docker,devops,(?i)\bdocker\b,false
+Kubernetes,devops,(?i)\b(kubernetes|k8s)\b,false
+Terraform,devops,(?i)\bterraform\b,false
+Ansible,devops,(?i)\bansible\b,false
+Jenkins,devops,(?i)\bjenkins\b,false
+Git,devops,(?i)\bgit\b,false
+GitHub,devops,(?i)\bgithub\b,false
+Linux,devops,(?i)\blinux\b,false
+Spark,datos,\b(Py)?Spark\b|\b[Aa]pache [Ss]park\b|\bpyspark\b,true
+Kafka,datos,(?i)\bkafka\b,false
+Airflow,datos,(?i)\bairflow\b,false
+dbt,datos,(?i)\bdbt\b,false
+Snowflake,datos,(?i)\bsnowflake\b,false
+Databricks,datos,(?i)\bdatabricks\b,false
+PostgreSQL,bbdd,(?i)\bpostgres(ql)?\b,false
+MySQL,bbdd,(?i)\bmysql\b,false
+Oracle,bbdd,(?i)\boracle\b,true
+MongoDB,bbdd,(?i)\bmongo(db)?\b,false
+Redis,bbdd,(?i)\bredis\b,false
+Elasticsearch,bbdd,(?i)\belastic ?search\b,false
+Power BI,bi,(?i)\bpower[\s-]?bi\b,false
+Tableau,bi,(?i)\btableau\b,false
+Excel,bi,\b(Excel|EXCEL)\b,true
+Pandas,ia,(?i)\bpandas\b,false
+PyTorch,ia,(?i)\bpytorch\b,false
+TensorFlow,ia,(?i)\btensorflow\b,false
+Machine Learning,ia,(?i)\bmachine learning\b,false
+LLM / GenAI,ia,(?i)\b(llms?|genai|gen ai|generative ai|openai|chatgpt)\b,false
+SAP,erp,(?i)\bsap\b|\babap\b|\bs/4\s?hana\b,false
+Salesforce,erp,(?i)\bsalesforce\b,false
+Scrum / Agile,metodologia,(?i)\b(scrum|agile|kanban)\b,false
+DevOps,metodologia,(?i)\bdevops\b,false
+Jira,metodologia,(?i)\bjira\b,false
+CI/CD,devops,(?i)\bci\s?/\s?cd\b|\bcicd\b,false
+GitLab,devops,(?i)\bgitlab\b,false
+GitHub Actions,devops,(?i)\bgithub actions\b,false
+Azure DevOps,devops,(?i)\bazure devops\b,false
+Bash,devops,(?i)\b(bash|shell scripting)\b,false
+Grafana,devops,(?i)\bgrafana\b,false
+Prometheus,devops,(?i)\bprometheus\b,false
+Datadog,devops,(?i)\bdatadog\b,false
+OpenShift,devops,(?i)\bopenshift\b,false
+SQL Server,bbdd,(?i)\b(sql server|mssql|ms sql|t-sql|tsql)\b,false
+NoSQL,bbdd,(?i)\bnosql\b,false
+BigQuery,datos,(?i)\bbig ?query\b,false
+Redshift,datos,(?i)\bredshift\b,false
+Hadoop,datos,(?i)\bhadoop\b,false
+Microsoft Fabric,datos,(?i)\bmicrosoft fabric\b,false
+Looker,bi,(?i)\blooker\b,false
+LangChain,ia,(?i)\blangchain\b,false
+Next.js,framework,(?i)\bnext\.?js\b,false
+NestJS,framework,(?i)\bnest\.?js\b,false
+React Native,framework,(?i)\breact native\b,false
+Flutter,framework,(?i)\bflutter\b,false
+GraphQL,framework,(?i)\bgraphql\b,false
+Hibernate,framework,(?i)\bhibernate\b,false
+Laravel,framework,(?i)\blaravel\b,false
+Matlab,lenguaje,(?i)\bmatlab\b,false
+ServiceNow,erp,(?i)\bservicenow\b,false
+Selenium,testing,(?i)\bselenium\b,false
+Cypress,testing,(?i)\bcypress\b,false
+Playwright,testing,(?i)\bplaywright\b,false

@@ -7,7 +7,8 @@ Cubre:
   - Bash: `dbt run/build/seed/snapshot/run-operation/...` contra --target prod
     y comandos que mezclen db_prod con SQL de escritura.
 
-Lectura en prod (SELECT, dbt test, dbt source freshness) sí está permitida.
+Lectura en prod (SELECT, dbt test, dbt source freshness) sí está permitida por el hook,
+aunque con el token de sa_dev los comandos dbt contra prod fallan al conectar: se lee por el MCP.
 """
 
 import re
@@ -55,7 +56,7 @@ def check_bash(cmd: str) -> None:
     if DBT_PROD_WRITE.search(cmd) or (DBT_TARGET_ENV.search(cmd) and re.search(rf"\bdbt\s+{DBT_WRITE_CMDS}\b", cmd)):
         block(
             "dbt de escritura contra el target prod. Trabaja con --target dev; "
-            "en prod solo se permiten lecturas (dbt test, dbt source freshness, dbt compile/ls)."
+            "para leer prod usa consultas SELECT por el MCP motherduck (dbt compile/ls también valen)."
         )
     runs_sql = re.search(r"\b(duckdb|python3?|uv\s+run|md:)", cmd)
     # En Bash el SQL suele ir entre comillas: aquí no se quitan los literales.
