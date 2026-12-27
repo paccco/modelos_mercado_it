@@ -3,7 +3,7 @@
   "years_experience_min": null,
   "years_experience_max": null,
   "technologies": [
-    {"name": "AWS", "requirement": "mentioned", "alternative_group": null},
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
     {"name": "CI/CD", "requirement": "required", "alternative_group": null},
     {"name": "DevOps", "requirement": "required", "alternative_group": null},
     {"name": "FastAPI", "requirement": "required", "alternative_group": null},

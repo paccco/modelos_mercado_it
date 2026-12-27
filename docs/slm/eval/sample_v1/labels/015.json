@@ -15,6 +15,6 @@
   ],
   "languages": [],
   "work_modes": ["hybrid"],
-  "onsite_days_per_week": null,
+  "onsite_days_per_week": 2,
   "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
 }
