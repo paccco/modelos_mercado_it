@@ -1,0 +1,30 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": 2,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "Java", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "JavaScript", "requirement": "required", "alternative_group": null},
+    {"name": "Laravel", "requirement": "required", "alternative_group": 1},
+    {"name": "MySQL", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "React", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Vue", "requirement": "nice_to_have", "alternative_group": 3}
+  ],
+  "new_technologies": [
+    {"name": "Symfony", "requirement": "required", "alternative_group": 1},
+    {"name": "HTML", "requirement": "required", "alternative_group": null},
+    {"name": "CSS", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "B2", "requirement": "required"},
+    {"language": "eu", "level": "unspecified", "requirement": "nice_to_have"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "vocational", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

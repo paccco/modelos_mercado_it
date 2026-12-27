@@ -1,0 +1,35 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Azure", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "CI/CD", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Docker", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "FastAPI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "GCP", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "LLM / GenAI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "MLOps", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "required", "alternative_group": null},
+    {"name": "PyTorch", "requirement": "required", "alternative_group": 1},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "TensorFlow", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "Scikit-learn", "requirement": "required", "alternative_group": null},
+    {"name": "XGBoost", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "LightGBM", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "CatBoost", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "RAG", "requirement": "required", "alternative_group": null},
+    {"name": "Random Forest", "requirement": "nice_to_have", "alternative_group": 2}
+  ],
+  "languages": [
+    {"language": "es", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

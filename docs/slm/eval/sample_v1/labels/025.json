@@ -1,0 +1,25 @@
+{
+  "is_it_job": true,
+  "seniority": "intern",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Airflow", "requirement": "required", "alternative_group": 2},
+    {"name": "NoSQL", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Power BI", "requirement": "required", "alternative_group": 3},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "Prefect", "requirement": "required", "alternative_group": 2},
+    {"name": "cron", "requirement": "required", "alternative_group": 2},
+    {"name": "Streamlit", "requirement": "required", "alternative_group": 3}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "master", "requirement": "required", "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

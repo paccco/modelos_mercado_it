@@ -1,0 +1,39 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "Azure DevOps", "requirement": "required", "alternative_group": 2},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "not_a_technology", "alternative_group": null},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub Actions", "requirement": "required", "alternative_group": 2},
+    {"name": "Hibernate", "requirement": "required", "alternative_group": null},
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "Jenkins", "requirement": "required", "alternative_group": 2},
+    {"name": "NoSQL", "requirement": "required", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "JPA", "requirement": "required", "alternative_group": null},
+    {"name": "Maven", "requirement": "required", "alternative_group": 1},
+    {"name": "Gradle", "requirement": "required", "alternative_group": 1},
+    {"name": "Azure App Service", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Functions", "requirement": "required", "alternative_group": null},
+    {"name": "AKS", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Storage", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

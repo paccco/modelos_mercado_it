@@ -1,0 +1,19 @@
+{
+  "is_it_job": false,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [],
+  "new_technologies": [
+    {"name": "HubSpot", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "RollWorks", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Demandbase", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 28, "max_amount": 42, "currency": "USD", "interval": "hourly"}
+}

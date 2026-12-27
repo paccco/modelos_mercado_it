@@ -1,0 +1,13 @@
+{
+  "is_it_job": false,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [],
+  "new_technologies": [],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 3477600, "max_amount": 4968000, "currency": "COP", "interval": "monthly"}
+}

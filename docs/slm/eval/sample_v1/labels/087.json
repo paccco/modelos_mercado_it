@@ -1,0 +1,23 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": 3,
+  "years_experience_max": 5,
+  "technologies": [
+    {"name": "C++", "requirement": "required", "alternative_group": null},
+    {"name": "Go", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "JavaScript", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Rust", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "TCP/IP", "requirement": "required", "alternative_group": null},
+    {"name": "QUIC", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "B2", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 2,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 30, "max_amount": 35, "currency": "EUR", "interval": "hourly"}
+}

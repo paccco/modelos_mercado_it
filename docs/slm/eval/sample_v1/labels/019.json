@@ -1,0 +1,42 @@
+{
+  "is_it_job": true,
+  "seniority": "senior",
+  "years_experience_min": 6,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": ".NET", "requirement": "required", "alternative_group": null},
+    {"name": "Angular", "requirement": "required", "alternative_group": null},
+    {"name": "Azure", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Azure DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "not_a_technology", "alternative_group": null},
+    {"name": "Docker", "requirement": "required", "alternative_group": null},
+    {"name": "Entity Framework", "requirement": "required", "alternative_group": 2},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "RabbitMQ", "requirement": "required", "alternative_group": 1},
+    {"name": "Redis", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "SQL Server", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Selenium", "requirement": "nice_to_have", "alternative_group": 3}
+  ],
+  "new_technologies": [
+    {"name": "DDD", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Service Bus", "requirement": "required", "alternative_group": 1},
+    {"name": "TDD", "requirement": "required", "alternative_group": null},
+    {"name": "YAML", "requirement": "required", "alternative_group": null},
+    {"name": "Dapper", "requirement": "required", "alternative_group": 2},
+    {"name": "SOAP", "requirement": "required", "alternative_group": null},
+    {"name": "SpecFlow", "requirement": "nice_to_have", "alternative_group": 3}
+  ],
+  "languages": [
+    {"language": "es", "level": "unspecified", "requirement": "required"},
+    {"language": "en", "level": "B1", "requirement": "nice_to_have"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 35000, "max_amount": 46000, "currency": "EUR", "interval": "yearly"}
+}

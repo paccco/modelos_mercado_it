@@ -1,0 +1,25 @@
+{
+  "is_it_job": true,
+  "seniority": "lead",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "required", "alternative_group": null},
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "GitHub Copilot", "requirement": "required", "alternative_group": 1},
+    {"name": "Cursor", "requirement": "required", "alternative_group": 1},
+    {"name": "Claude", "requirement": "required", "alternative_group": 1}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

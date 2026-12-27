@@ -1,0 +1,29 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": 6,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "Trino", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "JVM", "requirement": "required", "alternative_group": null},
+    {"name": "Presto", "requirement": "required", "alternative_group": null},
+    {"name": "Impala", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Iceberg", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Hive", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Calcite", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Parquet", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "ORC", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

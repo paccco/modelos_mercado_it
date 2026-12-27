@@ -1,0 +1,402 @@
+{
+  "100": {
+    "approved": true,
+    "note": ""
+  },
+  "001": {
+    "approved": true,
+    "note": ""
+  },
+  "002": {
+    "approved": true,
+    "note": ""
+  },
+  "003": {
+    "approved": false,
+    "note": "Swagger es un framework y no esta en required, Sonar tambien"
+  },
+  "004": {
+    "approved": true,
+    "note": ""
+  },
+  "005": {
+    "approved": true,
+    "note": ""
+  },
+  "006": {
+    "approved": false,
+    "note": "UNE 0077 se pide y no aparece. Quita excel no se pide como requisito, menciona que se extraeran datos de el"
+  },
+  "007": {
+    "approved": true,
+    "note": ""
+  },
+  "008": {
+    "approved": false,
+    "note": "Swagger tambien se menciona pero no lo etiquetas. Respecto a la duda, senior es a partir de 0+ años de experiencia"
+  },
+  "009": {
+    "approved": true,
+    "note": ""
+  },
+  "010": {
+    "approved": true,
+    "note": ""
+  },
+  "011": {
+    "approved": true,
+    "note": ""
+  },
+  "012": {
+    "approved": true,
+    "note": ""
+  },
+  "013": {
+    "approved": false,
+    "note": "Para la duda, las ofertas no IT vamos a mirarlas muy por encima no es necesario distinguir entregue grado y posgrado"
+  },
+  "014": {
+    "approved": true,
+    "note": ""
+  },
+  "015": {
+    "approved": true,
+    "note": ""
+  },
+  "016": {
+    "approved": true,
+    "note": ""
+  },
+  "017": {
+    "approved": false,
+    "note": "tambien se menciona T-sql como requerido y no esta"
+  },
+  "018": {
+    "approved": true,
+    "note": ""
+  },
+  "019": {
+    "approved": true,
+    "note": ""
+  },
+  "020": {
+    "approved": true,
+    "note": ""
+  },
+  "021": {
+    "approved": false,
+    "note": "Falta Elastic Stack"
+  },
+  "022": {
+    "approved": true,
+    "note": ""
+  },
+  "023": {
+    "approved": true,
+    "note": ""
+  },
+  "024": {
+    "approved": true,
+    "note": ""
+  },
+  "025": {
+    "approved": true,
+    "note": ""
+  },
+  "026": {
+    "approved": true,
+    "note": ""
+  },
+  "027": {
+    "approved": true,
+    "note": ""
+  },
+  "028": {
+    "approved": true,
+    "note": ""
+  },
+  "029": {
+    "approved": true,
+    "note": ""
+  },
+  "030": {
+    "approved": false,
+    "note": "Si la presencialidad es 100%, son 5 dias de oficina toda la semana"
+  },
+  "031": {
+    "approved": false,
+    "note": "El sueldo es de 23000 a 24000 euros brutos al año"
+  },
+  "032": {
+    "approved": false,
+    "note": "python es required"
+  },
+  "033": {
+    "approved": false,
+    "note": "no has mencionado en nice_to_have Random Forest"
+  },
+  "034": {
+    "approved": true,
+    "note": ""
+  },
+  "035": {
+    "approved": false,
+    "note": "No has mencionado Vertex en nice_to_have"
+  },
+  "036": {
+    "approved": false,
+    "note": "No esta AngularJS en nice_to_have"
+  },
+  "037": {
+    "approved": true,
+    "note": ""
+  },
+  "038": {
+    "approved": true,
+    "note": ""
+  },
+  "039": {
+    "approved": true,
+    "note": ""
+  },
+  "040": {
+    "approved": false,
+    "note": "Falta Bedrock, Lambda, ECS y Machine Learning (se menciona como ML)"
+  },
+  "041": {
+    "approved": true,
+    "note": ""
+  },
+  "042": {
+    "approved": true,
+    "note": ""
+  },
+  "043": {
+    "approved": false,
+    "note": "dimensional modeling, star, snowflake schemas, and relationship modeling, todo esto son not_a_technology"
+  },
+  "044": {
+    "approved": true,
+    "note": ""
+  },
+  "045": {
+    "approved": true,
+    "note": ""
+  },
+  "046": {
+    "approved": true,
+    "note": ""
+  },
+  "047": {
+    "approved": true,
+    "note": ""
+  },
+  "048": {
+    "approved": true,
+    "note": ""
+  },
+  "049": {
+    "approved": true,
+    "note": ""
+  },
+  "050": {
+    "approved": true,
+    "note": ""
+  },
+  "051": {
+    "approved": true,
+    "note": ""
+  },
+  "052": {
+    "approved": true,
+    "note": ""
+  },
+  "053": {
+    "approved": true,
+    "note": ""
+  },
+  "054": {
+    "approved": false,
+    "note": "Esta no ess una oferta IT, aunque sea para un puesto BI cuadra mas para otro tipo de empleado"
+  },
+  "055": {
+    "approved": true,
+    "note": ""
+  },
+  "056": {
+    "approved": true,
+    "note": ""
+  },
+  "057": {
+    "approved": true,
+    "note": ""
+  },
+  "058": {
+    "approved": true,
+    "note": ""
+  },
+  "059": {
+    "approved": true,
+    "note": ""
+  },
+  "060": {
+    "approved": true,
+    "note": ""
+  },
+  "061": {
+    "approved": false,
+    "note": "Añade en nice_to_have EKS, Cognito"
+  },
+  "062": {
+    "approved": true,
+    "note": ""
+  },
+  "063": {
+    "approved": true,
+    "note": ""
+  },
+  "064": {
+    "approved": true,
+    "note": ""
+  },
+  "065": {
+    "approved": false,
+    "note": "En esta frase \"Experience building and maintaining CI/CD pipelines using tools such as GitHub Actions, AWS CodePipeline, Jenkins or ArgoCD\" esta indicando una lista de tecnologias, que no obliga a sbaer sobre todas. Deberian estar en nice_to_have"
+  },
+  "066": {
+    "approved": true,
+    "note": ""
+  },
+  "067": {
+    "approved": false,
+    "note": "Añade Presto a required"
+  },
+  "068": {
+    "approved": true,
+    "note": ""
+  },
+  "069": {
+    "approved": true,
+    "note": ""
+  },
+  "070": {
+    "approved": false,
+    "note": "Para este tipo de ofertas que vienen directamente en ingles vamos a dar por sentado que el ingles es requerido como idioma pero sin nivel si no es mencionado"
+  },
+  "071": {
+    "approved": true,
+    "note": ""
+  },
+  "072": {
+    "approved": true,
+    "note": ""
+  },
+  "073": {
+    "approved": true,
+    "note": ""
+  },
+  "074": {
+    "approved": true,
+    "note": ""
+  },
+  "075": {
+    "approved": true,
+    "note": ""
+  },
+  "076": {
+    "approved": true,
+    "note": ""
+  },
+  "077": {
+    "approved": true,
+    "note": ""
+  },
+  "078": {
+    "approved": true,
+    "note": ""
+  },
+  "079": {
+    "approved": true,
+    "note": ""
+  },
+  "080": {
+    "approved": true,
+    "note": ""
+  },
+  "081": {
+    "approved": true,
+    "note": ""
+  },
+  "082": {
+    "approved": false,
+    "note": "Falta en required Microsoft AJAX Control Toolkit"
+  },
+  "083": {
+    "approved": true,
+    "note": ""
+  },
+  "084": {
+    "approved": true,
+    "note": ""
+  },
+  "085": {
+    "approved": false,
+    "note": "Falta GO"
+  },
+  "086": {
+    "approved": true,
+    "note": ""
+  },
+  "087": {
+    "approved": true,
+    "note": ""
+  },
+  "088": {
+    "approved": false,
+    "note": "Falta Kanban"
+  },
+  "089": {
+    "approved": true,
+    "note": ""
+  },
+  "090": {
+    "approved": true,
+    "note": ""
+  },
+  "091": {
+    "approved": true,
+    "note": ""
+  },
+  "092": {
+    "approved": true,
+    "note": ""
+  },
+  "093": {
+    "approved": true,
+    "note": ""
+  },
+  "094": {
+    "approved": true,
+    "note": ""
+  },
+  "095": {
+    "approved": true,
+    "note": ""
+  },
+  "096": {
+    "approved": true,
+    "note": ""
+  },
+  "097": {
+    "approved": true,
+    "note": ""
+  },
+  "098": {
+    "approved": true,
+    "note": ""
+  },
+  "099": {
+    "approved": true,
+    "note": ""
+  }
+}
