@@ -1,0 +1,24 @@
+{
+  "is_it_job": true,
+  "seniority": "senior",
+  "years_experience_min": 10,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": ".NET", "requirement": "required", "alternative_group": null},
+    {"name": "C#", "requirement": "required", "alternative_group": null},
+    {"name": "Oracle", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "ASP.NET", "requirement": "required", "alternative_group": null},
+    {"name": "ASP.NET MVC", "requirement": "required", "alternative_group": null},
+    {"name": "EDI", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

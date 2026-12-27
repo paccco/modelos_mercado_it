@@ -1,0 +1,45 @@
+{
+  "is_it_job": true,
+  "seniority": "senior",
+  "years_experience_min": 6,
+  "years_experience_max": 10,
+  "technologies": [
+    {"name": "AWS", "requirement": "nice_to_have", "alternative_group": 5},
+    {"name": "Azure", "requirement": "nice_to_have", "alternative_group": 5},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "GCP", "requirement": "required", "alternative_group": null},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub Actions", "requirement": "required", "alternative_group": 3},
+    {"name": "GitLab", "requirement": "required", "alternative_group": 3},
+    {"name": "Go", "requirement": "required", "alternative_group": 1},
+    {"name": "Java", "requirement": "required", "alternative_group": 1},
+    {"name": "Kotlin", "requirement": "required", "alternative_group": 1},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "Linux", "requirement": "required", "alternative_group": null},
+    {"name": "OAuth", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "not_a_technology", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Terraform", "requirement": "nice_to_have", "alternative_group": 4},
+    {"name": "TypeScript", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "TDD", "requirement": "required", "alternative_group": null},
+    {"name": "OpenID Connect", "requirement": "required", "alternative_group": null},
+    {"name": "GKE", "requirement": "required", "alternative_group": 2},
+    {"name": "Cloud Run", "requirement": "required", "alternative_group": 2},
+    {"name": "Cloud SQL", "requirement": "required", "alternative_group": 2},
+    {"name": "Pub/Sub", "requirement": "required", "alternative_group": 2},
+    {"name": "Secret Manager", "requirement": "required", "alternative_group": 2},
+    {"name": "Pulumi", "requirement": "nice_to_have", "alternative_group": 4},
+    {"name": "OpenTofu", "requirement": "nice_to_have", "alternative_group": 4}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": 143824, "max_amount": 179780, "currency": "USD", "interval": "yearly"}
+}

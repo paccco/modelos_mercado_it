@@ -1,0 +1,33 @@
+{
+  "is_it_job": true,
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Datadog", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Docker", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "GitHub", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "GitHub Actions", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Java", "requirement": "required", "alternative_group": 1},
+    {"name": "Jenkins", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Kafka", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Kotlin", "requirement": "required", "alternative_group": 1},
+    {"name": "Kubernetes", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "MySQL", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "Redis", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "DynamoDB", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Splunk", "requirement": "nice_to_have", "alternative_group": 3}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": 55500, "max_amount": 78000, "currency": "EUR", "interval": "yearly"}
+}

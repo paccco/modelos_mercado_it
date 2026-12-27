@@ -1,0 +1,16 @@
+{
+  "is_it_job": true,
+  "seniority": "lead",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "LLM / GenAI", "requirement": "mentioned", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 46000, "max_amount": 46000, "currency": "EUR", "interval": "yearly"}
+}

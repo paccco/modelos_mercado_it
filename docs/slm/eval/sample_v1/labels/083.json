@@ -1,0 +1,27 @@
+{
+  "is_it_job": true,
+  "seniority": "senior",
+  "years_experience_min": 4,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "required", "alternative_group": null},
+    {"name": "Airflow", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "JavaScript", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Kotlin", "requirement": "required", "alternative_group": null},
+    {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
+    {"name": "MySQL", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": null},
+    {"name": "React", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Spark", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Vue", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": 173000, "max_amount": 255000, "currency": "USD", "interval": "yearly"}
+}

@@ -1,0 +1,28 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Excel", "requirement": "required", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Power BI", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "R", "requirement": "required", "alternative_group": 1},
+    {"name": "Redshift", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": 2},
+    {"name": "Scrum / Agile", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Tableau", "requirement": "required", "alternative_group": 2}
+  ],
+  "new_technologies": [
+    {"name": "QuickSight", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "S3", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

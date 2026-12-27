@@ -1,0 +1,46 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": 3,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "AWS", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Azure", "requirement": "mentioned", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "DevOps", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "GCP", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Git", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Java", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "LLM / GenAI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Node.js", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "SAP", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "mentioned", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "ABAP", "requirement": "required", "alternative_group": null},
+    {"name": "ABAP Cloud", "requirement": "required", "alternative_group": null},
+    {"name": "RAP", "requirement": "required", "alternative_group": null},
+    {"name": "CDS", "requirement": "required", "alternative_group": 1},
+    {"name": "OData", "requirement": "required", "alternative_group": 1},
+    {"name": "Fiori", "requirement": "required", "alternative_group": null},
+    {"name": "S/4HANA", "requirement": "required", "alternative_group": null},
+    {"name": "SAP BTP", "requirement": "required", "alternative_group": null},
+    {"name": "Joule Studio", "requirement": "required", "alternative_group": null},
+    {"name": "AMDP", "requirement": "required", "alternative_group": 1},
+    {"name": "NetWeaver", "requirement": "required", "alternative_group": null},
+    {"name": "SAP Build", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "CAP", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "gCTS", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "ABAP Unit", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "ADT", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Joule", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "RAG", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": 54400, "max_amount": 205800, "currency": "USD", "interval": "yearly"}
+}

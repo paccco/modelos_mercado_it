@@ -90,7 +90,7 @@ seeds:
       de tecnologías: regex; la fase 2 con un modelo de lenguaje queda fuera de dbt). Los patrones
       son RE2 (la sintaxis de DuckDB): los que no distinguen mayúsculas empiezan por (?i); los
       ambiguos se escriben con contexto y distinguen mayúsculas ("Go developer", "Swift", "React").
-      Se aplican sobre la description sin barras invertidas (el markdown escapa "c\+\+").
+      Se aplican sobre la description sin barras invertidas ni negritas (el markdown escapa "c\+\+").
     config:
       column_types:
         technology: varchar

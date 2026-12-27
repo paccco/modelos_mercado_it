@@ -1,0 +1,32 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Angular", "requirement": "required", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Java", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "OpenAPI", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "TypeScript", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "HTML", "requirement": "required", "alternative_group": null},
+    {"name": "CSS", "requirement": "required", "alternative_group": null},
+    {"name": "SASS", "requirement": "required", "alternative_group": null},
+    {"name": "ngx-bootstrap", "requirement": "required", "alternative_group": 1},
+    {"name": "Chart.js", "requirement": "required", "alternative_group": 1},
+    {"name": "amCharts", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Jakarta EE", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Splunk", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": 3,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

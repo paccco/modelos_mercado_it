@@ -1,6 +1,7 @@
 -- Silver / intermediate: una fila por oferta (job_url) y tecnología detectada en su description.
 -- Fase 1 del mart de tecnologías: regex del seed technologies sobre la description más reciente
--- de cada oferta (int_offers__deduplicated), sin las barras invertidas del markdown ("c\+\+").
+-- de cada oferta (int_offers__deduplicated), sin las barras invertidas ("c\+\+") ni las
+-- negritas ("**R**") del markdown, igual que description_clean en int_offer_slm_inputs__prepared.
 --
 -- El SQL se genera desde el seed al compilar: un regexp_matches con patrón constante por
 -- tecnología, para que DuckDB compile cada regex una sola vez (con el patrón leído de una
@@ -24,7 +25,7 @@ with offers as (
 
     select
         job_url,
-        replace(description, '\', '') as description
+        replace(replace(description, '\', ''), '**', '') as description
     from {{ ref('int_offers__deduplicated') }}
     where description is not null
 

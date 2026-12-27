@@ -1,0 +1,23 @@
+{
+  "is_it_job": false,
+  "seniority": "junior",
+  "years_experience_min": 0,
+  "years_experience_max": null,
+  "technologies": [],
+  "new_technologies": [
+    {"name": "CAD", "requirement": "required", "alternative_group": null},
+    {"name": "PLC", "requirement": "required", "alternative_group": 1},
+    {"name": "HMI", "requirement": "required", "alternative_group": 1},
+    {"name": "SCADA", "requirement": "required", "alternative_group": 1},
+    {"name": "AutoCAD", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "BricsCAD", "requirement": "nice_to_have", "alternative_group": 2},
+    {"name": "Modbus TCP", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

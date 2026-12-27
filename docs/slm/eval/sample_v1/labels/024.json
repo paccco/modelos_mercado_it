@@ -1,0 +1,28 @@
+{
+  "is_it_job": true,
+  "seniority": "senior",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Angular", "requirement": "required", "alternative_group": null},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "JavaScript", "requirement": "required", "alternative_group": null},
+    {"name": "Jira", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": 1},
+    {"name": "TypeScript", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "HTML", "requirement": "required", "alternative_group": null},
+    {"name": "CSS", "requirement": "required", "alternative_group": null},
+    {"name": "Confluence", "requirement": "required", "alternative_group": null},
+    {"name": "Kanban", "requirement": "required", "alternative_group": 1}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": 38000, "currency": "EUR", "interval": "yearly"}
+}

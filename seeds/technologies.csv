@@ -6,8 +6,8 @@ JavaScript,lenguaje,(?i)\bjavascript\b,false
 TypeScript,lenguaje,(?i)\btypescript\b,false
 C#,lenguaje,(?i)(^|[^a-z0-9])c#,false
 C++,lenguaje,(?i)(^|[^a-z0-9])c\+\+,false
-Go,lenguaje,"(?i:\bgolang\b)|\bGo\b\s*(/|\)|developer|engineer|programming|language|backend|microservices)|\b[Gg]o\s+(developer|engineer|programmer|backend|language)\b|\b(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?),? (and |or |y |o )?Go\b|\bGo,? (and |or |y |o )?(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?)",true
-R,lenguaje,"(^|[\s,/(*""'])R([\s,/)*;:""']|$)",true
+Go,lenguaje,"(?i:\bgo-?lang\b)|\bGo\b\s*(/|\)|developer|engineer|programming|language|backend|microservices)|\b[Gg]o\s+(developer|engineer|programmer|backend|language)\b|\b(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?),? (and |or |y |o )?(Go|GO)\b|\b(Go|GO),? (and |or |y |o )?(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?)|\b(in|en|with|con|using|of|de) Go([^A-Za-z0-9_-]|$)|\bGo( and| or|,)? ?(Python|Bash|Rust|Java)\b",true
+R,lenguaje,"[ (\t""]R([ ,;:)*\n\t""]|/(Python|SQL|SAS|RStudio|Shiny|Java|Scala|Julia|Matlab|MATLAB)\b|$)|(^|\n)R([,;:)]|/(Python|SQL|SAS|RStudio|Shiny|Java|Scala|Julia|Matlab|MATLAB)\b| (?i:and|or|y|o|experience|programming|studio|language)\b)|(?i:\b(python|sql|sas|scala|java|julia|matlab|stata|spss|tableau|excel)) ?[,/] ?R([^A-Za-z0-9_&/\'’+-]|/[A-Za-z]|$)|(?i:\b(python|sql|sas|scala|java|julia|matlab|stata|spss|tableau|excel)),? (?i:and|or|y|o|and/or|y/o) R\.",true
 Rust,lenguaje,(?i)\brust\b,false
 PHP,lenguaje,(?i)\bphp\b,false
 Ruby,lenguaje,(?i)\bruby\b,false
@@ -88,3 +88,12 @@ ServiceNow,erp,(?i)\bservicenow\b,false
 Selenium,testing,(?i)\bselenium\b,false
 Cypress,testing,(?i)\bcypress\b,false
 Playwright,testing,(?i)\bplaywright\b,false
+REST,framework,\bREST(ful)?\b|(?i:\brestful\b),false
+Trino,datos,(?i)\btrino\b,false
+OAuth,framework,(?i)\boauth,false
+RabbitMQ,datos,(?i)\brabbit\s?mq\b,false
+JUnit,testing,(?i)\bjunit\b,false
+Entity Framework,framework,(?i)\bentity framework\b|\bEF Core\b,false
+OpenAPI,framework,(?i)\bopenapi\b|\bswagger\b,false
+MLOps,ia,(?i)\bmlops\b,false
+GitHub Copilot,ia,(?i)\bgithub copilot\b,false

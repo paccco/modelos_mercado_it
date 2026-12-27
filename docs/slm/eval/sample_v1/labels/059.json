@@ -1,0 +1,36 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "DevOps", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Terraform", "requirement": "nice_to_have", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "Microsoft Sentinel", "requirement": "required", "alternative_group": null},
+    {"name": "Microsoft Defender XDR", "requirement": "required", "alternative_group": null},
+    {"name": "KQL", "requirement": "required", "alternative_group": null},
+    {"name": "Azure Monitor Agent", "requirement": "required", "alternative_group": null},
+    {"name": "Log Analytics", "requirement": "required", "alternative_group": null},
+    {"name": "Microsoft 365", "requirement": "required", "alternative_group": null},
+    {"name": "syslog", "requirement": "required", "alternative_group": null},
+    {"name": "CEF", "requirement": "required", "alternative_group": null},
+    {"name": "Bicep", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "ARM templates", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "PowerShell", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Azure CLI", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Logic Apps", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Azure Lighthouse", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "MITRE ATT&CK", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "ASIM", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

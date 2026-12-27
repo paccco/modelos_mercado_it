@@ -1,0 +1,27 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Angular", "requirement": "required", "alternative_group": null},
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "JavaScript", "requirement": "required", "alternative_group": null},
+    {"name": "MongoDB", "requirement": "required", "alternative_group": null},
+    {"name": "Oracle", "requirement": "required", "alternative_group": null},
+    {"name": "React", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "mentioned", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null},
+    {"name": "TypeScript", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "RxJS", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "B2", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

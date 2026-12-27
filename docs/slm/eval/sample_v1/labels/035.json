@@ -1,0 +1,36 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Azure", "requirement": "required", "alternative_group": null},
+    {"name": "GCP", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "JavaScript", "requirement": "required", "alternative_group": 1},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "TypeScript", "requirement": "required", "alternative_group": 1},
+    {"name": "MLOps", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "Azure OpenAI", "requirement": "required", "alternative_group": null},
+    {"name": "Power Automate", "requirement": "required", "alternative_group": 2},
+    {"name": "Power Apps", "requirement": "required", "alternative_group": 2},
+    {"name": "AI Builder", "requirement": "required", "alternative_group": 2},
+    {"name": "Copilot Studio", "requirement": "required", "alternative_group": 2},
+    {"name": "Azure AI Services", "requirement": "required", "alternative_group": null},
+    {"name": "Microsoft Foundry", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Gemini", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "NotebookLM Enterprise", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Vertex AI", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "RAG", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "ISO 27001", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

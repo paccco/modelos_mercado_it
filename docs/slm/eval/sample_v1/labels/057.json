@@ -1,0 +1,28 @@
+{
+  "is_it_job": true,
+  "seniority": "senior",
+  "years_experience_min": null,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": ".NET", "requirement": "required", "alternative_group": null},
+    {"name": "C#", "requirement": "required", "alternative_group": null},
+    {"name": "Entity Framework", "requirement": "required", "alternative_group": null},
+    {"name": "Git", "requirement": "required", "alternative_group": null},
+    {"name": "GitHub", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": null},
+    {"name": "SQL Server", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "WPF", "requirement": "required", "alternative_group": null},
+    {"name": "CSM", "requirement": "required", "alternative_group": 1},
+    {"name": "PSM", "requirement": "required", "alternative_group": 1}
+  ],
+  "languages": [
+    {"language": "en", "level": "C2", "requirement": "required"}
+  ],
+  "work_modes": ["onsite"],
+  "onsite_days_per_week": 5,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

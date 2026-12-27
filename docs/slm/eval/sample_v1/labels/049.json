@@ -1,0 +1,34 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": 2,
+  "years_experience_max": 5,
+  "technologies": [
+    {"name": "Python", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "nice_to_have", "alternative_group": 3}
+  ],
+  "new_technologies": [
+    {"name": "SAML", "requirement": "required", "alternative_group": null},
+    {"name": "OpenID Connect", "requirement": "required", "alternative_group": null},
+    {"name": "Entra ID", "requirement": "required", "alternative_group": 1},
+    {"name": "Okta", "requirement": "required", "alternative_group": 1},
+    {"name": "SCIM", "requirement": "required", "alternative_group": 2},
+    {"name": "SFTP", "requirement": "required", "alternative_group": 2},
+    {"name": "SailPoint", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Postman", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "DNS", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SMTP", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "SPF", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "DKIM", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "DMARC", "requirement": "nice_to_have", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"},
+    {"language": "de", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["hybrid"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

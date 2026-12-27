@@ -1,0 +1,24 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": 3,
+  "years_experience_max": 5,
+  "technologies": [
+    {"name": "FastAPI", "requirement": "required", "alternative_group": 1},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "Python", "requirement": "required", "alternative_group": 1},
+    {"name": "React", "requirement": "required", "alternative_group": 1},
+    {"name": "SQL", "requirement": "required", "alternative_group": 1}
+  ],
+  "new_technologies": [
+    {"name": "Power Automate", "requirement": "required", "alternative_group": 1},
+    {"name": "Power Query", "requirement": "required", "alternative_group": 1}
+  ],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
+  "work_modes": [],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}

@@ -1,0 +1,28 @@
+{
+  "is_it_job": true,
+  "seniority": "unknown",
+  "years_experience_min": 5,
+  "years_experience_max": null,
+  "technologies": [
+    {"name": "Java", "requirement": "required", "alternative_group": null},
+    {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null},
+    {"name": "PostgreSQL", "requirement": "required", "alternative_group": 1},
+    {"name": "REST", "requirement": "required", "alternative_group": null},
+    {"name": "SQL", "requirement": "required", "alternative_group": 1},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Spring", "requirement": "required", "alternative_group": null}
+  ],
+  "new_technologies": [
+    {"name": "OpenAI Codex", "requirement": "required", "alternative_group": 2},
+    {"name": "Claude Code", "requirement": "required", "alternative_group": 2},
+    {"name": "Gemini CLI", "requirement": "required", "alternative_group": 2},
+    {"name": "CI/CD", "requirement": "required", "alternative_group": null}
+  ],
+  "languages": [
+    {"language": "en", "level": "C1", "requirement": "required"}
+  ],
+  "work_modes": ["remote"],
+  "onsite_days_per_week": null,
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+}
