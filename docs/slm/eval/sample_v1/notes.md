@@ -93,6 +93,8 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
   ofertas más y una menos, sin cambios en la muestra.
 - **Go:** solo con espacios entraba ruido ("Pokémon GO", "GO Voyages"), así que se ha ampliado el patrón que había:
   acepta "GO" junto a otros lenguajes ("Python, GO") y "in/with/en Go". Son 242 ofertas más y no se pierde ninguna.
+  Después se aceptó "Go-lang" y se excluyó "with/of/de Go-..." ("Go-to-Market", "Go-Live"): 9 ofertas más y 5 falsos
+  positivos menos.
 - Con eso, la lista de la regex y el `input_hash` de 40 ofertas de la muestra han cambiado (`build_sample.py
   --refresh`). Las tecnologías nuevas han pasado de `new_technologies` a `technologies` con el mismo `requirement`.
   En el ejemplo 1 del prompt, REST ha pasado igualmente a la lista de la regex.
