@@ -12,7 +12,8 @@ tocado después.
 - `offers/NNN.md`: la oferta tal como la recibe el modelo (título, lista de la regex y `description_clean`).
 - `labels/NNN.json`: la respuesta correcta. Si hay que corregirla, se edita el JSON directamente.
 - `index.csv`: `job_url`, `input_hash`, site, idioma y estrato (`ambiguous`: la regex detecta Go, Oracle, R, Spring o
-  Swift; `empty`: la regex no detecta nada; `base`: el resto).
+  Swift; `empty`: la regex no detecta nada; `general`: el resto). El estrato es el del
+  sorteo: con el seed ampliado, 085 sería `ambiguous` y 094 `empty`.
 - Todas las etiquetas cumplen `extraction_schema_v2.json` y las reglas de validación de `contract.md`. Si las cambias,
   mantén eso: en `technologies` exactamente una entrada por cada tecnología de la lista de la regex.
 
@@ -87,8 +88,9 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 ## Cambios en el seed `technologies` hechos con esta muestra
 - **Nuevas:** REST, Trino, OAuth, RabbitMQ, JUnit, Entity Framework, OpenAPI (incluye Swagger), MLOps y GitHub Copilot.
 - **R:** ahora tiene que ir entre espacios o paréntesis ("Python o R", "(R)"), y se aceptan "Python/R", "SQL/R" y
-  "R/RStudio". Deja de detectar "A/R", "SAP R/3" o "ARM Cortex-A/R": sobre `db_dev` son 85 ofertas menos, casi todas
-  falsos positivos.
+  "R/RStudio". Deja de detectar "A/R", "SAP R/3" o "ARM Cortex-A/R": sobre `db_dev` son 85 ofertas menos. Unas
+  40 parecen R de verdad (estimación): "**R**", "SQL,R", "R/Java" o R a principio de línea. Pendiente de decidir si se
+  amplía el patrón.
 - **Go:** solo con espacios entraba ruido ("Pokémon GO", "GO Voyages"), así que se ha ampliado el patrón que había:
   acepta "GO" junto a otros lenguajes ("Python, GO") y "in/with/en Go". Son 242 ofertas más y no se pierde ninguna.
 - Con eso, la lista de la regex y el `input_hash` de 40 ofertas de la muestra han cambiado (`build_sample.py
@@ -177,7 +179,7 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 - 091: BBVA, oferta de gestión: GenAI solo como ámbito de producto -> mentioned. "RESTful APIs" sale únicamente en la lista "Skills" de LinkedIn -> required.
 - 092: "QuickSight o, en su defecto, Power BI, Qlik Sense, QlikView o Tableau" -> un único grupo required. "PySpark" -> Spark nice_to_have.
 - 093: cada tecnología pide sus años (ASP.NET 10, C# 5...) -> years_experience_min = 10, el mayor.
-- 094: no es una oferta IT (venta de climatización). "R" sale de "HVAC/R" -> not_a_technology.
+- 094: no es una oferta IT (venta de climatización). La regex ya no detecta la "R" de "HVAC/R".
 - 095: no es una oferta IT (mantenimiento de edificios). "High School Degree" -> education none.
 - 096: la regex no detectó "Spring" en "Struts, Spring, Linux" -> va en new_technologies aunque está en el seed; conviene revisar por qué no saltó. Es una oferta de 2019 que se ha vuelto a publicar.
 - 097: el texto dice "hybrid, at least three office days" y también lleva "#LI-Remote" -> hybrid, 3 (el hashtag es de LinkedIn). "Associate's or bachelor's" -> vocational, el nivel más bajo que admiten.

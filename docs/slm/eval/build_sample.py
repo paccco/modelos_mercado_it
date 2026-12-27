@@ -113,6 +113,8 @@ def main() -> None:
     if "--refresh" in sys.argv:
         refresh()
         return
+    if any((OUT / "labels").glob("*.json")):
+        raise SystemExit(f"{OUT} ya tiene etiquetas: otro sorteo las descuadraría. Usa --refresh.")
     con = duckdb.connect("md:db_dev")
     rows = con.execute(QUERY, {"ambiguous": AMBIGUOUS, "max_chars": MAX_CHARS, "seed": str(SEED)}).fetchall()
     cols = [d[0] for d in con.description]

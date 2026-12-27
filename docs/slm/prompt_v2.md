@@ -25,7 +25,8 @@ Parámetros:
 - `temperature = 0`: queremos la respuesta más probable, no variedad.
 - Salida forzada con el JSON Schema (vLLM `guided_json` o gramática de llama.cpp), con el enum de
   `technologies[].name` sustituido por `regex_technologies` (ver `contract.md`).
-- `max_tokens = 1024`. Una respuesta normal ronda los 300–400 tokens.
+- `max_tokens = 2048`. Una respuesta normal ronda los 300–400 tokens, pero las ofertas con muchas tecnologías se
+  acercan a 1.000 (estimación), y una respuesta cortada no es válida.
 - El `system` y los ejemplos son iguales en todas las llamadas (unos 4.500–5.500 tokens según el tokenizador del modelo: mídelo con el real; más que una oferta media). Activa el *prefix caching*
   del servidor para no volver a procesarlos en cada oferta.
 - Recorte: si `description_clean` no cabe en el contexto, córtala por el final y marca `input_truncated`. Con
