@@ -221,7 +221,7 @@ models:
   - name: int_offer_technologies__detected
     description: >
       Una fila por job_url y tecnología del seed technologies detectada en su description (la más
-      reciente, sin barras invertidas). Las ofertas sin description no aparecen, y las que no
+      reciente, sin barras invertidas ni negritas). Las ofertas sin description no aparecen, y las que no
       mencionan ninguna tecnología del diccionario tampoco (en torno al 13 % de las que tienen
       description en diciembre de 2026). El SQL se genera desde el seed con run_query al compilar:
       el seed tiene que estar cargado en el destino antes de compilar (dbt build ya lo carga antes).

@@ -88,9 +88,9 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 ## Cambios en el seed `technologies` hechos con esta muestra
 - **Nuevas:** REST, Trino, OAuth, RabbitMQ, JUnit, Entity Framework, OpenAPI (incluye Swagger), MLOps y GitHub Copilot.
 - **R:** ahora tiene que ir entre espacios o paréntesis ("Python o R", "(R)"), y se aceptan "Python/R", "SQL/R" y
-  "R/RStudio". Deja de detectar "A/R", "SAP R/3" o "ARM Cortex-A/R": sobre `db_dev` son 85 ofertas menos. Unas
-  40 parecen R de verdad (estimación): "**R**", "SQL,R", "R/Java" o R a principio de línea. Pendiente de decidir si se
-  amplía el patrón.
+  "R/RStudio". Deja de detectar "A/R", "SAP R/3" o "ARM Cortex-A/R": sobre `db_dev` son 85 ofertas menos.
+  Después se amplió porque perdía menciones reales ("**R**", "SQL,R", "R/Java", "Python o R." a final de frase): 123
+  ofertas más y una menos, sin cambios en la muestra.
 - **Go:** solo con espacios entraba ruido ("Pokémon GO", "GO Voyages"), así que se ha ampliado el patrón que había:
   acepta "GO" junto a otros lenguajes ("Python, GO") y "in/with/en Go". Son 242 ofertas más y no se pierde ninguna.
 - Con eso, la lista de la regex y el `input_hash` de 40 ofertas de la muestra han cambiado (`build_sample.py

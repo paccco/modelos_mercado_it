@@ -6,8 +6,8 @@ JavaScript,lenguaje,(?i)\bjavascript\b,false
 TypeScript,lenguaje,(?i)\btypescript\b,false
 C#,lenguaje,(?i)(^|[^a-z0-9])c#,false
 C++,lenguaje,(?i)(^|[^a-z0-9])c\+\+,false
-Go,lenguaje,"(?i:\bgolang\b)|\bGo\b\s*(/|\)|developer|engineer|programming|language|backend|microservices)|\b[Gg]o\s+(developer|engineer|programmer|backend|language)\b|\b(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?),? (and |or |y |o )?(Go|GO)\b|\b(Go|GO),? (and |or |y |o )?(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?)|\b(in|en|with|con|using|of|de) Go\b|\bGo( and| or|,)? ?(Python|Bash|Rust|Java)\b",true
-R,lenguaje,"[ (]R([ ,;:)*\n]|/(Python|SQL|RStudio)\b|$)|\b(Python|SQL)/R\b",true
+Go,lenguaje,"(?i:\bgo-?lang\b)|\bGo\b\s*(/|\)|developer|engineer|programming|language|backend|microservices)|\b[Gg]o\s+(developer|engineer|programmer|backend|language)\b|\b(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?),? (and |or |y |o )?(Go|GO)\b|\b(Go|GO),? (and |or |y |o )?(Python|Java|Rust|C\+\+|Ruby|Kotlin|Scala|TypeScript|PHP|C#|Node(\.js)?)|\b(in|en|with|con|using|of|de) Go([^A-Za-z0-9_-]|$)|\bGo( and| or|,)? ?(Python|Bash|Rust|Java)\b",true
+R,lenguaje,"[ (\t""]R([ ,;:)*\n\t""]|/(Python|SQL|SAS|RStudio|Shiny|Java|Scala|Julia|Matlab|MATLAB)\b|$)|(^|\n)R([,;:)]|/(Python|SQL|SAS|RStudio|Shiny|Java|Scala|Julia|Matlab|MATLAB)\b| (?i:and|or|y|o|experience|programming|studio|language)\b)|(?i:\b(python|sql|sas|scala|java|julia|matlab|stata|spss|tableau|excel)) ?[,/] ?R([^A-Za-z0-9_&/\'’+-]|/[A-Za-z]|$)|(?i:\b(python|sql|sas|scala|java|julia|matlab|stata|spss|tableau|excel)),? (?i:and|or|y|o|and/or|y/o) R\.",true
 Rust,lenguaje,(?i)\brust\b,false
 PHP,lenguaje,(?i)\bphp\b,false
 Ruby,lenguaje,(?i)\bruby\b,false
