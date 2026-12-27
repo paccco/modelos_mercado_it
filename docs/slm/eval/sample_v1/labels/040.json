@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "unknown",
   "years_experience_min": 7,
   "years_experience_max": null,
@@ -30,12 +31,21 @@
     {"name": "OpenAI", "requirement": "required", "alternative_group": 2},
     {"name": "Anthropic", "requirement": "required", "alternative_group": 2},
     {"name": "AWS Bedrock", "requirement": "required", "alternative_group": 2},
-    {"name": "Kafka", "requirement": "nice_to_have", "alternative_group": null}
+    {"name": "Kafka", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "RAG", "requirement": "required", "alternative_group": null},
+    {"name": "LLMOps", "requirement": "required", "alternative_group": null},
+    {"name": "AgentCore", "requirement": "required", "alternative_group": null},
+    {"name": "AWS Lambda", "requirement": "required", "alternative_group": null},
+    {"name": "Amazon ECS", "requirement": "required", "alternative_group": null},
+    {"name": "S3", "requirement": "required", "alternative_group": null},
+    {"name": "SQS", "requirement": "required", "alternative_group": null},
+    {"name": "ECR", "requirement": "required", "alternative_group": null}
   ],
   "languages": [
     {"language": "en", "level": "B2", "requirement": "required"}
   ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }

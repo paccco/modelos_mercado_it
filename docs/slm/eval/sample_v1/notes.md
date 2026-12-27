@@ -8,12 +8,12 @@ decisiones de abajo ya incorporadas; falta la revisión a mano. Cuando una etiqu
 - `labels/NNN.json`: la respuesta propuesta. Corrige el JSON directamente.
 - `index.csv`: `job_url`, `input_hash`, site, idioma y estrato (`ambiguous`: la regex detecta Go, Oracle, R, Spring o
   Swift; `empty`: la regex no detecta nada; `base`: el resto).
-- Todas las etiquetas cumplen `extraction_schema_v1.json` y las reglas de validación de `contract.md`. Si las cambias,
+- Todas las etiquetas cumplen `extraction_schema_v2.json` y las reglas de validación de `contract.md`. Si las cambias,
   mantén eso: en `technologies` exactamente una entrada por cada tecnología de la lista de la regex.
 
-Recuento del borrador: 719 tecnologías de la regex (512 `required`, 167 `nice_to_have`, 31 `mentioned`,
-9 `not_a_technology`) y 450 en `new_technologies`, contando cada una por oferta. Seniority: 55 `unknown`, 29 `senior`,
-9 `junior`, 3 `lead`, 3 `intern` y 1 `mid`.
+Recuento del borrador: 719 tecnologías de la regex (511 `required`, 167 `nice_to_have`, 32 `mentioned`,
+9 `not_a_technology`) y 483 en `new_technologies`, contando cada una por oferta. Seniority: 53 `unknown`, 29 `senior`,
+11 `junior`, 3 `lead`, 3 `intern` y 1 `mid`.
 
 ## Decisiones de Pacc (2026-12-27)
 Aplicadas a las etiquetas y a `prompt_v2.md`.
@@ -24,8 +24,8 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
    tecnología (Azure SQL → Azure, GitHub Actions → GitHub, AWS CodePipeline → AWS, SQL Server → SQL) y es
    `not_a_technology` si solo comparte la palabra (Azure DevOps, snowflake schema, Cloud SQL). Cambia 065: AWS pasa a
    `required`.
-3. **Seniority sin nivel explícito: `unknown`.** No se infiere por los años, las tareas ni el tipo de puesto. Pasan a
-   `unknown` 33 ofertas; 30 se habían inferido por los años y 3 por otras pistas (063 por el tono de las tareas, 066
+3. **Seniority sin nivel explícito: `unknown`.** No se infiere por los años, las tareas ni el tipo de puesto. Si la oferta admite
+   varios niveles, el más bajo (008 y 098: junior). Pasan a `unknown` 32 ofertas; 29 se habían inferido por los años y 3 por otras pistas (063 por el tono de las tareas, 066
    por ser VIE, 088 por ser arquitecto). Cuentan como nivel explícito "Associate" y "Engineer I" (junior),
    "Engineer III" (senior) y "Experienced" en el título (mid). "Jefe de proyecto" y "Project Manager" son un puesto,
    no un nivel: 089 pasa de `lead` a `senior`, que es lo que dice la oferta.
@@ -34,6 +34,33 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 6. **Niveles de inglés.** "strong", "business level" y "professional working proficiency" → C1; "comfortable working
    in English" → `unspecified`. Sin cambios en las etiquetas.
 7. **Ofertas fuera de alcance** (no IT o de EE. UU.). Se quedan en la muestra: el SLM también las va a recibir.
+
+8. **Campo nuevo `is_it_job`.** Dice si el puesto es de IT; cuenta el puesto, no la empresa. 11 ofertas son `false`:
+   011, 012, 013, 047, 048, 050, 068, 073, 077, 094 y 095. Las discutibles:
+   - `false`: 047 (prueba videojuegos, pero la localización), 050 (alianzas comerciales de DevTools), 068 (prácticas
+     de operaciones, perfil de económicas), 073 (automatización industrial: esquemas eléctricos, PLC) y 077 (marketing
+     de bases de datos).
+   - `true`: 016 (SCADA, pero con integración, pruebas de software y SQL), 054 (informes comerciales con Tableau) y
+     098 (analista de negocio en un equipo Scrum).
+
+9. **Correcciones de la revisión (ofertas 001-020), aplicadas a toda la muestra.**
+   - Un sistema que solo es la fuente de los datos es `mentioned` (006: Excel).
+   - Las normas y marcos que se piden van en `new_technologies` (006: UNE 0077; 035: ISO 27001). Las leyes (GDPR, HIPAA),
+     los formatos de datos (JSON, XML) y los principios de diseño (SOLID) no.
+   - Faltaban tecnologías: DDD (003), SCADA y HMI (016), SFTP, SharePoint y Google Drive (022), LLMOps (030, 040), RAG
+     (033, 035, 037, 040, 060, 065, 076) y servicios cloud (027, 040, 044, 061, 071).
+   - Un nombre que la regex ya recoge con otro no se repite: Swagger es OpenAPI (003, 008) y T-SQL es SQL Server (017; se
+     quita de 082).
+   - Ofertas no IT: basta con que `is_it_job` esté bien. El resto se mira por encima y no se distingue grado de posgrado
+     (013). Al medir el SLM, sus demás campos no cuentan.
+
+10. **Campo nuevo `salary`** (mínimo, máximo, moneda y periodo). 24 ofertas traen cifra; el resto, los cuatro campos null.
+    En gold solo se usa si el campo del portal viene vacío. Las menos claras:
+    - 022: "30.000€ bruto anual + 5.000€ variable" -> 30000 en los dos: el variable no cuenta.
+    - 052: 55500-78000; los 89.000 a los que se puede llegar con el tiempo no cuentan.
+    - 083 y 100: varios rangos según el estado -> el mínimo más bajo y el máximo más alto.
+    - 087: "Tarifa máxima: 30-35 €/hora" -> 30-35 por hora.
+    - 013: pesos colombianos (COP), al mes por el importe.
 
 ## Cambios en el seed `technologies` hechos con esta muestra
 - **Nuevas:** REST, Trino, OAuth, RabbitMQ, JUnit, Entity Framework, OpenAPI (incluye Swagger), MLOps y GitHub Copilot.
@@ -57,7 +84,7 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 - 002: "teletrabajo flexible" + ticket "para trabajadores presenciales" -> hybrid (inferido). Kafka/RabbitMQ como grupo.
 - 004: "Node.js (Express) y/o Java (Spring Boot)": grupo 1 con Node.js, Express, Java y Spring (elección de stack, no de una tecnología suelta).
 - 005: Azure detectado por "Azure OpenAI" dentro de la lista de plataformas LLM (grupo 1).
-- 008: "Full Stack (junior/mid/senior)" con "a partir de 1 año" -> unknown (abierta a varios niveles).
+- 008: "Full Stack (junior/mid/senior)" con "a partir de 1 año" -> junior (admite varios niveles: el más bajo).
 - 011: oferta no IT (operador de planta). work_modes [] aunque es una planta: la oferta no dice modalidad.
 - 013: oferta no IT (Colombia). "Especialización en SST" es posgrado: lo dejo en bachelor (el grado es lo que se exige como base).
 - 014: oferta bilingüe euskera/castellano. "Agile" en 015 va a new_technologies porque la regex no detectó "metodologías ágiles": revisar el patrón del seed.
@@ -132,6 +159,6 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 - 095: no es una oferta IT (mantenimiento de edificios). "High School Degree" -> education none.
 - 096: la regex no detectó "Spring" en "Struts, Spring, Linux" -> va en new_technologies aunque está en el seed; conviene revisar por qué no saltó. Es una oferta de 2019 que se ha vuelto a publicar.
 - 097: el texto dice "hybrid, at least three office days" y también lleva "#LI-Remote" -> hybrid, 3 (el hashtag es de LinkedIn). "Associate's or bachelor's" -> vocational, el nivel más bajo que admiten.
-- 098: Business Analyst I y II en la misma oferta, con requisitos distintos -> seniority unknown y años null. La vía más baja de titulación es "High School" -> none.
+- 098: Business Analyst I y II en la misma oferta, con requisitos distintos -> seniority junior (el nivel más bajo) y años null. La vía más baja de titulación es "High School" -> none.
 - 099: sin nivel en el título y 5+ años -> unknown.
 - 100: CDS, AMDP y OData en "CDS views, AMDP, OData, or related" -> grupo required, aunque OData también sale en tareas. AWS, Azure y GCP solo en la presentación de la empresa -> mentioned.

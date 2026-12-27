@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "unknown",
   "years_experience_min": 3,
   "years_experience_max": 5,
@@ -17,5 +18,6 @@
   ],
   "work_modes": ["hybrid"],
   "onsite_days_per_week": 2,
-  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 30, "max_amount": 35, "currency": "EUR", "interval": "hourly"}
 }

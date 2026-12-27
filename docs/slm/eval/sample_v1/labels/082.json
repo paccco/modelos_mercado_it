@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "senior",
   "years_experience_min": 10,
   "years_experience_max": null,
@@ -26,7 +27,6 @@
     {"name": "HTML", "requirement": "required", "alternative_group": null},
     {"name": "CSS", "requirement": "required", "alternative_group": null},
     {"name": "LINQ", "requirement": "required", "alternative_group": null},
-    {"name": "T-SQL", "requirement": "required", "alternative_group": null},
     {"name": "SSIS", "requirement": "required", "alternative_group": null},
     {"name": "SSRS", "requirement": "required", "alternative_group": null},
     {"name": "ADO.NET", "requirement": "required", "alternative_group": null},
@@ -40,5 +40,6 @@
   "languages": [],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "bachelor", "requirement": "nice_to_have", "accepts_equivalent_experience": true}
+  "education": {"min_level": "bachelor", "requirement": "nice_to_have", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }

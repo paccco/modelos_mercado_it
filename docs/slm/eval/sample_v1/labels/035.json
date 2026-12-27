@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "unknown",
   "years_experience_min": null,
   "years_experience_max": null,
@@ -23,10 +24,13 @@
     {"name": "Microsoft Foundry", "requirement": "nice_to_have", "alternative_group": null},
     {"name": "Gemini", "requirement": "nice_to_have", "alternative_group": 3},
     {"name": "NotebookLM Enterprise", "requirement": "nice_to_have", "alternative_group": 3},
-    {"name": "Vertex AI", "requirement": "nice_to_have", "alternative_group": 3}
+    {"name": "Vertex AI", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "RAG", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "ISO 27001", "requirement": "nice_to_have", "alternative_group": null}
   ],
   "languages": [],
   "work_modes": [],
   "onsite_days_per_week": null,
-  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }

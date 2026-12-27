@@ -1,5 +1,6 @@
 {
-  "seniority": "unknown",
+  "is_it_job": true,
+  "seniority": "junior",
   "years_experience_min": null,
   "years_experience_max": null,
   "technologies": [
@@ -9,5 +10,6 @@
   "languages": [],
   "work_modes": ["hybrid", "remote"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "none", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "none", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }

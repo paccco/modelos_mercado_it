@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "senior",
   "years_experience_min": 7,
   "years_experience_max": 12,
@@ -31,10 +32,13 @@
     {"name": "CloudWatch", "requirement": "required", "alternative_group": 3},
     {"name": "Helm", "requirement": "required", "alternative_group": null},
     {"name": "JWT", "requirement": "required", "alternative_group": null},
-    {"name": "AS/400", "requirement": "nice_to_have", "alternative_group": null}
+    {"name": "AS/400", "requirement": "nice_to_have", "alternative_group": null},
+    {"name": "Amazon EKS", "requirement": "required", "alternative_group": null},
+    {"name": "AWS Fargate", "requirement": "required", "alternative_group": null}
   ],
   "languages": [],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "master", "requirement": "nice_to_have", "accepts_equivalent_experience": false}
+  "education": {"min_level": "master", "requirement": "nice_to_have", "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 150000, "max_amount": 175000, "currency": "USD", "interval": "yearly"}
 }

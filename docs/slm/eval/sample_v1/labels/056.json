@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "unknown",
   "years_experience_min": 8,
   "years_experience_max": null,
@@ -42,5 +43,6 @@
   ],
   "work_modes": [],
   "onsite_days_per_week": null,
-  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true}
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }

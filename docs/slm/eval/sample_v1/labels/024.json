@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "senior",
   "years_experience_min": 5,
   "years_experience_max": null,
@@ -22,5 +23,6 @@
   ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": 38000, "currency": "EUR", "interval": "yearly"}
 }

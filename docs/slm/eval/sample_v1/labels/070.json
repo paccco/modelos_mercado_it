@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "senior",
   "years_experience_min": 6,
   "years_experience_max": 10,
@@ -37,5 +38,6 @@
   "languages": [],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true}
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
+  "salary": {"min_amount": 143824, "max_amount": 179780, "currency": "USD", "interval": "yearly"}
 }

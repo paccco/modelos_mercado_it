@@ -63,7 +63,7 @@ Si una entrada falla (`is_valid = false`), el reintento **reemplaza** esa fila: 
 | `input_hash` | VARCHAR | De la entrada |
 | `model_name` | VARCHAR | Modelo y cuantización, p. ej. `qwen2.5-7b-instruct-awq` |
 | `prompt_version` | INTEGER | Se sube con cada cambio del prompt |
-| `schema_version` | INTEGER | Versión de `extraction_schema_v<n>.json` (ahora 1) |
+| `schema_version` | INTEGER | Versión de `extraction_schema_v<n>.json` (ahora 2) |
 | `extraction` | JSON | Respuesta del modelo, válida contra el schema. null si `is_valid` es false |
 | `is_valid` | BOOLEAN | Si la respuesta cumple el schema y las reglas de abajo |
 | `error` | VARCHAR | Motivo del fallo. null si es válida |
@@ -73,7 +73,7 @@ Si una entrada falla (`is_valid = false`), el reintento **reemplaza** esa fila: 
 
 ## Esquema de la respuesta
 
-[`extraction_schema_v1.json`](extraction_schema_v1.json) (JSON Schema 2020-12). El proceso lo pasa al
+[`extraction_schema_v2.json`](extraction_schema_v2.json) (JSON Schema 2020-12). El proceso lo pasa al
 servidor de inferencia para forzar la salida (vLLM `guided_json` o gramática de llama.cpp), sustituyendo antes
 el enum de `technologies[].name` por la `regex_technologies` de cada entrada.
 
@@ -90,10 +90,20 @@ Reglas que el schema no puede expresar y que el proceso valida (si fallan, `is_v
 - `onsite_days_per_week` solo puede no ser null si `work_modes` incluye `hybrid`.
 - `years_experience_min <= years_experience_max` cuando hay los dos.
 - `education.requirement` es null si `min_level` es `none` o `unknown`, y no null en otro caso.
+- `salary.min_amount <= salary.max_amount` cuando hay los dos. `currency` e `interval` son null si no hay ningún importe, y
+  no null si hay alguno.
 - Si `regex_technologies` está vacía, `technologies` es `[]`. Un enum vacío no es válido en JSON Schema:
   en ese caso el proceso no pone enum y fija `technologies` con `maxItems: 0`.
 
 La tabla de salida declara `input_hash`, `model_name` y `prompt_version` como NOT NULL.
+
+### Salario: manda el campo del portal
+
+El modelo extrae `salary` siempre que el texto traiga una cifra. En dbt, si la oferta ya tiene salario en
+`min_amount`/`max_amount` de bronze, se usa ese; el del SLM solo se guarda en gold cuando viene vacío, con
+`salary_source = 'slm'`. La condición va en dbt y no en el proceso porque una extracción se comparte entre ofertas con
+el mismo `input_hash`, y el portal puede traer el salario en una y no en otra, o añadirlo otro día. Así no hay
+que volver a llamar al modelo.
 
 ## Calendario
 
@@ -112,5 +122,5 @@ gold no se rompe: las ofertas nuevas quedan con esos campos a null hasta el sigu
 
 - Si cambia el prompt o el modelo, se sube `prompt_version` o cambia `model_name`. dbt elige la versión con
   variables y se puede reprocesar todo o solo una parte sin borrar lo anterior.
-- Si cambia el schema de forma incompatible, se crea `extraction_schema_v2.json` y se sube `schema_version`.
+- Si cambia el schema de forma incompatible, se crea `extraction_schema_v3.json` y se sube `schema_version`.
 - Si cambia el seed `technologies`, solo cambian los hashes de las ofertas cuya lista cambia, y solo esas se reprocesan.

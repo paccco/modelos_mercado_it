@@ -1,12 +1,13 @@
 # Prompt v2 del proceso SLM
 
-`prompt_version = 2`. Lo que el modelo devuelve lo define [`extraction_schema_v1.json`](extraction_schema_v1.json);
+`prompt_version = 2`. Lo que el modelo devuelve lo define [`extraction_schema_v2.json`](extraction_schema_v2.json);
 la entrada y la salida, [`contract.md`](contract.md). Si cambias este fichero de una forma que altere las respuestas,
 crea `prompt_v3.md` y sube `prompt_version`: no edites una versión que ya se ha usado en producción.
 
 Cambios frente a la [v1](prompt_v1.md), decididos por Pacc con la muestra de evaluación (2026-12-27): tecnologías
 que salen en tareas y en deseables, nombres dentro de otro producto, seniority solo si se dice el nivel, días de
-oficina en rango y más niveles de inglés. Los ejemplos no cambian.
+oficina en rango, más niveles de inglés y los campos nuevos `is_it_job` y `salary` (schema v2), que son lo
+único que cambia en los ejemplos.
 
 El prompt está en inglés (los modelos pequeños siguen mejor las instrucciones en inglés); las ofertas pueden
 estar en español o en inglés.
@@ -37,6 +38,13 @@ You extract structured data from IT job offers (Spanish or English). Answer only
 the given schema. Do not add text outside the JSON. Judge only from the title and the description: never invent
 data that is not there.
 
+## is_it_job
+true if the job itself is an IT job: building, running, testing, securing or supporting software, systems, networks,
+data or AI, analysing data with those tools, or managing or analysing the requirements of such projects. false for
+any other job (sales, marketing, partnerships, administration, purchasing, electrical or mechanical work, building
+maintenance), even in a technology company or if it mentions software. Judge the job, not the company. Fill in the
+other fields in the same way when it is false.
+
 ## technologies
 You receive a list of technologies that a regex detected in the text. Return exactly one entry for each one, using
 the name exactly as given, with its "requirement":
@@ -47,7 +55,7 @@ the name exactly as given, with its "requirement":
   If a technology appears in the tasks and also as nice to have, the requirements decide: "nice_to_have". If the
   requirements ask for it and it is also listed as nice to have, "required".
 - "mentioned": it appears but is not asked of the candidate (the company's product or stack, the client, the
-  project, a methodology the team uses without asking for experience).
+  project, a system that is only the source of the data ("fuentes corporativas: Excel"), a methodology the team uses without asking for experience).
 - "not_a_technology": the detected word is not that technology in this text (a company name, a season, a
   fragment of another word, a trademark symbol, an abbreviation of something else).
 When the word only appears inside the name of another product, it counts, with the "requirement" of that product, if
@@ -70,13 +78,20 @@ Technologies, languages, frameworks, platforms, tools, protocols or methodologie
 NOT in the detected list. Use the usual name ("JavaScript" for "JS"). Same "requirement" values, except
 "not_a_technology", and the same "alternative_group". Do not include soft skills, business domains or generic
 concepts ("APIs", "databases", "cloud", "testing"). At most 20.
+Include the standards and frameworks the offer asks to know (UNE 0077, ISO 27001, DAMA-DMBOK, ITIL), AI techniques with
+a name of their own (RAG, LLMOps) and the cloud services it lists (S3, AKS, AWS Lambda). Do not include laws (GDPR,
+HIPAA), data formats (JSON, XML, CSV) or design principles (SOLID).
+The detected list uses one name for several spellings: "OpenAPI" is also Swagger, "SQL Server" is also T-SQL, "LLM /
+GenAI" is also OpenAI or ChatGPT when used as a generic term. Do not repeat Swagger or T-SQL here if that name is
+already in the list.
 
 ## seniority
 "intern" (prácticas, becario, intern, trainee), "junior" (Jr, entry-level, associate, level I), "mid" (semi-senior,
 SSR, mid-level, intermediate, "Experienced" as a grade in the title, level II), "senior" (Sr, level III), "lead"
 (lead, principal, staff, head, manager of engineers). Only when the offer states the level of the role: use the title first,
 then the text. Never infer it from the years of experience, the tasks or the type of role: "Architect",
-"Project Manager" or "Jefe de proyecto" alone are not a level. "unknown" if no level is stated or if the offer is open to several.
+"Project Manager" or "Jefe de proyecto" alone are not a level. If the offer is open to several
+levels ("junior/mid/senior"), use the lowest. "unknown" if no level is stated.
 
 ## years_experience_min / years_experience_max
 The general years of experience asked. "3-5 años" -> 3 and 5. "+3", "más de 3", "at least 3" -> 3 and null.
@@ -112,6 +127,18 @@ FP"), use the lowest. A field of experience ("5 años en ingeniería de software
 requirement: "required" or "nice_to_have", with the same rules as technologies; null if min_level is "none" or
 "unknown".
 accepts_equivalent_experience: true only if the offer accepts experience instead of the degree.
+
+## salary
+The base salary the offer states for the job, as written in the text: do not convert currencies or periods.
+min_amount / max_amount: "26.000 € - 42.000 €" -> 26000 and 42000; "30-35k" or "30-35.000 €" -> 30000 and 35000;
+"desde 46.000", "starting at" -> 46000 and null; "hasta 38.000", "up to" -> null and 38000; a single amount -> the same
+value in both. In Spanish offers the dot separates thousands. If there are several ranges (by state, by level), the
+lowest minimum and the highest maximum.
+currency: ISO 4217 (EUR, USD, GBP...). "$" is USD unless the job is in another country that uses that symbol
+(Colombia -> COP). interval: "yearly", "monthly", "weekly", "daily" or "hourly"; if it is not stated, use the one that
+fits the amount ("26.000 €" is yearly, "1.800 €" is monthly, "30 €" is hourly).
+Do not count variable pay, bonuses, referral rewards, training budgets, allowances for expenses or the figures of the
+company (revenue, funding). "Salario competitivo", "según valía" or no figure -> null in the four fields.
 
 The text may be broken: words split by line breaks or list markers in the wrong place. Read it as it was meant.
 ```
@@ -177,6 +204,7 @@ Una de las empresas con las que colaboramos en Joppy busca un/a Senior Java Full
 
 ```json
 {
+  "is_it_job": true,
   "seniority": "senior",
   "years_experience_min": 5,
   "years_experience_max": null,
@@ -206,7 +234,8 @@ Una de las empresas con las que colaboramos en Joppy busca un/a Senior Java Full
   ],
   "work_modes": ["hybrid"],
   "onsite_days_per_week": 2,
-  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }
 ```
 
@@ -273,6 +302,7 @@ Work Location: Remote
 
 ```json
 {
+  "is_it_job": true,
   "seniority": "junior",
   "years_experience_min": 0,
   "years_experience_max": 1,
@@ -290,7 +320,8 @@ Work Location: Remote
   ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 77000, "max_amount": 110000, "currency": "USD", "interval": "yearly"}
 }
 ```
 
@@ -369,6 +400,7 @@ icitud!
 
 ```json
 {
+  "is_it_job": true,
   "seniority": "senior",
   "years_experience_min": 3,
   "years_experience_max": 4,
@@ -388,7 +420,8 @@ icitud!
   ],
   "work_modes": ["hybrid"],
   "onsite_days_per_week": 4,
-  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false}
+  "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},
+  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }
 ```
 
@@ -451,6 +484,7 @@ Se ofrece:
 
 ```json
 {
+  "is_it_job": true,
   "seniority": "lead",
   "years_experience_min": 7,
   "years_experience_max": null,
@@ -467,7 +501,8 @@ Se ofrece:
   ],
   "work_modes": ["remote", "hybrid"],
   "onsite_days_per_week": null,
-  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 50000, "max_amount": 70000, "currency": "EUR", "interval": "yearly"}
 }
 ```
 
@@ -482,8 +517,12 @@ Se ofrece:
   `technologies` y `new_technologies`.
 - **Tareas = `required`.** Si el rol consiste en usar la herramienta, se cuenta como pedida aunque no esté en requisitos.
   Si además sale en deseables, manda la sección de requisitos: `nice_to_have` (decisión de Pacc).
+- **`is_it_job` mira el puesto, no la empresa (campo pedido por Pacc).** Las búsquedas del scraper traen ofertas de
+  otros sectores; con este campo dbt las puede separar sin depender de si hay tecnologías detectadas.
+- **`salary` es lo que dice el texto; el dato del portal manda (decisión de Pacc).** El modelo lo extrae siempre, sin saber
+  si el portal trae salario, y dbt solo lo usa cuando el campo del portal viene vacío (ver `contract.md`).
 - **Seniority solo si se dice (decisión de Pacc).** No se infiere por los años, que ya van en `years_experience_*`:
-  quien quiera un nivel estimado lo puede calcular en dbt.
+  quien quiera un nivel estimado lo puede calcular en dbt. Si la oferta admite varios niveles, el más bajo.
 - **Nombres dentro de otro producto (decisión de Pacc).** Cuentan si el producto es de esa plataforma, no si solo
   comparten la palabra.
 - **`new_technologies` puede traer tecnologías que ya están en el seed** pero que la regex no vio ("JS", "CI" en

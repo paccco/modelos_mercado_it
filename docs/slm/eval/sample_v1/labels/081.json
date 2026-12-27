@@ -1,4 +1,5 @@
 {
+  "is_it_job": true,
   "seniority": "senior",
   "years_experience_min": null,
   "years_experience_max": null,
@@ -14,5 +15,6 @@
   "languages": [],
   "work_modes": [],
   "onsite_days_per_week": null,
-  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false}
+  "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
+  "salary": {"min_amount": 330000, "max_amount": 566000, "currency": "USD", "interval": "yearly"}
 }
