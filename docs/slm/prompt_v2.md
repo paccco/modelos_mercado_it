@@ -6,8 +6,8 @@ crea `prompt_v3.md` y sube `prompt_version`: no edites una versión que ya se ha
 
 Cambios frente a la [v1](prompt_v1.md), decididos por Pacc con la muestra de evaluación (2026-12-27): tecnologías
 que salen en tareas y en deseables, nombres dentro de otro producto, seniority solo si se dice el nivel, días de
-oficina en rango, más niveles de inglés y los campos nuevos `is_it_job` y `salary` (schema v2), que son lo
-único que cambia en los ejemplos.
+oficina en rango, más niveles de inglés, inglés implícito en las ofertas escritas en inglés y los campos nuevos
+`is_it_job` y `salary` (schema v2). En los ejemplos solo cambian esos dos campos y el inglés del ejemplo 2.
 
 El prompt está en inglés (los modelos pequeños siguen mejor las instrucciones en inglés); las ofertas pueden
 estar en español o en inglés.
@@ -42,7 +42,9 @@ data that is not there.
 true if the job itself is an IT job: building, running, testing, securing or supporting software, systems, networks,
 data or AI, analysing data with those tools, or managing or analysing the requirements of such projects. false for
 any other job (sales, marketing, partnerships, administration, purchasing, electrical or mechanical work, building
-maintenance), even in a technology company or if it mentions software. Judge the job, not the company. Fill in the
+maintenance), even in a technology company or if it mentions software. A job in a sales or commercial team that reports
+on sales performance, incentives, targets or territories is false, even if it uses Tableau or SQL. Judge the job, not
+the company. Fill in the
 other fields in the same way when it is false.
 
 ## technologies
@@ -66,7 +68,8 @@ Azure in "Azure DevOps", Snowflake in "snowflake schema", SQL in "Cloud SQL".
 "alternative_group": when the offer gives a choice between technologies ("Python o R", "Power BI / Tableau",
 "Tableau, Power BI o similares"), the candidate needs one of them, not all. Give every technology of that choice
 the same number and the same "requirement", which applies to the choice as a whole: "Python o R" in the
-requirements is "required" for both, with the same group. Number the choices in the order they first appear in
+requirements is "required" for both, with the same group. The same for examples of a category the offer asks for:
+"CI/CD tools such as GitHub Actions, Jenkins or ArgoCD" in the requirements is one "required" group. Number the choices in the order they first appear in
 the text: 1 for the first, 2 for the next... A group has at least two named members and can mix technologies and
 new_technologies; "SAP o similares", with only one technology named, is not a group. Every other technology has
 "alternative_group": null, and so does every "not_a_technology".
@@ -75,15 +78,17 @@ same job, one is enough). "Python / AWS / dbt / Airflow" is a list of different 
 
 ## new_technologies
 Technologies, languages, frameworks, platforms, tools, protocols or methodologies that the offer mentions and are
-NOT in the detected list. Use the usual name ("JavaScript" for "JS"). Same "requirement" values, except
+NOT in the detected list. Use the usual name ("JavaScript" for "JS", "Machine Learning" for "ML", "Elastic Stack" for
+"ELK"). Same "requirement" values, except
 "not_a_technology", and the same "alternative_group". Do not include soft skills, business domains or generic
 concepts ("APIs", "databases", "cloud", "testing"). At most 20.
 Include the standards and frameworks the offer asks to know (UNE 0077, ISO 27001, DAMA-DMBOK, ITIL), AI techniques with
 a name of their own (RAG, LLMOps) and the cloud services it lists (S3, AKS, AWS Lambda). Do not include laws (GDPR,
-HIPAA), data formats (JSON, XML, CSV) or design principles (SOLID).
-The detected list uses one name for several spellings: "OpenAPI" is also Swagger, "SQL Server" is also T-SQL, "LLM /
-GenAI" is also OpenAI or ChatGPT when used as a generic term. Do not repeat Swagger or T-SQL here if that name is
-already in the list.
+HIPAA), data formats (JSON, XML, CSV), design principles (SOLID) or data modeling techniques (dimensional modeling, star
+or snowflake schemas).
+The detected list uses one name for several spellings: "OpenAPI" is also Swagger, "Angular" is also AngularJS, "SQL Server" is also T-SQL, "LLM /
+GenAI" is also OpenAI or ChatGPT when used as a generic term. Do not repeat Swagger, AngularJS or T-SQL here if that name is
+already in the list. Kanban does go here, even if "Scrum / Agile" is in the list; "Scrum/Kanban" is a choice.
 
 ## seniority
 "intern" (prácticas, becario, intern, trainee), "junior" (Jr, entry-level, associate, level I), "mid" (semi-senior,
@@ -98,9 +103,10 @@ The general years of experience asked. "3-5 años" -> 3 and 5. "+3", "más de 3"
 "0-1 years" -> 0 and 1. If there are only years per technology, use the highest. null if no number is given.
 
 ## languages
-Only languages the offer explicitly asks for, in the order they appear. Never infer a language from the language
-the offer is written in, and do not take languages from a generic example ("multilingual skills, e.g. Hindi +
-English" asks for Hindi, the language that is not the one of the offer).
+The languages the offer explicitly asks for, in the order they appear. If the offer is written in English and does not
+ask for English, add English at the end as "required" with level "unspecified". Do this only for English: never infer
+Spanish, German or any other language from the language of the offer. In a generic example ("multilingual skills, e.g.
+Hindi + English") only the language that is not the one of the offer is asked: Hindi.
 Use ISO 639-1 codes (en, es, fr, de, it, pt, hi...). Level, CEFR:
 - básico, basic, elemental -> A2
 - intermedio, intermediate, conversational -> B1
@@ -115,7 +121,7 @@ Use ISO 639-1 codes (en, es, fr, de, it, pt, hi...). Level, CEFR:
 ## work_modes / onsite_days_per_week
 Every work mode the offer allows, not just one: "remote" (fully remote, even if restricted to a country),
 "hybrid", "onsite" (presencial). "Remoto o híbrido" -> ["remote", "hybrid"]. [] if the offer does not say.
-onsite_days_per_week refers to the hybrid mode, only when the number of office days is stated or can be derived
+onsite_days_per_week: 5 if the only mode is "onsite". With hybrid, only when the number of office days is stated or can be derived
 ("1 día de teletrabajo" -> 4); otherwise null. For a range, use the minimum number of office days: "2-3 días en la
 oficina" -> 2, "2/3 días de teletrabajo" -> 2.
 
@@ -132,7 +138,8 @@ accepts_equivalent_experience: true only if the offer accepts experience instead
 The base salary the offer states for the job, as written in the text: do not convert currencies or periods.
 min_amount / max_amount: "26.000 € - 42.000 €" -> 26000 and 42000; "30-35k" or "30-35.000 €" -> 30000 and 35000;
 "desde 46.000", "starting at" -> 46000 and null; "hasta 38.000", "up to" -> null and 38000; a single amount -> the same
-value in both. In Spanish offers the dot separates thousands. If there are several ranges (by state, by level), the
+value in both. In Spanish offers the dot separates thousands, and the
+figure may come without a currency symbol: "23.000b/a - 24.000b/a", "30.000 34.000 brutos al año" -> EUR, yearly. If there are several ranges (by state, by level), the
 lowest minimum and the highest maximum.
 currency: ISO 4217 (EUR, USD, GBP...). "$" is USD unless the job is in another country that uses that symbol
 (Colombia -> COP). interval: "yearly", "monthly", "weekly", "daily" or "hourly"; if it is not stated, use the one that
@@ -316,7 +323,8 @@ Work Location: Remote
   ],
   "new_technologies": [],
   "languages": [
-    {"language": "hi", "level": "unspecified", "requirement": "nice_to_have"}
+    {"language": "hi", "level": "unspecified", "requirement": "nice_to_have"},
+    {"language": "en", "level": "unspecified", "requirement": "required"}
   ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
@@ -521,6 +529,8 @@ Se ofrece:
   otros sectores; con este campo dbt las puede separar sin depender de si hay tecnologías detectadas.
 - **`salary` es lo que dice el texto; el dato del portal manda (decisión de Pacc).** El modelo lo extrae siempre, sin saber
   si el portal trae salario, y dbt solo lo usa cuando el campo del portal viene vacío (ver `contract.md`).
+- **Inglés implícito (decisión de Pacc).** Una oferta escrita en inglés pide inglés aunque no lo diga: `required` y
+  `unspecified`. Solo vale para el inglés.
 - **Seniority solo si se dice (decisión de Pacc).** No se infiere por los años, que ya van en `years_experience_*`:
   quien quiera un nivel estimado lo puede calcular en dbt. Si la oferta admite varios niveles, el más bajo.
 - **Nombres dentro de otro producto (decisión de Pacc).** Cuentan si el producto es de esa plataforma, no si solo

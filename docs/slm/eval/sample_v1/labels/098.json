@@ -7,7 +7,9 @@
     {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null}
   ],
   "new_technologies": [],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["hybrid", "remote"],
   "onsite_days_per_week": null,
   "education": {"min_level": "none", "requirement": null, "accepts_equivalent_experience": false},

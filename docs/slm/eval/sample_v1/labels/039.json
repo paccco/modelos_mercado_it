@@ -15,7 +15,9 @@
     {"name": "Cursor", "requirement": "required", "alternative_group": 1},
     {"name": "Claude", "requirement": "required", "alternative_group": 1}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": [],
   "onsite_days_per_week": null,
   "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},

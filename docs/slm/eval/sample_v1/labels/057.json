@@ -22,7 +22,7 @@
     {"language": "en", "level": "C2", "requirement": "required"}
   ],
   "work_modes": ["onsite"],
-  "onsite_days_per_week": null,
+  "onsite_days_per_week": 5,
   "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},
   "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
 }

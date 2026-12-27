@@ -1,18 +1,23 @@
 # Muestra de evaluación v1: notas para la revisión
 
-**Estado: borrador.** Las 100 etiquetas de `labels/` las ha escrito Claude aplicando `prompt_v2.md`, con las 7
-decisiones de abajo ya incorporadas; falta la revisión a mano. Cuando una etiqueta esté revisada, es la respuesta correcta con la que se medirá el SLM.
+**Estado: revisada por Pacc (2026-12-27).** Las 100 etiquetas de `labels/` las escribió Claude aplicando `prompt_v2.md`,
+y Pacc las ha revisado una a una. Con las decisiones de abajo ya incorporadas, son la respuesta correcta con la que
+se medirá el SLM.
 
-## Cómo revisar
+`review.json` guarda la revisión tal como la hizo Pacc: 78 ofertas aprobadas y 22 con una nota. `approved: false` no
+significa que quede algo pendiente: las 22 notas están aplicadas o resueltas (decisiones 8, 9 y 11) y el fichero no se ha
+tocado después.
+
+## Ficheros
 - `offers/NNN.md`: la oferta tal como la recibe el modelo (título, lista de la regex y `description_clean`).
-- `labels/NNN.json`: la respuesta propuesta. Corrige el JSON directamente.
+- `labels/NNN.json`: la respuesta correcta. Si hay que corregirla, se edita el JSON directamente.
 - `index.csv`: `job_url`, `input_hash`, site, idioma y estrato (`ambiguous`: la regex detecta Go, Oracle, R, Spring o
   Swift; `empty`: la regex no detecta nada; `base`: el resto).
 - Todas las etiquetas cumplen `extraction_schema_v2.json` y las reglas de validación de `contract.md`. Si las cambias,
   mantén eso: en `technologies` exactamente una entrada por cada tecnología de la lista de la regex.
 
-Recuento del borrador: 719 tecnologías de la regex (511 `required`, 167 `nice_to_have`, 32 `mentioned`,
-9 `not_a_technology`) y 483 en `new_technologies`, contando cada una por oferta. Seniority: 53 `unknown`, 29 `senior`,
+Recuento: 719 tecnologías de la regex (512 `required`, 166 `nice_to_have`, 32 `mentioned`,
+9 `not_a_technology`) y 489 en `new_technologies`, contando cada una por oferta. Seniority: 53 `unknown`, 29 `senior`,
 11 `junior`, 3 `lead`, 3 `intern` y 1 `mid`.
 
 ## Decisiones de Pacc (2026-12-27)
@@ -35,13 +40,13 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
    in English" → `unspecified`. Sin cambios en las etiquetas.
 7. **Ofertas fuera de alcance** (no IT o de EE. UU.). Se quedan en la muestra: el SLM también las va a recibir.
 
-8. **Campo nuevo `is_it_job`.** Dice si el puesto es de IT; cuenta el puesto, no la empresa. 11 ofertas son `false`:
-   011, 012, 013, 047, 048, 050, 068, 073, 077, 094 y 095. Las discutibles:
+8. **Campo nuevo `is_it_job`.** Dice si el puesto es de IT; cuenta el puesto, no la empresa. 12 ofertas son `false`:
+   011, 012, 013, 047, 048, 050, 054, 068, 073, 077, 094 y 095. Las discutibles:
    - `false`: 047 (prueba videojuegos, pero la localización), 050 (alianzas comerciales de DevTools), 068 (prácticas
-     de operaciones, perfil de económicas), 073 (automatización industrial: esquemas eléctricos, PLC) y 077 (marketing
+     de operaciones, perfil de económicas), 054 (informes de ventas e incentivos en un equipo comercial, aunque use
+     Tableau y SQL; decisión de Pacc), 073 (automatización industrial: esquemas eléctricos, PLC) y 077 (marketing
      de bases de datos).
-   - `true`: 016 (SCADA, pero con integración, pruebas de software y SQL), 054 (informes comerciales con Tableau) y
-     098 (analista de negocio en un equipo Scrum).
+   - `true`: 016 (SCADA, pero con integración, pruebas de software y SQL) y 098 (analista de negocio en un equipo Scrum).
 
 9. **Correcciones de la revisión (ofertas 001-020), aplicadas a toda la muestra.**
    - Un sistema que solo es la fuente de los datos es `mentioned` (006: Excel).
@@ -54,13 +59,30 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
    - Ofertas no IT: basta con que `is_it_job` esté bien. El resto se mira por encima y no se distingue grado de posgrado
      (013). Al medir el SLM, sus demás campos no cuentan.
 
-10. **Campo nuevo `salary`** (mínimo, máximo, moneda y periodo). 24 ofertas traen cifra; el resto, los cuatro campos null.
+10. **Campo nuevo `salary`** (mínimo, máximo, moneda y periodo). 26 ofertas traen cifra; el resto, los cuatro campos null.
     En gold solo se usa si el campo del portal viene vacío. Las menos claras:
     - 022: "30.000€ bruto anual + 5.000€ variable" -> 30000 en los dos: el variable no cuenta.
     - 052: 55500-78000; los 89.000 a los que se puede llegar con el tiempo no cuentan.
     - 083 y 100: varios rangos según el estado -> el mínimo más bajo y el máximo más alto.
     - 087: "Tarifa máxima: 30-35 €/hora" -> 30-35 por hora.
     - 013: pesos colombianos (COP), al mes por el importe.
+
+11. **Correcciones de la revisión (ofertas 021-100), aplicadas a toda la muestra.**
+    - **Inglés implícito:** una oferta escrita en inglés que no lo pide lleva `en`, `unspecified` y `required`. Cambia 36
+      ofertas. La 053 no, porque está en alemán.
+    - **Presencial = 5 días de oficina** (030, 043, 057).
+    - **Salarios sin símbolo de moneda:** 031 ("23.000b/a - 24.000b/a") y 090 ("30.000 34.000 brutos al año").
+    - **Tecnologías que faltaban:** Elastic Stack (021; en 030 estaba como ELK), Random Forest (033) y Machine Learning cuando
+      solo pone "ML" (040; 089 como `mentioned`).
+    - **Técnicas de modelado** (dimensional, star y snowflake schema): no son tecnologías y no se anotan (043).
+    - 067: Presto pasa a `required` y sale del grupo con Impala, que sigue `nice_to_have`.
+    - Ya estaban en la etiqueta: Vertex AI (035), Bedrock, Lambda y ECS (040), EKS y Cognito (061). AngularJS (036) es
+      Angular en el seed.
+    - **Listas "such as X, Y or Z" en requisitos:** se quedan `required` con grupo, que ya significa "basta con una" (065, sin
+      cambios; decisión de Pacc).
+    - **Kanban** se anota aparte aunque la regex dé "Scrum / Agile" (088; ya estaba así en 018, 024 y 046).
+    - 082: faltaba Microsoft AJAX Control Toolkit. 085: Go ya estaba en la etiqueta.
+    - 032: Python se queda en `nice_to_have` ("strong plus" y también en tareas: decisión 1).
 
 ## Cambios en el seed `technologies` hechos con esta muestra
 - **Nuevas:** REST, Trino, OAuth, RabbitMQ, JUnit, Entity Framework, OpenAPI (incluye Swagger), MLOps y GitHub Copilot.
@@ -75,7 +97,7 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 
 ## Fallos de la regex que siguen abiertos
 - No detecta: "metodologías ágiles" (014), "No-SQL" (036), "Google" como GCP (036), "Spring" en "Struts, Spring,
-  Linux" (096), "Kafkа" con "а" cirílica (040), "JS" y "CI" (ejemplo 1 del prompt).
+  Linux" (096), "Kafkа" con "а" cirílica (040), "JS" y "CI" (ejemplo 1 del prompt), "ML" como Machine Learning (040, 089).
 - Falsos positivos: Snowflake en "snowflake schemas" (043), R entre un espacio y un salto de línea por un texto
   cortado (ejemplo 3 del prompt), y los casos del punto 2.
 
@@ -118,7 +140,7 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 - 051: React y FastAPI salen en tareas y en "one or more of: Python, SQL, React, FastAPI, Power Automate, Power Query": un solo grupo required (gana el requisito).
 - 052: "Bachelor + 5 años, o Master + 3, o experiencia equivalente" -> 5/null y bachelor con accepts true. "Software Engineer III" -> senior. "(e.g., Docker, Kubernetes)" y "(e.g., MySQL, DynamoDB, Redis)" son listas (cosas distintas), sin grupo.
 - 053: oferta en alemán: no anoto idiomas (no los pide). Certificaciones "Azure, AWS, GCP, Databricks, Informatica oder Snowflake" como grupo nice_to_have.
-- 054: título "Associate" -> junior aunque pide 2-5 años (el título manda según el prompt). "Home office + visitas a la oficina según necesidad" -> remote.
+- 054: no IT (decisión 8). Título "Associate" -> junior aunque pide 2-5 años (el título manda según el prompt). "Home office + visitas a la oficina según necesidad" -> remote.
 - 055: integraciones con WhatsApp y OpenAI/Anthropic en tareas, pero "LLM integrations" y "WhatsApp" en nice to have: gana el requisito.
 - 056: "Azure" solo aparece dentro de "Azure DevOps" -> not_a_technology (como DevOps).
 - 057: "Exceptional English" -> C2 (tabla: excellent -> C2).
@@ -133,7 +155,7 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 - 069: oferta de EE. UU. (Seattle) en la muestra de España. "at least three days a week in office" -> hybrid, 3. "(SQL/NoSQL)" como grupo.
 - 070: "SQL" solo dentro de "Cloud SQL" -> not_a_technology (mismo criterio que DevOps en Azure DevOps). Oferta de EE. UU. que exige ciudadanía estadounidense.
 - 071: "(PostgreSQL, MySQL, Redis, DynamoDB or similar)" y "(Datadog, Grafana, Prometheus, CloudWatch, etc.)" como grupos required. React o Vue "where applicable" -> grupo nice_to_have.
-- 072: Tableau va en el grupo required "Python, SQL or Tableau" y también sale en preferidas: queda en el grupo required. R solo como "Python/R" en tareas -> nice_to_have (no lo piden en requisitos).
+- 072: "Python/R" en las tareas es una elección -> grupo 1 required (decisión de Pacc). Python sale también en "Python, SQL or Tableau", pero solo cabe en un grupo: SQL y Tableau quedan como grupo 2 required. Tableau también sale en preferidas: gana el requisito, y QuickSight y Power BI son el grupo 3 nice_to_have.
 - 073: "No prior professional engineering experience is required" -> años 0/null. "Basic knowledge of PLCs, HMIs, SCADA systems ... or ..." como grupo required.
 - 074: hybrid (60 % en oficina = 3 días) o remote según dónde vivas -> ["hybrid","remote"], onsite 3. Stack mainframe ("such as: CICS, COBOL, JCL...") como lista required, no como alternativa.
 - 075: "UI libraries similar to ngx-bootstrap, Chart.js" en lo que esperan -> grupo required; amCharts solo en nice to have.
@@ -143,13 +165,13 @@ Aplicadas a las etiquetas y a `prompt_v2.md`.
 - 079: aquí "DevOps" es el puesto ("Senior DevOps Engineer") y no solo parte de "Azure DevOps" -> required. "CI/CD tools (preferably Azure DevOps or Github Actions)" -> CI/CD required y el grupo Azure DevOps/GitHub Actions nice_to_have.
 - 080: "Professional working proficiency in English" -> C1; no está en la tabla CEFR del prompt. "Agile" solo en beneficios -> mentioned.
 - 081: Netflix (EE. UU.), "Senior Analytics Engineer" (nivel 5) -> senior. "tools like Apache Airflow" con un único ejemplo -> required sin grupo.
-- 082: el título dice "BI Developer", pero la oferta es de desarrollo .NET full stack. Se tocó el máximo de 20 new_technologies: se dejaron fuera Web API, JSON, XML y el AJAX Control Toolkit. GIS "preferred" -> los mapas como nice_to_have.
+- 082: el título dice "BI Developer", pero la oferta es de desarrollo .NET full stack. Web API, JSON y XML no se anotan; Microsoft AJAX Control Toolkit sí (nota de Pacc). GIS "preferred" -> los mapas como nice_to_have.
 - 083: "Horizon Portal" (herramienta interna) no se anota. "Agentic coding" no es una tecnología concreta.
 - 084: "Azure" detectado dentro de "Azure SQL" (sí es Azure cloud) -> se mantiene con el mismo requirement (nice_to_have). "Experience with Fabric, Azure SQL, ... or Python" -> lista de cosas distintas, sin grupo.
-- 085: la regex no detecta "GO" en mayúsculas ("Python, GO, Powershell") -> Go en new_technologies aunque está en el seed. Sin seniority explícito -> unknown.
+- 085: "Python, GO, Powershell" -> grupo required; Go ya lo detecta la regex desde la ampliación del patrón. Sin seniority explícito -> unknown.
 - 086: "Machine Learning" detectado dentro de "Azure Machine Learning", que forma grupo nice con MLflow. "Azure Cosmos DB or other NoSQL databases" ("X u otros") -> sin grupo, los dos nice_to_have.
 - 087: "presencialidad 2-3 días" -> onsite_days_per_week 2 (el mínimo); el schema solo admite un entero. "Inglés B2 alto" -> B2.
-- 088: arquitecto sin años ni nivel explícito -> unknown. "AWS y/o Azure", "Kafka / Confluent" y "Jenkins, GitLab CI/CD o similares" como grupos required; "Terraform o herramientas de IaC" es un "X o similares" con un solo nombre -> sin grupo.
+- 088: arquitecto sin años ni nivel explícito -> unknown. "AWS y/o Azure", "Kafka / Confluent" y "Jenkins, GitLab CI/CD o similares" como grupos required, y "Scrum/Kanban" también (como en 024); "Terraform o herramientas de IaC" es un "X o similares" con un solo nombre -> sin grupo.
 - 089: "Senior IA Jefe de Proyecto" -> senior. "Sistemas multi agente" y "frameworks de agentes" son genéricos: no se anotan.
 - 090: "Si tienes GitHub, añádelo" -> mentioned. La lista final de la oferta y "Con qué:" se toman como stack required.
 - 091: BBVA, oferta de gestión: GenAI solo como ámbito de producto -> mentioned. "RESTful APIs" sale únicamente en la lista "Skills" de LinkedIn -> required.

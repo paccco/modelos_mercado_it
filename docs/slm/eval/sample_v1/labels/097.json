@@ -11,7 +11,9 @@
     {"name": "Microsoft Copilot", "requirement": "nice_to_have", "alternative_group": 1},
     {"name": "Power Platform", "requirement": "nice_to_have", "alternative_group": 1}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["hybrid"],
   "onsite_days_per_week": 3,
   "education": {"min_level": "vocational", "requirement": "required", "accepts_equivalent_experience": true},

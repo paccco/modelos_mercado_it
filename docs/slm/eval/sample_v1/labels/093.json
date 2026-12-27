@@ -14,7 +14,9 @@
     {"name": "ASP.NET MVC", "requirement": "required", "alternative_group": null},
     {"name": "EDI", "requirement": "nice_to_have", "alternative_group": null}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": [],
   "onsite_days_per_week": null,
   "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},

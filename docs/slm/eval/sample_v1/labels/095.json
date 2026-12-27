@@ -7,7 +7,9 @@
   "new_technologies": [
     {"name": "Microsoft 365", "requirement": "nice_to_have", "alternative_group": null}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": [],
   "onsite_days_per_week": null,
   "education": {"min_level": "none", "requirement": null, "accepts_equivalent_experience": false},

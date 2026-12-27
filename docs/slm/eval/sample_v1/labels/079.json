@@ -28,7 +28,9 @@
     {"name": "New Relic", "requirement": "required", "alternative_group": 4},
     {"name": "Windows", "requirement": "required", "alternative_group": null}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
   "education": {"min_level": "bachelor", "requirement": "nice_to_have", "accepts_equivalent_experience": false},

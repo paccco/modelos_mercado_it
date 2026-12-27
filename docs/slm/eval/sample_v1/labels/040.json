@@ -39,7 +39,8 @@
     {"name": "Amazon ECS", "requirement": "required", "alternative_group": null},
     {"name": "S3", "requirement": "required", "alternative_group": null},
     {"name": "SQS", "requirement": "required", "alternative_group": null},
-    {"name": "ECR", "requirement": "required", "alternative_group": null}
+    {"name": "ECR", "requirement": "required", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "required", "alternative_group": null}
   ],
   "languages": [
     {"language": "en", "level": "B2", "requirement": "required"}

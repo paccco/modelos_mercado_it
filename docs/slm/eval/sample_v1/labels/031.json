@@ -14,5 +14,5 @@
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
   "education": {"min_level": "vocational", "requirement": "required", "accepts_equivalent_experience": false},
-  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+  "salary": {"min_amount": 23000, "max_amount": 24000, "currency": "EUR", "interval": "yearly"}
 }

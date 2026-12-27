@@ -27,14 +27,14 @@
     {"name": "Express", "requirement": "required", "alternative_group": 1},
     {"name": "Camunda", "requirement": "nice_to_have", "alternative_group": 2},
     {"name": "Apache Camel", "requirement": "nice_to_have", "alternative_group": 2},
-    {"name": "ELK", "requirement": "nice_to_have", "alternative_group": 3},
+    {"name": "Elastic Stack", "requirement": "nice_to_have", "alternative_group": 3},
     {"name": "LLMOps", "requirement": "required", "alternative_group": null}
   ],
   "languages": [
     {"language": "en", "level": "C1", "requirement": "required"}
   ],
   "work_modes": ["onsite"],
-  "onsite_days_per_week": null,
+  "onsite_days_per_week": 5,
   "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
   "salary": {"min_amount": 30000, "max_amount": 35000, "currency": "EUR", "interval": "yearly"}
 }

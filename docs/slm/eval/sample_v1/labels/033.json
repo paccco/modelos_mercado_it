@@ -22,7 +22,8 @@
     {"name": "XGBoost", "requirement": "nice_to_have", "alternative_group": 2},
     {"name": "LightGBM", "requirement": "nice_to_have", "alternative_group": 2},
     {"name": "CatBoost", "requirement": "nice_to_have", "alternative_group": 2},
-    {"name": "RAG", "requirement": "required", "alternative_group": null}
+    {"name": "RAG", "requirement": "required", "alternative_group": null},
+    {"name": "Random Forest", "requirement": "nice_to_have", "alternative_group": 2}
   ],
   "languages": [
     {"language": "es", "level": "C1", "requirement": "required"}

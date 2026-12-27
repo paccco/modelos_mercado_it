@@ -33,7 +33,9 @@
     {"name": "Anthropic", "requirement": "required", "alternative_group": null},
     {"name": "RAG", "requirement": "required", "alternative_group": null}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["remote", "hybrid"],
   "onsite_days_per_week": null,
   "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},

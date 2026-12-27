@@ -1,5 +1,5 @@
 {
-  "is_it_job": true,
+  "is_it_job": false,
   "seniority": "junior",
   "years_experience_min": 2,
   "years_experience_max": 5,
@@ -10,7 +10,9 @@
     {"name": "Tableau", "requirement": "required", "alternative_group": null}
   ],
   "new_technologies": [],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
   "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},

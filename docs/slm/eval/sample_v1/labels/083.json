@@ -17,7 +17,9 @@
     {"name": "Vue", "requirement": "required", "alternative_group": 1}
   ],
   "new_technologies": [],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["remote"],
   "onsite_days_per_week": null,
   "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": true},

@@ -16,7 +16,8 @@
     {"name": "Elastic Cloud Enterprise", "requirement": "required", "alternative_group": 1},
     {"name": "Elastic Cloud on Kubernetes", "requirement": "required", "alternative_group": 1},
     {"name": "Logstash", "requirement": "required", "alternative_group": null},
-    {"name": "Kibana", "requirement": "required", "alternative_group": null}
+    {"name": "Kibana", "requirement": "required", "alternative_group": null},
+    {"name": "Elastic Stack", "requirement": "required", "alternative_group": null}
   ],
   "languages": [],
   "work_modes": [],

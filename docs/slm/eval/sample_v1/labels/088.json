@@ -16,13 +16,14 @@
     {"name": "Kubernetes", "requirement": "required", "alternative_group": null},
     {"name": "OpenAPI", "requirement": "required", "alternative_group": null},
     {"name": "REST", "requirement": "required", "alternative_group": null},
-    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": null},
+    {"name": "Scrum / Agile", "requirement": "required", "alternative_group": 4},
     {"name": "Spring", "requirement": "required", "alternative_group": null},
     {"name": "Terraform", "requirement": "required", "alternative_group": null}
   ],
   "new_technologies": [
     {"name": "Spring Boot", "requirement": "required", "alternative_group": null},
-    {"name": "Confluent", "requirement": "required", "alternative_group": 2}
+    {"name": "Confluent", "requirement": "required", "alternative_group": 2},
+    {"name": "Kanban", "requirement": "required", "alternative_group": 4}
   ],
   "languages": [],
   "work_modes": ["remote"],

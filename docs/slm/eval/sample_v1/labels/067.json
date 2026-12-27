@@ -11,8 +11,8 @@
   ],
   "new_technologies": [
     {"name": "JVM", "requirement": "required", "alternative_group": null},
-    {"name": "PrestoDB", "requirement": "nice_to_have", "alternative_group": 1},
-    {"name": "Impala", "requirement": "nice_to_have", "alternative_group": 1},
+    {"name": "Presto", "requirement": "required", "alternative_group": null},
+    {"name": "Impala", "requirement": "nice_to_have", "alternative_group": null},
     {"name": "Iceberg", "requirement": "nice_to_have", "alternative_group": null},
     {"name": "Hive", "requirement": "nice_to_have", "alternative_group": null},
     {"name": "Calcite", "requirement": "nice_to_have", "alternative_group": null},

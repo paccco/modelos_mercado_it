@@ -8,7 +8,9 @@
     {"name": "LLM / GenAI", "requirement": "required", "alternative_group": null}
   ],
   "new_technologies": [],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["hybrid"],
   "onsite_days_per_week": null,
   "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},

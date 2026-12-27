@@ -15,7 +15,9 @@
   "new_technologies": [
     {"name": "Flink", "requirement": "required", "alternative_group": 3}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["hybrid"],
   "onsite_days_per_week": 3,
   "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},

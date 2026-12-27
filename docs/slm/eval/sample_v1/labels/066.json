@@ -7,7 +7,9 @@
     {"name": "SQL", "requirement": "required", "alternative_group": null}
   ],
   "new_technologies": [],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": ["hybrid"],
   "onsite_days_per_week": 3,
   "education": {"min_level": "bachelor", "requirement": "required", "accepts_equivalent_experience": false},

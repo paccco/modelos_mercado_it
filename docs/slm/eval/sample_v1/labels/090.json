@@ -21,5 +21,5 @@
   "work_modes": ["hybrid"],
   "onsite_days_per_week": 2,
   "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
-  "salary": {"min_amount": null, "max_amount": null, "currency": null, "interval": null}
+  "salary": {"min_amount": 30000, "max_amount": 34000, "currency": "EUR", "interval": "yearly"}
 }

@@ -9,7 +9,8 @@
   ],
   "new_technologies": [
     {"name": "RAG", "requirement": "required", "alternative_group": null},
-    {"name": "LLMOps", "requirement": "required", "alternative_group": null}
+    {"name": "LLMOps", "requirement": "required", "alternative_group": null},
+    {"name": "Machine Learning", "requirement": "mentioned", "alternative_group": null}
   ],
   "languages": [],
   "work_modes": ["hybrid"],

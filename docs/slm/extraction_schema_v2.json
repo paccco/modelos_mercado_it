@@ -83,7 +83,7 @@
       }
     },
     "languages": {
-      "description": "Solo los idiomas que la oferta pide de forma explícita. No se deducen del idioma en que está escrita.",
+      "description": "Idiomas que la oferta pide de forma explícita. Única excepción: si está escrita en inglés y no lo pide, en / unspecified / required.",
       "type": "array",
       "maxItems": 6,
       "items": {
@@ -112,7 +112,7 @@
       "items": {"enum": ["remote", "hybrid", "onsite"]}
     },
     "onsite_days_per_week": {
-      "description": "Días de oficina a la semana si se dicen (híbrido). null si no.",
+      "description": "Días de oficina a la semana: 5 si solo es presencial; en híbrido, si se dicen. null si no.",
       "type": ["integer", "null"],
       "minimum": 0,
       "maximum": 5

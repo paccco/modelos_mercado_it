@@ -26,7 +26,9 @@
     {"name": "MITRE ATT&CK", "requirement": "nice_to_have", "alternative_group": null},
     {"name": "ASIM", "requirement": "nice_to_have", "alternative_group": null}
   ],
-  "languages": [],
+  "languages": [
+    {"language": "en", "level": "unspecified", "requirement": "required"}
+  ],
   "work_modes": [],
   "onsite_days_per_week": null,
   "education": {"min_level": "unknown", "requirement": null, "accepts_equivalent_experience": false},
