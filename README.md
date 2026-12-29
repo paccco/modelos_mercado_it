@@ -175,7 +175,7 @@ El tipo sale de una lista manual de 80 empresas: las demás cuentan como emplead
   para medir cuánto dura una oferta.
 - Entre el 1 de octubre y el 27 de diciembre faltan 15 de 88 días. `dim_date.has_scrape` los marca para no contarlos
   como días con cero ofertas.
-- Septiembre de 2026 tiene 458 ofertas, frente a más de 4.700 en los demás meses, por un fallo del scraper.
+- Septiembre de 2026 tiene 458 ofertas, frente a más de 4.700 en los demás meses, por un fallo de la red local desde la que corre el scraper.
 - No todo es España, aunque las búsquedas lo sean: las 1.705 ofertas de Indeed son de Estados Unidos, y también 5.178 de
   las 10.200 de Glassdoor que traen ubicación. LinkedIn apenas tiene (21).
 
@@ -195,8 +195,8 @@ hora, el estándar de Estados Unidos, de donde viene casi todo el salario por ho
 un 13 % menos. Descarté tipos de cambio diarios, porque su error es pequeño frente al ruido del dato. Tampoco corrijo
 los importes que no encajan con su periodo: los marco con `is_salary_plausible = false`.
 
-**Tecnologías con regex y un diccionario.** Un seed de 98 tecnologías con su patrón da un resultado repetible y sin coste por
-oferta. Dejé el modelo de lenguaje para una segunda fase, solo para lo que la regex no distingue. Los nombres
+**Tecnologías con regex y un diccionario.** Empecé por un seed de 98 tecnologías con su patrón porque era lo más fácil y
+barato. Dejé el modelo de lenguaje para una segunda fase, solo para lo que la regex no distingue. Los nombres
 que también son palabras corrientes (Go, R, Spring) se buscan con contexto. El SQL se genera desde el seed al
 compilar: leer el patrón de una columna no terminaba en 13 minutos, y así tardó 92 segundos.
 
