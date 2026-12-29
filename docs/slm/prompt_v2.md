@@ -23,7 +23,7 @@ Chat con estos mensajes, en este orden:
 Parámetros:
 
 - `temperature = 0`: queremos la respuesta más probable, no variedad.
-- Salida forzada con el JSON Schema (vLLM `guided_json` o gramática de llama.cpp), con el enum de
+- Salida forzada con el JSON Schema en `response_format` (tipo `json_schema`, en vLLM y llama.cpp), con el enum de
   `technologies[].name` sustituido por `regex_technologies` (ver `contract.md`).
 - `max_tokens = 2048`. Una respuesta normal ronda los 300–400 tokens, pero las ofertas con muchas tecnologías se
   acercan a 1.000 (estimación), y una respuesta cortada no es válida.

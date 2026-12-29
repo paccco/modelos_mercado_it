@@ -74,8 +74,8 @@ Si una entrada falla (`is_valid = false`), el reintento **reemplaza** esa fila: 
 ## Esquema de la respuesta
 
 [`extraction_schema_v2.json`](extraction_schema_v2.json) (JSON Schema 2020-12). El proceso lo pasa al
-servidor de inferencia para forzar la salida (vLLM `guided_json` o gramática de llama.cpp), sustituyendo antes
-el enum de `technologies[].name` por la `regex_technologies` de cada entrada.
+servidor de inferencia en `response_format` (tipo `json_schema`, que admiten vLLM y llama.cpp) para forzar la salida,
+sustituyendo antes el enum de `technologies[].name` por la `regex_technologies` de cada entrada.
 
 Reglas que el schema no puede expresar y que el proceso valida (si fallan, `is_valid = false`):
 - `technologies` tiene exactamente una entrada por cada elemento de `regex_technologies`.
